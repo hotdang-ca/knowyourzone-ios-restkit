@@ -226,4 +226,20 @@ static BOOL mapChangedFromUserInteraction = NO;
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
+- (IBAction)locateMePressed:(id)sender {
+    MKCoordinateRegion region;
+    MKCoordinateSpan span;
+    
+    span.latitudeDelta=0.1;
+    span.longitudeDelta=0.1;
+
+    CLLocationCoordinate2D location = _mapView.userLocation.coordinate;
+
+    region.span = span;
+    region.center = location;
+    
+    [_mapView setRegion:region animated:TRUE];
+    [_mapView regionThatFits:region];
+}
+
 @end

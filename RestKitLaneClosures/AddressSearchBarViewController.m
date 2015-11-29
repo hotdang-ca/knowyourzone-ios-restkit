@@ -54,6 +54,11 @@
     NSLog(@"Did receive regionDidChange notification");
     _foundAddressLabel.text = notification.userInfo[@"newAddress"];
     _foundAddressLabel.textColor = [UIColor darkTextColor];
+    
+    NSString *snowZoneLetter = notification.userInfo[@"snowZone"];
+    CGFloat fontSize = snowZoneLetter.length < 5 ? 14.0f : 9.0f;
+    [_foundSnowZoneLetter setFont:[UIFont fontWithName:_foundSnowZoneLetter.font.fontName size:fontSize]];
+    
     _foundSnowZoneLetter.text = notification.userInfo[@"snowZone"];
     
 }
