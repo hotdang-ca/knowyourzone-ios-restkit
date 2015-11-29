@@ -431,12 +431,30 @@
                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pR0-YR-MMG">
+                                <rect key="frame" x="388" y="521" width="92" height="22"/>
+                                <animations/>
+                                <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="22" id="xlj-4Q-MHc"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Avenir-Roman" family="Avenir" pointSize="12"/>
+                                <inset key="contentEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="0.0"/>
+                                <state key="normal" title="Pick Location...">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="mapPickerPressed:" destination="cNA-sC-M1U" eventType="touchUpInside" id="efv-9N-JGB"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <animations/>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                         <constraints>
                             <constraint firstItem="Vnd-8v-ocj" firstAttribute="top" secondItem="F5t-6J-gG9" secondAttribute="bottom" constant="6" id="2M5-7o-fOH"/>
                             <constraint firstItem="bjg-2o-rDj" firstAttribute="centerY" secondItem="G22-02-59M" secondAttribute="centerY" id="2jS-eB-ERz"/>
+                            <constraint firstItem="pR0-YR-MMG" firstAttribute="baseline" secondItem="Vnd-8v-ocj" secondAttribute="baseline" id="3Ud-nc-m2e"/>
                             <constraint firstItem="F5t-6J-gG9" firstAttribute="centerX" secondItem="JhV-ey-Xr7" secondAttribute="centerX" id="3sX-Ua-mQr"/>
                             <constraint firstItem="Lbb-nC-v9h" firstAttribute="top" secondItem="q4e-jt-uP7" secondAttribute="bottom" constant="-3" id="7AZ-He-0FV"/>
                             <constraint firstAttribute="trailingMargin" secondItem="JhV-ey-Xr7" secondAttribute="trailing" constant="-20" id="85m-JP-lI5"/>
@@ -452,6 +470,7 @@
                             <constraint firstItem="F5t-6J-gG9" firstAttribute="top" secondItem="CTz-iK-njE" secondAttribute="bottom" constant="6" id="YEO-LB-5z7"/>
                             <constraint firstItem="G22-02-59M" firstAttribute="top" secondItem="Lbb-nC-v9h" secondAttribute="bottom" id="aGE-wU-Sdf"/>
                             <constraint firstItem="JhV-ey-Xr7" firstAttribute="bottom" secondItem="VmQ-cb-U2S" secondAttribute="bottomMargin" id="bqO-VR-a21"/>
+                            <constraint firstItem="Vnd-8v-ocj" firstAttribute="leading" secondItem="pR0-YR-MMG" secondAttribute="trailing" constant="8" id="csW-OQ-xDM"/>
                             <constraint firstItem="Vnd-8v-ocj" firstAttribute="trailing" secondItem="JhV-ey-Xr7" secondAttribute="trailing" constant="-20" id="ezk-Vf-jpw"/>
                             <constraint firstItem="CTz-iK-njE" firstAttribute="leading" secondItem="VmQ-cb-U2S" secondAttribute="leadingMargin" constant="-20" id="fTX-Eg-Abl"/>
                             <constraint firstItem="G22-02-59M" firstAttribute="centerX" secondItem="Lbb-nC-v9h" secondAttribute="centerX" id="gwI-ea-5ki"/>
@@ -514,10 +533,220 @@
             </objects>
             <point key="canvasLocation" x="899" y="953"/>
         </scene>
+        <!--Address Search Bar View Controller-->
+        <scene sceneID="KzD-DV-M4l">
+            <objects>
+                <viewController automaticallyAdjustsScrollViewInsets="NO" id="krp-gK-XOU" customClass="AddressSearchBarViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="c1L-L4-f13"/>
+                        <viewControllerLayoutGuide type="bottom" id="c2h-X6-I4j"/>
+                    </layoutGuides>
+                    <view key="view" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="tSm-7J-Qfq">
+                        <rect key="frame" x="0.0" y="0.0" width="568" height="100"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Detected Address" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EUH-mv-wni">
+                                <rect key="frame" x="233" y="8" width="102" height="15"/>
+                                <animations/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="21" id="aI2-JQ-3mF"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                <color key="textColor" red="0.62352941179999999" green="0.0" blue="0.0078431372550000003" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                                <variation key="default">
+                                    <mask key="constraints">
+                                        <exclude reference="aI2-JQ-3mF"/>
+                                    </mask>
+                                </variation>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="321 McDermot Ave" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BKl-Xa-unQ">
+                                <rect key="frame" x="20" y="23" width="528" height="22"/>
+                                <animations/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="27" id="8Ng-R5-A5x"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                <nil key="highlightedColor"/>
+                                <variation key="default">
+                                    <mask key="constraints">
+                                        <exclude reference="8Ng-R5-A5x"/>
+                                    </mask>
+                                </variation>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsLetterSpacingToFitWidth="YES" translatesAutoresizingMaskIntoConstraints="NO" id="daX-wS-bkE">
+                                <rect key="frame" x="278" y="78" width="13" height="22"/>
+                                <animations/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="27" id="fEY-W7-82O"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                <nil key="highlightedColor"/>
+                                <variation key="default">
+                                    <mask key="constraints">
+                                        <exclude reference="fEY-W7-82O"/>
+                                    </mask>
+                                </variation>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Snow Zone:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CGq-Df-MHe">
+                                <rect key="frame" x="251" y="59" width="67" height="21"/>
+                                <animations/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="21" id="Yol-Le-7F8"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                <color key="textColor" red="0.62352941179999999" green="0.0" blue="0.0078431372550000003" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <animations/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstItem="EUH-mv-wni" firstAttribute="top" secondItem="c1L-L4-f13" secondAttribute="bottom" constant="8" id="0rb-BA-drM"/>
+                            <constraint firstItem="CGq-Df-MHe" firstAttribute="centerX" secondItem="daX-wS-bkE" secondAttribute="centerX" id="EYc-n5-8So"/>
+                            <constraint firstItem="c2h-X6-I4j" firstAttribute="top" secondItem="BKl-Xa-unQ" secondAttribute="bottom" constant="8" id="HEH-lg-KGH"/>
+                            <constraint firstItem="BKl-Xa-unQ" firstAttribute="leading" secondItem="tSm-7J-Qfq" secondAttribute="leadingMargin" id="HMF-Ke-RZR"/>
+                            <constraint firstItem="EUH-mv-wni" firstAttribute="trailing" secondItem="tSm-7J-Qfq" secondAttribute="trailingMargin" id="L2V-tE-QXS"/>
+                            <constraint firstItem="EUH-mv-wni" firstAttribute="leading" secondItem="tSm-7J-Qfq" secondAttribute="leadingMargin" id="NWo-BA-h8e"/>
+                            <constraint firstItem="c2h-X6-I4j" firstAttribute="top" secondItem="daX-wS-bkE" secondAttribute="bottom" id="Qia-dn-sRG"/>
+                            <constraint firstItem="BKl-Xa-unQ" firstAttribute="top" secondItem="EUH-mv-wni" secondAttribute="bottom" id="kfZ-02-alk"/>
+                            <constraint firstItem="daX-wS-bkE" firstAttribute="top" secondItem="CGq-Df-MHe" secondAttribute="bottom" constant="-2" id="tIY-gH-MkZ"/>
+                            <constraint firstItem="BKl-Xa-unQ" firstAttribute="trailing" secondItem="tSm-7J-Qfq" secondAttribute="trailingMargin" id="tad-7G-Pip"/>
+                            <constraint firstItem="daX-wS-bkE" firstAttribute="centerX" secondItem="tSm-7J-Qfq" secondAttribute="centerX" id="vk3-gW-LeH"/>
+                            <constraint firstItem="EUH-mv-wni" firstAttribute="centerX" secondItem="tSm-7J-Qfq" secondAttribute="centerX" id="wfD-3C-PiS"/>
+                        </constraints>
+                        <variation key="default">
+                            <mask key="constraints">
+                                <exclude reference="HEH-lg-KGH"/>
+                                <exclude reference="L2V-tE-QXS"/>
+                                <exclude reference="NWo-BA-h8e"/>
+                            </mask>
+                        </variation>
+                    </view>
+                    <toolbarItems/>
+                    <connections>
+                        <outlet property="foundAddressLabel" destination="BKl-Xa-unQ" id="zo4-oa-TmI"/>
+                        <outlet property="foundSnowZoneLetter" destination="daX-wS-bkE" id="eGb-G5-QFA"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7Ec-zG-50W" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3138" y="-223.5"/>
+        </scene>
+        <!--Map Picker View Controller-->
+        <scene sceneID="o2u-JA-bZm">
+            <objects>
+                <viewController storyboardIdentifier="MapPickerViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="XSR-Tp-wgD" customClass="MapPickerViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="apo-Fy-ek2"/>
+                        <viewControllerLayoutGuide type="bottom" id="Web-aC-b9q"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="5XN-mD-mbM">
+                        <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" misplaced="YES" mapType="standard" rotateEnabled="NO" showsUserLocation="YES" translatesAutoresizingMaskIntoConstraints="NO" id="J0D-a2-Poq">
+                                <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+                                <animations/>
+                            </mapView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IEz-LY-o8R">
+                                <rect key="frame" x="20" y="530" width="560" height="44"/>
+                                <animations/>
+                                <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="Kig-wv-HoI"/>
+                                </constraints>
+                                <state key="normal" title="Use This Address!">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="useAddressPressed:" destination="XSR-Tp-wgD" eventType="touchUpInside" id="zyK-iM-8oM"/>
+                                </connections>
+                            </button>
+                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eNl-5a-8Hh">
+                                <rect key="frame" x="16" y="72" width="568" height="100"/>
+                                <animations/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="100" id="6qQ-b1-X1K"/>
+                                </constraints>
+                                <connections>
+                                    <segue destination="krp-gK-XOU" kind="embed" id="W70-ap-Kpe"/>
+                                </connections>
+                            </containerView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TSD-IY-04l">
+                                <rect key="frame" x="20" y="478" width="44" height="44"/>
+                                <animations/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="aEo-fe-jFc"/>
+                                    <constraint firstAttribute="height" constant="44" id="pKy-f8-bZP"/>
+                                </constraints>
+                                <state key="normal">
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                            </button>
+                            <imageView userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="map-pin" translatesAutoresizingMaskIntoConstraints="NO" id="Kpb-mW-ebR">
+                                <rect key="frame" x="275" y="280" width="51" height="41"/>
+                                <animations/>
+                            </imageView>
+                        </subviews>
+                        <animations/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstItem="eNl-5a-8Hh" firstAttribute="leading" secondItem="5XN-mD-mbM" secondAttribute="leadingMargin" constant="-4" id="1OI-x9-JOA"/>
+                            <constraint firstItem="Kpb-mW-ebR" firstAttribute="centerX" secondItem="5XN-mD-mbM" secondAttribute="centerX" id="9q6-Zd-pxk"/>
+                            <constraint firstItem="J0D-a2-Poq" firstAttribute="leading" secondItem="5XN-mD-mbM" secondAttribute="leadingMargin" constant="-16" id="9rz-ir-IHX"/>
+                            <constraint firstItem="eNl-5a-8Hh" firstAttribute="trailing" secondItem="5XN-mD-mbM" secondAttribute="trailingMargin" constant="4" id="Oez-re-aCA"/>
+                            <constraint firstItem="IEz-LY-o8R" firstAttribute="trailing" secondItem="5XN-mD-mbM" secondAttribute="trailingMargin" id="U4Y-5a-V9S"/>
+                            <constraint firstItem="Web-aC-b9q" firstAttribute="top" secondItem="J0D-a2-Poq" secondAttribute="bottom" id="WzT-0Z-2zk"/>
+                            <constraint firstItem="Web-aC-b9q" firstAttribute="top" secondItem="IEz-LY-o8R" secondAttribute="bottom" constant="26" id="YwT-Tc-1Yb"/>
+                            <constraint firstItem="J0D-a2-Poq" firstAttribute="top" secondItem="apo-Fy-ek2" secondAttribute="bottom" constant="-64" id="Z7P-ci-xl8"/>
+                            <constraint firstItem="TSD-IY-04l" firstAttribute="leading" secondItem="5XN-mD-mbM" secondAttribute="leadingMargin" id="cII-lT-arF"/>
+                            <constraint firstItem="IEz-LY-o8R" firstAttribute="top" secondItem="TSD-IY-04l" secondAttribute="bottom" constant="8" id="fZ6-tL-ISH"/>
+                            <constraint firstItem="IEz-LY-o8R" firstAttribute="leading" secondItem="5XN-mD-mbM" secondAttribute="leadingMargin" id="k6A-TU-t9w"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="J0D-a2-Poq" secondAttribute="trailing" constant="-16" id="n4Z-el-Krc"/>
+                            <constraint firstItem="eNl-5a-8Hh" firstAttribute="top" secondItem="apo-Fy-ek2" secondAttribute="bottom" constant="8" id="nFU-Tw-Ue8"/>
+                            <constraint firstItem="Kpb-mW-ebR" firstAttribute="centerY" secondItem="5XN-mD-mbM" secondAttribute="centerY" id="qrr-p5-mk8"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="W0W-cw-qJU"/>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                    <connections>
+                        <outlet property="containerView" destination="eNl-5a-8Hh" id="40c-Xe-M5B"/>
+                        <outlet property="locateMeButton" destination="TSD-IY-04l" id="MIg-Zn-qxT"/>
+                        <outlet property="mapView" destination="J0D-a2-Poq" id="HhZ-sJ-uP8"/>
+                        <outlet property="useThisAddressButton" destination="IEz-LY-o8R" id="K2H-sn-Ah3"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ebY-zK-3J6" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2452" y="-270"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="uO3-WE-nEg">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="y6O-dJ-yoI" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="cLY-Oc-EPb">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <animations/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="XSR-Tp-wgD" kind="relationship" relationship="rootViewController" id="baN-wh-FdU"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Iu5-SS-YTE" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1640" y="-270"/>
+        </scene>
     </scenes>
     <resources>
         <image name="bg" width="512" height="512"/>
         <image name="lane_tab" width="22" height="22"/>
         <image name="loader_tab" width="22" height="22"/>
+        <image name="map-pin" width="51" height="41"/>
     </resources>
 </document>

@@ -1,0 +1,21 @@
+//
+//  MapPickerViewController.h
+//  MapTestLikeDoorDash
+//
+//  Created by James Perih on 2015-08-04.
+//  Copyright (c) 2015 HotDang Interactive. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import <MapKit/MapKit.h>
+#import <CoreLocation/CoreLocation.h>
+@class SnowZone;
+
+@protocol MapPickerDelegate <NSObject>
+-(void)mapPickerDidPickZone:(SnowZone *)zone;
+@end
+
+@interface MapPickerViewController : UIViewController <MKMapViewDelegate,CLLocationManagerDelegate>
+@property (weak) id<MapPickerDelegate> delegate;
+@end
+

@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-@interface SnowZone : NSObject <NSCoding>
+@interface SnowZone : NSObject <NSCoding,NSCopying>
 @property (strong, nonatomic) NSString *snowZone;
 @property (nonatomic) BOOL hasSnowZone;
 @property (strong, nonatomic) NSString *nearAddress;

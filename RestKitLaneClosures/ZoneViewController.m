@@ -30,12 +30,8 @@
 @property (weak, nonatomic) IBOutlet UILabel *zoningCodeLabel;
 @property (weak, nonatomic) IBOutlet UILabel *parkingZoneLabel;
 
-
-
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *loadingRemoteDataIndicator;
 @property (weak, nonatomic) IBOutlet UIButton *btnDetectAgain;
-@property (weak, nonatomic) IBOutlet UILabel *yourSnowZoneIsLabel;
-
 @property (weak, nonatomic) IBOutlet UILabel *currentBanLabel;
 @end
 
@@ -181,10 +177,8 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     
     if (snowZone.hasSnowZone) {
         [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:96.0f]];
-        _yourSnowZoneIsLabel.hidden = NO;
     } else {
         [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:14.0f]];
-        _yourSnowZoneIsLabel.hidden = YES;
     }
     
     if (snowZone.nearAddress.length == 0) {
@@ -246,5 +240,23 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     [self presentViewController:disclaimerAlert animated:YES completion:nil];
 }
 
+- (IBAction)mapPickerPressed:(id)sender {
+    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+    MapPickerViewController *mapPicker = [storyboard instantiateViewControllerWithIdentifier:@"MapPickerViewController"];
+    mapPicker.delegate = self;
+    [self.tabBarController presentViewController:mapPicker animated:YES completion:nil];
+}
 
+-(void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([segue.identifier isEqualToString:@"MapPickerSegue"]) {
+        MapPickerViewController *mapPicker = (MapPickerViewController *)segue.destinationViewController;
+        mapPicker.delegate = self;
+    }
+}
+
+#pragma mark - MapPickerDelegate
+-(void)mapPickerDidPickZone:(SnowZone *)zone {
+    [zone persistCollection:@[zone]];
+    [self setLabelsWithSnowZone:zone];
+}
 @end
