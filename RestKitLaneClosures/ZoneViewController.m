@@ -112,9 +112,16 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (void)setCurrentBanText:(NSString *)banText {
-    self.currentBanLabel.text = banText;
-    [self.currentBanLabel setLayoutMargins:UIEdgeInsetsMake(6, 6, 6, 6)];
     
+    NSMutableParagraphStyle *style =  [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
+    style.alignment = NSTextAlignmentCenter;
+    style.firstLineHeadIndent = 6.0f;
+    style.headIndent = 6.0f;
+    style.tailIndent = -6.0f;
+    
+    NSAttributedString *attrText = [[NSAttributedString alloc] initWithString:banText attributes:@{ NSParagraphStyleAttributeName : style}];
+    
+    self.currentBanLabel.attributedText = attrText;
 }
 
 - (void)postData:(NSString*)url {
@@ -174,12 +181,8 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     _btnDetectAgain.hidden = NO;
     
     _snowZoneLabel.text = snowZone.snowZone;
-    
-    if (snowZone.hasSnowZone) {
-        [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:96.0f]];
-    } else {
-        [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:14.0f]];
-    }
+    CGFloat fontSize = snowZone.snowZone.length > 5 ? 14.0f : 96.0f;
+    [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:fontSize]];
     
     if (snowZone.nearAddress.length == 0) {
         _nearAddressLabel.text = @"Unspecified";
@@ -191,6 +194,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     _garbageDayLabel.text = snowZone.wasteCollectionDay;
     _pickupLocationLabel.text = snowZone.wasteCollectionLocation;
     _councellorNameLabel.text = snowZone.councillorName;
+    
     [_councellorPhoneButton setTitle:snowZone.councillorPhone forState:UIControlStateNormal];
     [_councellorUrlButton setTitle:snowZone.councillorUrl forState:UIControlStateNormal];
     
