@@ -1,0 +1,62 @@
+PODS:
+  - AFNetworking (1.3.4)
+  - Crashlytics (3.4.1):
+    - Fabric (~> 1.6.0)
+  - DTCollectionViewManager (3.1.5):
+    - DTModelStorage (~> 1.2.3)
+  - DTModelStorage (1.2.6):
+    - DTModelStorage/All (= 1.2.6)
+  - DTModelStorage/All (1.2.6):
+    - DTModelStorage/Core
+    - DTModelStorage/CoreDataStorage
+    - DTModelStorage/MemoryStorage
+  - DTModelStorage/Core (1.2.6)
+  - DTModelStorage/CoreDataStorage (1.2.6):
+    - DTModelStorage/Core
+  - DTModelStorage/MemoryStorage (1.2.6):
+    - DTModelStorage/Core
+  - Fabric (1.6.1)
+  - ISO8601DateFormatterValueTransformer (0.6.1):
+    - RKValueTransformers (~> 1.1.0)
+  - RestKit (0.26.0):
+    - RestKit/Core (= 0.26.0)
+  - RestKit/Core (0.26.0):
+    - RestKit/CoreData
+    - RestKit/Network
+    - RestKit/ObjectMapping
+  - RestKit/CoreData (0.26.0):
+    - RestKit/ObjectMapping
+  - RestKit/Network (0.26.0):
+    - AFNetworking (~> 1.3.0)
+    - RestKit/ObjectMapping
+    - RestKit/Support
+    - SOCKit
+  - RestKit/ObjectMapping (0.26.0):
+    - ISO8601DateFormatterValueTransformer (~> 0.6.1)
+    - RestKit/Support
+    - RKValueTransformers (~> 1.1.0)
+  - RestKit/Support (0.26.0):
+    - TransitionKit (~> 2.2)
+  - RKValueTransformers (1.1.2)
+  - SOCKit (1.1)
+  - TransitionKit (2.2.1)
+
+DEPENDENCIES:
+  - Crashlytics
+  - DTCollectionViewManager (~> 3.1.2)
+  - Fabric
+  - RestKit
+
+SPEC CHECKSUMS:
+  AFNetworking: cf8e418e16f0c9c7e5c3150d019a3c679d015018
+  Crashlytics: 41574a245bc6ae10c55d57f385ebd2004e5bee05
+  DTCollectionViewManager: 0977c09106879736d6306a43b1364dcae4e0b21d
+  DTModelStorage: 4cee9fdf056c3cf10d5e0645a979fde5eda9eacc
+  Fabric: bf0ceb04e7c924090efc5f8c55e4fbcca189e0a0
+  ISO8601DateFormatterValueTransformer: 52da467d6ec899d6aedda8e48280ac92e8ee97e6
+  RestKit: 112fba5bd1f97598aac0db7981863d5fdc0263a2
+  RKValueTransformers: 66ac5e4f077fdbe3496e792d89eeff4c3eb67701
+  SOCKit: c7376ac262bea9115b8f749358f762522a47d392
+  TransitionKit: 9ceccda4cd0cdc0a05ef85eb235e5a3292c3c250
+
+COCOAPODS: 0.38.2

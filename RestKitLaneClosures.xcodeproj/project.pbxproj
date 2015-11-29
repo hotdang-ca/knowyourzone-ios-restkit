@@ -1,0 +1,494 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BD3BC046975613A50CB539CE /* libPods-RestKitLaneClosures.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AC4CBE8581A95E6ADF510E0C /* libPods-RestKitLaneClosures.a */; };
+		FE5926531C0A5F0A0092E7B3 /* SnowZone.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926521C0A5F0A0092E7B3 /* SnowZone.m */; };
+		FE7055DE1C02214200E93D58 /* ClosureMapViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE7055DD1C02214200E93D58 /* ClosureMapViewController.m */; };
+		FE7055E01C02216A00E93D58 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE7055DF1C02216A00E93D58 /* MapKit.framework */; };
+		FE7055E31C02220D00E93D58 /* Pin.m in Sources */ = {isa = PBXBuildFile; fileRef = FE7055E21C02220D00E93D58 /* Pin.m */; };
+		FEF8BC311C00087400CFFB67 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC301C00087400CFFB67 /* main.m */; };
+		FEF8BC341C00087400CFFB67 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC331C00087400CFFB67 /* AppDelegate.m */; };
+		FEF8BC371C00087400CFFB67 /* ClosuresViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC361C00087400CFFB67 /* ClosuresViewController.m */; };
+		FEF8BC3A1C00087400CFFB67 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FEF8BC381C00087400CFFB67 /* Main.storyboard */; };
+		FEF8BC3C1C00087400CFFB67 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FEF8BC3B1C00087400CFFB67 /* Assets.xcassets */; };
+		FEF8BC3F1C00087400CFFB67 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FEF8BC3D1C00087400CFFB67 /* LaunchScreen.storyboard */; };
+		FEF8BC481C000C5E00CFFB67 /* LaneClosure.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC471C000C5E00CFFB67 /* LaneClosure.m */; };
+		FEF8BC4B1C000C7800CFFB67 /* LaneClosureObject.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC4A1C000C7800CFFB67 /* LaneClosureObject.m */; };
+		FEF8BC4E1C00167B00CFFB67 /* LaneClosuresDataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC4D1C00167B00CFFB67 /* LaneClosuresDataSource.m */; };
+		FEF8BC521C001E8C00CFFB67 /* LaneClosureCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC501C001E8C00CFFB67 /* LaneClosureCell.m */; };
+		FEF8BC531C001E8C00CFFB67 /* LaneClosureCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FEF8BC511C001E8C00CFFB67 /* LaneClosureCell.xib */; };
+		FEF8BC591C002D7300CFFB67 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FEF8BC581C002D7300CFFB67 /* CoreLocation.framework */; };
+		FEF8BC5C1C002D8E00CFFB67 /* ZoneViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC5B1C002D8E00CFFB67 /* ZoneViewController.m */; };
+		FEF8BC631C002EE600CFFB67 /* LocationController.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC621C002EE600CFFB67 /* LocationController.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		10824DC1317C8985D0F9DAB6 /* Pods-RestKitLaneClosures.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RestKitLaneClosures.release.xcconfig"; path = "Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures.release.xcconfig"; sourceTree = "<group>"; };
+		5C82617E82F121624F8C6362 /* Pods-RestKitLaneClosures.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RestKitLaneClosures.debug.xcconfig"; path = "Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures.debug.xcconfig"; sourceTree = "<group>"; };
+		AC4CBE8581A95E6ADF510E0C /* libPods-RestKitLaneClosures.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RestKitLaneClosures.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FE5926511C0A5F0A0092E7B3 /* SnowZone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SnowZone.h; sourceTree = "<group>"; };
+		FE5926521C0A5F0A0092E7B3 /* SnowZone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SnowZone.m; sourceTree = "<group>"; };
+		FE7055DC1C02214200E93D58 /* ClosureMapViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClosureMapViewController.h; sourceTree = "<group>"; };
+		FE7055DD1C02214200E93D58 /* ClosureMapViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClosureMapViewController.m; sourceTree = "<group>"; };
+		FE7055DF1C02216A00E93D58 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
+		FE7055E11C02220D00E93D58 /* Pin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Pin.h; sourceTree = "<group>"; };
+		FE7055E21C02220D00E93D58 /* Pin.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Pin.m; sourceTree = "<group>"; };
+		FEF8BC2C1C00087400CFFB67 /* RestKitLaneClosures.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RestKitLaneClosures.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEF8BC301C00087400CFFB67 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		FEF8BC321C00087400CFFB67 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		FEF8BC331C00087400CFFB67 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		FEF8BC351C00087400CFFB67 /* ClosuresViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ClosuresViewController.h; sourceTree = "<group>"; };
+		FEF8BC361C00087400CFFB67 /* ClosuresViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ClosuresViewController.m; sourceTree = "<group>"; };
+		FEF8BC391C00087400CFFB67 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		FEF8BC3B1C00087400CFFB67 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FEF8BC3E1C00087400CFFB67 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		FEF8BC401C00087400CFFB67 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FEF8BC461C000C5E00CFFB67 /* LaneClosure.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LaneClosure.h; path = ../LaneClosure.h; sourceTree = "<group>"; };
+		FEF8BC471C000C5E00CFFB67 /* LaneClosure.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = LaneClosure.m; path = ../LaneClosure.m; sourceTree = "<group>"; };
+		FEF8BC491C000C7800CFFB67 /* LaneClosureObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LaneClosureObject.h; path = ../LaneClosureObject.h; sourceTree = "<group>"; };
+		FEF8BC4A1C000C7800CFFB67 /* LaneClosureObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = LaneClosureObject.m; path = ../LaneClosureObject.m; sourceTree = "<group>"; };
+		FEF8BC4C1C00167B00CFFB67 /* LaneClosuresDataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LaneClosuresDataSource.h; path = ../LaneClosuresDataSource.h; sourceTree = "<group>"; };
+		FEF8BC4D1C00167B00CFFB67 /* LaneClosuresDataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = LaneClosuresDataSource.m; path = ../LaneClosuresDataSource.m; sourceTree = "<group>"; };
+		FEF8BC4F1C001E8C00CFFB67 /* LaneClosureCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LaneClosureCell.h; sourceTree = "<group>"; };
+		FEF8BC501C001E8C00CFFB67 /* LaneClosureCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LaneClosureCell.m; sourceTree = "<group>"; };
+		FEF8BC511C001E8C00CFFB67 /* LaneClosureCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LaneClosureCell.xib; sourceTree = "<group>"; };
+		FEF8BC581C002D7300CFFB67 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		FEF8BC5A1C002D8E00CFFB67 /* ZoneViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ZoneViewController.h; sourceTree = "<group>"; };
+		FEF8BC5B1C002D8E00CFFB67 /* ZoneViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ZoneViewController.m; sourceTree = "<group>"; };
+		FEF8BC611C002EE600CFFB67 /* LocationController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LocationController.h; sourceTree = "<group>"; };
+		FEF8BC621C002EE600CFFB67 /* LocationController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LocationController.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FEF8BC291C00087400CFFB67 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE7055E01C02216A00E93D58 /* MapKit.framework in Frameworks */,
+				FEF8BC591C002D7300CFFB67 /* CoreLocation.framework in Frameworks */,
+				BD3BC046975613A50CB539CE /* libPods-RestKitLaneClosures.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B51DFBACFEC4349BD91D7F05 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FE7055DF1C02216A00E93D58 /* MapKit.framework */,
+				FEF8BC581C002D7300CFFB67 /* CoreLocation.framework */,
+				AC4CBE8581A95E6ADF510E0C /* libPods-RestKitLaneClosures.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		FD231A0FE9107917A2E17F68 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				5C82617E82F121624F8C6362 /* Pods-RestKitLaneClosures.debug.xcconfig */,
+				10824DC1317C8985D0F9DAB6 /* Pods-RestKitLaneClosures.release.xcconfig */,
+			);
+			name = Pods;
+			sourceTree = "<group>";
+		};
+		FEF8BC231C00087400CFFB67 = {
+			isa = PBXGroup;
+			children = (
+				FEF8BC2E1C00087400CFFB67 /* RestKitLaneClosures */,
+				FEF8BC2D1C00087400CFFB67 /* Products */,
+				FD231A0FE9107917A2E17F68 /* Pods */,
+				B51DFBACFEC4349BD91D7F05 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		FEF8BC2D1C00087400CFFB67 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FEF8BC2C1C00087400CFFB67 /* RestKitLaneClosures.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FEF8BC2E1C00087400CFFB67 /* RestKitLaneClosures */ = {
+			isa = PBXGroup;
+			children = (
+				FEF8BC601C002ED300CFFB67 /* Utilities */,
+				FEF8BC321C00087400CFFB67 /* AppDelegate.h */,
+				FEF8BC331C00087400CFFB67 /* AppDelegate.m */,
+				FEF8BC571C002C8E00CFFB67 /* Objects */,
+				FEF8BC541C002C6800CFFB67 /* DataSources */,
+				FEF8BC551C002C7800CFFB67 /* ViewControllers */,
+				FEF8BC561C002C7F00CFFB67 /* Views */,
+				FEF8BC381C00087400CFFB67 /* Main.storyboard */,
+				FEF8BC3B1C00087400CFFB67 /* Assets.xcassets */,
+				FEF8BC3D1C00087400CFFB67 /* LaunchScreen.storyboard */,
+				FEF8BC401C00087400CFFB67 /* Info.plist */,
+				FEF8BC2F1C00087400CFFB67 /* Supporting Files */,
+			);
+			path = RestKitLaneClosures;
+			sourceTree = "<group>";
+		};
+		FEF8BC2F1C00087400CFFB67 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				FEF8BC301C00087400CFFB67 /* main.m */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		FEF8BC541C002C6800CFFB67 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				FEF8BC4C1C00167B00CFFB67 /* LaneClosuresDataSource.h */,
+				FEF8BC4D1C00167B00CFFB67 /* LaneClosuresDataSource.m */,
+			);
+			name = DataSources;
+			sourceTree = "<group>";
+		};
+		FEF8BC551C002C7800CFFB67 /* ViewControllers */ = {
+			isa = PBXGroup;
+			children = (
+				FEF8BC5A1C002D8E00CFFB67 /* ZoneViewController.h */,
+				FEF8BC5B1C002D8E00CFFB67 /* ZoneViewController.m */,
+				FEF8BC351C00087400CFFB67 /* ClosuresViewController.h */,
+				FEF8BC361C00087400CFFB67 /* ClosuresViewController.m */,
+				FE7055DC1C02214200E93D58 /* ClosureMapViewController.h */,
+				FE7055DD1C02214200E93D58 /* ClosureMapViewController.m */,
+			);
+			name = ViewControllers;
+			sourceTree = "<group>";
+		};
+		FEF8BC561C002C7F00CFFB67 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FEF8BC4F1C001E8C00CFFB67 /* LaneClosureCell.h */,
+				FEF8BC501C001E8C00CFFB67 /* LaneClosureCell.m */,
+				FEF8BC511C001E8C00CFFB67 /* LaneClosureCell.xib */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+		FEF8BC571C002C8E00CFFB67 /* Objects */ = {
+			isa = PBXGroup;
+			children = (
+				FEF8BC461C000C5E00CFFB67 /* LaneClosure.h */,
+				FEF8BC471C000C5E00CFFB67 /* LaneClosure.m */,
+				FEF8BC491C000C7800CFFB67 /* LaneClosureObject.h */,
+				FEF8BC4A1C000C7800CFFB67 /* LaneClosureObject.m */,
+				FE7055E11C02220D00E93D58 /* Pin.h */,
+				FE7055E21C02220D00E93D58 /* Pin.m */,
+				FE5926511C0A5F0A0092E7B3 /* SnowZone.h */,
+				FE5926521C0A5F0A0092E7B3 /* SnowZone.m */,
+			);
+			name = Objects;
+			sourceTree = "<group>";
+		};
+		FEF8BC601C002ED300CFFB67 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				FEF8BC611C002EE600CFFB67 /* LocationController.h */,
+				FEF8BC621C002EE600CFFB67 /* LocationController.m */,
+			);
+			name = Utilities;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FEF8BC2B1C00087400CFFB67 /* RestKitLaneClosures */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FEF8BC431C00087400CFFB67 /* Build configuration list for PBXNativeTarget "RestKitLaneClosures" */;
+			buildPhases = (
+				5C7995BD823D870AD9F78E3A /* Check Pods Manifest.lock */,
+				FEF8BC281C00087400CFFB67 /* Sources */,
+				FEF8BC291C00087400CFFB67 /* Frameworks */,
+				FEF8BC2A1C00087400CFFB67 /* Resources */,
+				8440AD99CA9938A469FE35B5 /* Copy Pods Resources */,
+				FE9362341C09409700CA4D0A /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RestKitLaneClosures;
+			productName = RestKitLaneClosures;
+			productReference = FEF8BC2C1C00087400CFFB67 /* RestKitLaneClosures.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FEF8BC241C00087400CFFB67 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0710;
+				ORGANIZATIONNAME = "Hot Dang Interactive";
+				TargetAttributes = {
+					FEF8BC2B1C00087400CFFB67 = {
+						CreatedOnToolsVersion = 7.1;
+						DevelopmentTeam = RPQ5X74822;
+					};
+				};
+			};
+			buildConfigurationList = FEF8BC271C00087400CFFB67 /* Build configuration list for PBXProject "RestKitLaneClosures" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = FEF8BC231C00087400CFFB67;
+			productRefGroup = FEF8BC2D1C00087400CFFB67 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FEF8BC2B1C00087400CFFB67 /* RestKitLaneClosures */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FEF8BC2A1C00087400CFFB67 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FEF8BC3F1C00087400CFFB67 /* LaunchScreen.storyboard in Resources */,
+				FEF8BC3C1C00087400CFFB67 /* Assets.xcassets in Resources */,
+				FEF8BC531C001E8C00CFFB67 /* LaneClosureCell.xib in Resources */,
+				FEF8BC3A1C00087400CFFB67 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5C7995BD823D870AD9F78E3A /* Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		8440AD99CA9938A469FE35B5 /* Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		FE9362341C09409700CA4D0A /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Fabric/run\" ***REMOVED*** 0835505f1d75be467db3e5d785148ad76a272170effcf76825e6ae71f8995cea";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		FEF8BC281C00087400CFFB67 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE7055E31C02220D00E93D58 /* Pin.m in Sources */,
+				FEF8BC631C002EE600CFFB67 /* LocationController.m in Sources */,
+				FEF8BC371C00087400CFFB67 /* ClosuresViewController.m in Sources */,
+				FEF8BC481C000C5E00CFFB67 /* LaneClosure.m in Sources */,
+				FE5926531C0A5F0A0092E7B3 /* SnowZone.m in Sources */,
+				FEF8BC5C1C002D8E00CFFB67 /* ZoneViewController.m in Sources */,
+				FEF8BC341C00087400CFFB67 /* AppDelegate.m in Sources */,
+				FE7055DE1C02214200E93D58 /* ClosureMapViewController.m in Sources */,
+				FEF8BC4B1C000C7800CFFB67 /* LaneClosureObject.m in Sources */,
+				FEF8BC521C001E8C00CFFB67 /* LaneClosureCell.m in Sources */,
+				FEF8BC4E1C00167B00CFFB67 /* LaneClosuresDataSource.m in Sources */,
+				FEF8BC311C00087400CFFB67 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		FEF8BC381C00087400CFFB67 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				FEF8BC391C00087400CFFB67 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		FEF8BC3D1C00087400CFFB67 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				FEF8BC3E1C00087400CFFB67 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		FEF8BC411C00087400CFFB67 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FEF8BC421C00087400CFFB67 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FEF8BC441C00087400CFFB67 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5C82617E82F121624F8C6362 /* Pods-RestKitLaneClosures.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = RestKitLaneClosures/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = ca.hotdang.knowyourzone;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
+			};
+			name = Debug;
+		};
+		FEF8BC451C00087400CFFB67 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 10824DC1317C8985D0F9DAB6 /* Pods-RestKitLaneClosures.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Distribution: James Perih (RPQ5X74822)";
+				INFOPLIST_FILE = RestKitLaneClosures/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = ca.hotdang.knowyourzone;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "d91fe642-955e-4d65-95cc-6473a3bd23dc";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FEF8BC271C00087400CFFB67 /* Build configuration list for PBXProject "RestKitLaneClosures" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FEF8BC411C00087400CFFB67 /* Debug */,
+				FEF8BC421C00087400CFFB67 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FEF8BC431C00087400CFFB67 /* Build configuration list for PBXNativeTarget "RestKitLaneClosures" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FEF8BC441C00087400CFFB67 /* Debug */,
+				FEF8BC451C00087400CFFB67 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FEF8BC241C00087400CFFB67 /* Project object */;
+}

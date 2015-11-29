@@ -1,0 +1,250 @@
+//
+//  ViewController.m
+//  KnowYourZone
+//
+//  Created by James Perih on 2015-02-19.
+//  Copyright (c) 2015 Hot Dang Interactive. All rights reserved.
+//
+
+#import "LocationController.h"
+#import "ZoneViewController.h"
+#import <Answers.h>
+#import "SnowZone.h"
+
+#define kZoneViewControllerServerBanUrl @"http://direct.hotdang.ca/comps/cis/snowzone_in_effect.php"
+#define kZoneViewControllerServerZoneUrl @"http://direct.hotdang.ca/comps/cis/cisproxy_getter.php?lat=%@&lon=%@&uid=%@"
+
+@interface ZoneViewController ()
+
+/// Near Address
+@property (weak, nonatomic) IBOutlet UILabel *nearAddressLabel;
+@property (weak, nonatomic) IBOutlet UILabel *electoralWardLabel;
+@property (weak, nonatomic) IBOutlet UILabel *snowZoneLabel;
+@property (weak, nonatomic) IBOutlet UILabel *garbageDayLabel;
+@property (weak, nonatomic) IBOutlet UILabel *pickupLocationLabel;
+@property (weak, nonatomic) IBOutlet UILabel *councellorNameLabel;
+@property (weak, nonatomic) IBOutlet UIButton *councellorPhoneButton;
+@property (weak, nonatomic) IBOutlet UIButton *councellorUrlButton;
+
+@property (weak, nonatomic) IBOutlet UILabel *electoralWardListLabel;
+@property (weak, nonatomic) IBOutlet UILabel *zoningCodeLabel;
+@property (weak, nonatomic) IBOutlet UILabel *parkingZoneLabel;
+
+
+
+@property (weak, nonatomic) IBOutlet UIActivityIndicatorView *loadingRemoteDataIndicator;
+@property (weak, nonatomic) IBOutlet UIButton *btnDetectAgain;
+@property (weak, nonatomic) IBOutlet UILabel *yourSnowZoneIsLabel;
+
+@property (weak, nonatomic) IBOutlet UILabel *currentBanLabel;
+@end
+
+@implementation ZoneViewController
+
+NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address.";
+
+- (UIStatusBarStyle) preferredStatusBarStyle {
+    return UIStatusBarStyleLightContent;
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    // Do any additional setup after loading the view, typically from a nib.
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(postLocation:) name:@"LOCATION_FOUND" object:nil];
+    [self findMyZonefromDisk:YES];
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    [Answers logCustomEventWithName:@"ZoneScreenAppeared" customAttributes:nil];
+
+}
+- (void)didReceiveMemoryWarning {
+    [super didReceiveMemoryWarning];
+    // Dispose of any resources that can be recreated.
+}
+
+- (IBAction)findMyZoneAgain:(id)sender {
+    [Answers logCustomEventWithName:@"TriedAgainTapped" customAttributes:nil];
+
+    // hide what needs to be hidden, show what needs to be shown, and act as though the main button was hidden.
+    [self findMyZonefromDisk:NO];
+}
+
+- (void)findMyZonefromDisk:(BOOL)fromDisk {
+    // do some cool animation
+    [UIView animateWithDuration:1.0
+                          delay:0.0
+                        options:UIViewAnimationOptionTransitionCrossDissolve
+                     animations:^{
+                         _loadingRemoteDataIndicator.hidden = NO;
+                         [_loadingRemoteDataIndicator startAnimating];
+                     } completion:^(BOOL finished) {
+                     }];
+
+    SnowZone *snowZone;
+    if (fromDisk) {
+        snowZone = [SnowZone retrieve];
+    }
+    // i can probably also just manually get ban text
+    
+    if (!snowZone) {
+        [[LocationController sharedManager] invokeLocationServices];
+    } else {
+        [self setLabelsWithSnowZone:snowZone];
+    }
+
+}
+
+- (void)getBansWithUrl:(NSString *)url {
+    NSURLSession *session = [NSURLSession sharedSession];
+    
+    [[session dataTaskWithURL:[NSURL URLWithString:url]
+            completionHandler:^(NSData *data,
+                                NSURLResponse *response,
+                                NSError *error) {
+                
+                NSString *jsonData = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
+                
+                NSLog(@"JSON Data: %@", jsonData);
+                NSMutableDictionary *returnedDict = [NSJSONSerialization JSONObjectWithData:[jsonData dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingAllowFragments error:&error];
+                
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self setCurrentBanText:[returnedDict objectForKey:@"currentBan"]];
+                });
+            }] resume];
+}
+
+- (void)setCurrentBanText:(NSString *)banText {
+    self.currentBanLabel.text = banText;
+    [self.currentBanLabel setLayoutMargins:UIEdgeInsetsMake(6, 6, 6, 6)];
+    
+}
+
+- (void)postData:(NSString*)url {
+    [Answers logCustomEventWithName:@"SentLocationToServer" customAttributes:@{@"url": url}];
+
+    NSURLSession *session = [NSURLSession sharedSession];
+    
+    [[session dataTaskWithURL:[NSURL URLWithString:url]
+            completionHandler:^(NSData *data,
+                                NSURLResponse *response,
+                                NSError *error) {
+                
+                NSString *jsonData = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
+                
+                NSLog(@"JSON Data: %@", jsonData);
+                NSMutableDictionary *returnedDict = [NSJSONSerialization JSONObjectWithData:[jsonData dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingAllowFragments error:&error];
+                
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self makeSnowZoneFromJsonDictionary:[[returnedDict objectForKey:@"zone"] firstObject]];
+                });
+            }] resume];
+}
+
+- (void)postLocation:(NSNotification *)notification {
+    
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSString *lat = [defaults objectForKey:@"LAT"];
+    NSString *lng = [defaults objectForKey:@"LNG"];
+    NSLog(@"Found location: %@, %@", lat, lng);
+    
+    // type
+    NSString *urlToUse = [[NSString alloc] initWithFormat:kZoneViewControllerServerZoneUrl, lat, lng, [[NSUserDefaults standardUserDefaults] objectForKey:@"uid"]];
+    [self postData:urlToUse];
+}
+
+- (void)makeSnowZoneFromJsonDictionary:(NSDictionary *)jsonDictionary {
+    // reset loading UI
+    [Answers logCustomEventWithName:@"ReceivedData" customAttributes:@{@"data":jsonDictionary}];
+    
+    // set button titles.
+    if (jsonDictionary.count < 1) {
+        NSLog(@"No data returned.");
+        _snowZoneLabel.text = @"N/A";
+        _nearAddressLabel.text = @"Unknown";
+        _electoralWardLabel.text = @"You don't seem to be anywhere where a snowzone exists";
+        return;
+    }
+
+    SnowZone *snowZone = [[SnowZone alloc] initWithJsonDictionary:jsonDictionary];
+    [snowZone persistCollection:@[snowZone]];
+
+    [self setLabelsWithSnowZone:snowZone];
+}
+
+- (void)setLabelsWithSnowZone:(SnowZone *)snowZone {
+    [_loadingRemoteDataIndicator stopAnimating];
+    _btnDetectAgain.hidden = NO;
+    
+    _snowZoneLabel.text = snowZone.snowZone;
+    
+    if (snowZone.hasSnowZone) {
+        [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:96.0f]];
+        _yourSnowZoneIsLabel.hidden = NO;
+    } else {
+        [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:14.0f]];
+        _yourSnowZoneIsLabel.hidden = YES;
+    }
+    
+    if (snowZone.nearAddress.length == 0) {
+        _nearAddressLabel.text = @"Unspecified";
+    } else {
+        _nearAddressLabel.text = snowZone.nearAddress;
+    }
+    
+    _electoralWardLabel.text = snowZone.electoralWard;
+    _garbageDayLabel.text = snowZone.wasteCollectionDay;
+    _pickupLocationLabel.text = snowZone.wasteCollectionLocation;
+    _councellorNameLabel.text = snowZone.councillorName;
+    [_councellorPhoneButton setTitle:snowZone.councillorPhone forState:UIControlStateNormal];
+    [_councellorUrlButton setTitle:snowZone.councillorUrl forState:UIControlStateNormal];
+    
+    _electoralWardListLabel.text = snowZone.electoralWard;
+    
+    // sometimes this doesn't work.
+    if (snowZone.zoningCode && snowZone.zoningDesc) {
+        _zoningCodeLabel.text = [NSString stringWithFormat:@"%@\n%@", snowZone.zoningCode, snowZone.zoningDesc];
+        _zoningCodeLabel.hidden = NO;
+    } else {
+        _zoningCodeLabel.text = @"Unspecified";
+        _zoningCodeLabel.hidden = YES;
+    }
+    
+    _parkingZoneLabel.text = snowZone.parkingZone;
+    
+    [self getBansWithUrl:kZoneViewControllerServerBanUrl];
+}
+
+- (IBAction)councellorPhonePressed:(id)sender {
+    // phone
+    [Answers logCustomEventWithName:@"councellorPhonePressed" customAttributes:nil];
+
+    UIButton *pressed = (UIButton *)sender;
+    
+    NSString *listingPhoneNumber = [pressed.titleLabel.text stringByReplacingOccurrencesOfString:@"-" withString:@""];
+    
+    NSString *phoneCallNum = [NSString stringWithFormat:@"tel://+1%@",listingPhoneNumber];
+    
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:phoneCallNum]];
+}
+
+- (IBAction)councellorUrlPressed:(id)sender {
+    // url
+    [Answers logCustomEventWithName:@"CouncellorUrlPressed" customAttributes:nil];
+
+    UIButton *pressed = (UIButton *)sender;
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:pressed.titleLabel.text]];
+}
+- (IBAction)infoButtonPressed:(id)sender {
+    [Answers logCustomEventWithName:@"InfoButtonPressed" customAttributes:nil];
+
+    UIAlertController *disclaimerAlert = [UIAlertController alertControllerWithTitle:@"Disclaimer" message:kZoneViewControllerDisclaimerText preferredStyle:UIAlertControllerStyleAlert];
+    [disclaimerAlert addAction:[UIAlertAction actionWithTitle:@"Understood" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        [disclaimerAlert dismissViewControllerAnimated:YES completion:nil];
+    }]];
+    [self presentViewController:disclaimerAlert animated:YES completion:nil];
+}
+
+
+@end
