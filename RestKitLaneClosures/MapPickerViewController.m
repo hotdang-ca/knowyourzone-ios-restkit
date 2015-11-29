@@ -144,6 +144,14 @@ static BOOL mapChangedFromUserInteraction = NO;
                             NSLog(@"JSON Data: %@", jsonData);
                             NSMutableDictionary *returnedDict = [NSJSONSerialization JSONObjectWithData:[jsonData dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingAllowFragments error:&error];
                             
+                            NSArray *zones = [returnedDict objectForKey:@"zone"];
+                            
+                            if ([zones count] == 0 || [[zones firstObject]count] == 0) {
+                                // empty
+                                // return
+                                return;
+                            }
+                            
                             NSDictionary *zoneDictionary = [[returnedDict objectForKey:@"zone"] firstObject];
                             
                             SnowZone *snowZone = [[SnowZone alloc] initWithJsonDictionary:zoneDictionary];
