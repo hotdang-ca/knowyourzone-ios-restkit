@@ -46,6 +46,30 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
     return self;
 }
 
+-(id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    
+    if (copy) {
+        [copy setSnowZone:[self.snowZone copyWithZone:zone]];
+        [copy setHasSnowZone:self.hasSnowZone];
+        [copy setNearAddress:[self.nearAddress copyWithZone:zone]];
+        [copy setParkingZone:[self.parkingZone copyWithZone:zone]];
+        [copy setElectoralWard:[self.electoralWard copyWithZone:zone]];
+        [copy setCouncillorName:[self.councillorName copyWithZone:zone]];
+        [copy setCouncillorUrl:[self.councillorUrl copyWithZone:zone]];
+        [copy setCouncillorPhone:[self.councillorPhone copyWithZone:zone]];
+        [copy setWasteCollectionDay:[self.wasteCollectionDay copyWithZone:zone]];
+        [copy setWasteCollectionLocation:[self.wasteCollectionLocation copyWithZone:zone]];
+        [copy setWasteCollectionCalendarUrl:[self.wasteCollectionCalendarUrl copyWithZone:zone]];
+        [copy setInsectMgmtZone:[self.insectMgmtZone copyWithZone:zone]];
+        [copy setZoningCode:[self.zoningCode copyWithZone:zone]];
+        [copy setZoningDesc:[self.zoningDesc copyWithZone:zone]];
+    }
+    
+    return copy;
+}
+
+
 - (id)initWithCoder:(NSCoder *)decoder {
     self = [super init];
     if (self) {
@@ -110,21 +134,14 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
     }
     NSString *filePath = [cachePath stringByAppendingPathComponent:@"CurrentSnowZone"];
 
-    SnowZone *zone = [[SnowZone alloc] init];
+    NSArray *zones = [NSKeyedUnarchiver unarchiveObjectWithData:[NSData dataWithContentsOfFile:filePath]];
     
-    if ([[NSFileManager defaultManager] fileExistsAtPath:filePath]) {
-        NSData *data = [NSData dataWithContentsOfFile:filePath];
-        NSError *error;
-        NSArray *savedData = [NSKeyedUnarchiver unarchiveTopLevelObjectWithData:data error:&error];
-        if (!error) {
-            zone = [savedData firstObject];
-        } else {
-            NSLog(@"Error: %@", error.localizedDescription);
-        }
+    SnowZone *zone = [zones firstObject];
+    if (zone) {
+        return zone;
     } else {
-        NSLog(@"No saved zone.");
+        return [[SnowZone alloc] init];
     }
-    
-    return zone;
 }
+
 @end

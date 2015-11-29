@@ -1,0 +1,61 @@
+//
+//  AddressSearchBarViewController.m
+//  MapTestLikeDoorDash
+//
+//  Created by James Perih on 2015-08-04.
+//  Copyright (c) 2015 HotDang Interactive. All rights reserved.
+//
+
+#import "AddressSearchBarViewController.h"
+
+@interface AddressSearchBarViewController ()
+@property (weak, nonatomic) IBOutlet UILabel *foundAddressLabel;
+@property (weak, nonatomic) IBOutlet UILabel *foundSnowZoneLetter;
+
+@end
+
+@implementation AddressSearchBarViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    // Do any additional setup after loading the view.
+}
+
+-(void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    NSLog(@"AddressSearchBarDidAppear");
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(regionWillChange:) name:@"RegionWillChange" object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(regionDidChange:) name:@"RegionDidChange" object:nil];
+
+}
+- (void)didReceiveMemoryWarning {
+    [super didReceiveMemoryWarning];
+    // Dispose of any resources that can be recreated.
+}
+
+/*
+#pragma mark - Navigation
+
+// In a storyboard-based application, you will often want to do a little preparation before navigation
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    // Get the new view controller using [segue destinationViewController].
+    // Pass the selected object to the new view controller.
+}
+*/
+
+- (void)regionWillChange:(NSNotification *)notification {
+    _foundAddressLabel.text = @"Searching...";
+    _foundAddressLabel.textColor = [UIColor lightGrayColor];
+    _foundSnowZoneLetter.text = @"";
+}
+
+- (void)regionDidChange:(NSNotification *)notification {
+    NSLog(@"Did receive regionDidChange notification");
+    _foundAddressLabel.text = notification.userInfo[@"newAddress"];
+    _foundAddressLabel.textColor = [UIColor darkTextColor];
+    _foundSnowZoneLetter.text = notification.userInfo[@"snowZone"];
+    
+}
+
+@end
