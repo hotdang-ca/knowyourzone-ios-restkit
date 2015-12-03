@@ -214,14 +214,14 @@
                                                 <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text=" " textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lbb-nC-v9h">
-                                                <rect key="frame" x="177" y="44" width="206" height="20"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" " textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lbb-nC-v9h">
+                                                <rect key="frame" x="278" y="44" width="4" height="20"/>
                                                 <animations/>
                                                 <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="14"/>
                                                 <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="..." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="G22-02-59M">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text=" " textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="G22-02-59M">
                                                 <rect key="frame" x="229" y="88" width="102" height="144"/>
                                                 <animations/>
                                                 <fontDescription key="fontDescription" type="system" weight="medium" pointSize="120"/>
@@ -278,6 +278,8 @@
                                         <constraints>
                                             <constraint firstItem="cG3-qO-axa" firstAttribute="top" secondItem="6Nt-P9-Jdj" secondAttribute="bottom" id="0ON-h1-OTP"/>
                                             <constraint firstAttribute="bottom" secondItem="pR0-YR-MMG" secondAttribute="bottom" constant="8" id="0aw-5m-DI2"/>
+                                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Lbb-nC-v9h" secondAttribute="trailing" constant="6" id="2uJ-Xx-gpY"/>
+                                            <constraint firstItem="Lbb-nC-v9h" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Eyh-je-jai" secondAttribute="leading" constant="6" id="Bp8-ix-0kr"/>
                                             <constraint firstItem="Lbb-nC-v9h" firstAttribute="centerX" secondItem="q4e-jt-uP7" secondAttribute="centerX" id="Fmd-Ax-viF"/>
                                             <constraint firstItem="6Nt-P9-Jdj" firstAttribute="leading" secondItem="cG3-qO-axa" secondAttribute="trailing" constant="-8" id="Gzz-rn-ayy"/>
                                             <constraint firstItem="pR0-YR-MMG" firstAttribute="trailing" secondItem="6Nt-P9-Jdj" secondAttribute="trailing" id="JXd-iF-wRx"/>
@@ -527,7 +529,7 @@
                                     <constraint firstItem="Eyh-je-jai" firstAttribute="width" secondItem="MDf-4x-seU" secondAttribute="width" id="e7g-AM-bgh"/>
                                 </constraints>
                             </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Lorem Ipsum Lorem Ipsum Lorem Ipsum" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="F5t-6J-gG9">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text=" " textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="F5t-6J-gG9">
                                 <rect key="frame" x="0.0" y="552" width="600" height="0.0"/>
                                 <animations/>
                                 <color key="backgroundColor" white="0.0" alpha="0.19671336206896553" colorSpace="calibratedWhite"/>
@@ -557,7 +559,7 @@
                             </barButtonItem>
                             <barButtonItem systemItem="action" id="Gdw-hs-Xvz">
                                 <connections>
-                                    <action selector="actionPressed:" destination="cNA-sC-M1U" id="dnI-lL-IFL"/>
+                                    <action selector="shareButtonPressed:" destination="cNA-sC-M1U" id="Ioi-Qd-wK2"/>
                                 </connections>
                             </barButtonItem>
                         </rightBarButtonItems>
@@ -620,13 +622,13 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Detected Address" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EUH-mv-wni">
-                                <rect key="frame" x="233" y="8" width="102" height="15"/>
+                                <rect key="frame" x="226" y="8" width="117" height="17"/>
                                 <animations/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="21" id="aI2-JQ-3mF"/>
                                 </constraints>
-                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
-                                <color key="textColor" red="0.62352941179999999" green="0.0" blue="0.0078431372550000003" alpha="1" colorSpace="calibratedRGB"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <color key="textColor" red="0.078229683280000004" green="0.36032883770000002" blue="0.54360388390000003" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
                                 <variation key="default">
                                     <mask key="constraints">
@@ -635,7 +637,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="321 McDermot Ave" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BKl-Xa-unQ">
-                                <rect key="frame" x="20" y="23" width="528" height="22"/>
+                                <rect key="frame" x="20" y="25" width="528" height="22"/>
                                 <animations/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="27" id="8Ng-R5-A5x"/>
@@ -649,12 +651,12 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsLetterSpacingToFitWidth="YES" translatesAutoresizingMaskIntoConstraints="NO" id="daX-wS-bkE">
-                                <rect key="frame" x="278" y="78" width="13" height="22"/>
+                                <rect key="frame" x="276" y="71" width="17" height="29"/>
                                 <animations/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="27" id="fEY-W7-82O"/>
                                 </constraints>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                                 <nil key="highlightedColor"/>
                                 <variation key="default">
                                     <mask key="constraints">
@@ -663,26 +665,39 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Snow Zone:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CGq-Df-MHe">
-                                <rect key="frame" x="251" y="59" width="67" height="21"/>
+                                <rect key="frame" x="246" y="52" width="77" height="21"/>
                                 <animations/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="21" id="Yol-Le-7F8"/>
                                 </constraints>
-                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
-                                <color key="textColor" red="0.62352941179999999" green="0.0" blue="0.0078431372550000003" alpha="1" colorSpace="calibratedRGB"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <color key="textColor" red="0.078229683280000004" green="0.36032883770000002" blue="0.54360388390000003" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fod-1X-sk0">
+                                <rect key="frame" x="505" y="0.0" width="43" height="43"/>
+                                <animations/>
+                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                <state key="normal" image="close">
+                                    <color key="titleColor" red="0.078229683280000004" green="0.36032883770000002" blue="0.54360388390000003" alpha="1" colorSpace="calibratedRGB"/>
+                                </state>
+                                <connections>
+                                    <action selector="closeButtonPressed:" destination="krp-gK-XOU" eventType="touchUpInside" id="MWo-7E-nji"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <animations/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <constraints>
                             <constraint firstItem="EUH-mv-wni" firstAttribute="top" secondItem="c1L-L4-f13" secondAttribute="bottom" constant="8" id="0rb-BA-drM"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="fod-1X-sk0" secondAttribute="trailing" id="4Rs-C4-nMU"/>
                             <constraint firstItem="CGq-Df-MHe" firstAttribute="centerX" secondItem="daX-wS-bkE" secondAttribute="centerX" id="EYc-n5-8So"/>
                             <constraint firstItem="c2h-X6-I4j" firstAttribute="top" secondItem="BKl-Xa-unQ" secondAttribute="bottom" constant="8" id="HEH-lg-KGH"/>
                             <constraint firstItem="BKl-Xa-unQ" firstAttribute="leading" secondItem="tSm-7J-Qfq" secondAttribute="leadingMargin" id="HMF-Ke-RZR"/>
                             <constraint firstItem="EUH-mv-wni" firstAttribute="trailing" secondItem="tSm-7J-Qfq" secondAttribute="trailingMargin" id="L2V-tE-QXS"/>
                             <constraint firstItem="EUH-mv-wni" firstAttribute="leading" secondItem="tSm-7J-Qfq" secondAttribute="leadingMargin" id="NWo-BA-h8e"/>
                             <constraint firstItem="c2h-X6-I4j" firstAttribute="top" secondItem="daX-wS-bkE" secondAttribute="bottom" id="Qia-dn-sRG"/>
+                            <constraint firstItem="fod-1X-sk0" firstAttribute="top" secondItem="c1L-L4-f13" secondAttribute="bottom" id="W8b-xM-NIw"/>
                             <constraint firstItem="BKl-Xa-unQ" firstAttribute="top" secondItem="EUH-mv-wni" secondAttribute="bottom" id="kfZ-02-alk"/>
                             <constraint firstItem="daX-wS-bkE" firstAttribute="top" secondItem="CGq-Df-MHe" secondAttribute="bottom" constant="-2" id="tIY-gH-MkZ"/>
                             <constraint firstItem="BKl-Xa-unQ" firstAttribute="trailing" secondItem="tSm-7J-Qfq" secondAttribute="trailingMargin" id="tad-7G-Pip"/>
@@ -699,13 +714,14 @@
                     </view>
                     <toolbarItems/>
                     <connections>
+                        <outlet property="closeButton" destination="fod-1X-sk0" id="tgf-OL-Mta"/>
                         <outlet property="foundAddressLabel" destination="BKl-Xa-unQ" id="zo4-oa-TmI"/>
                         <outlet property="foundSnowZoneLetter" destination="daX-wS-bkE" id="eGb-G5-QFA"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="7Ec-zG-50W" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3950" y="-224"/>
+            <point key="canvasLocation" x="3014" y="-144"/>
         </scene>
         <!--Map Picker View Controller-->
         <scene sceneID="o2u-JA-bZm">
@@ -751,6 +767,7 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TSD-IY-04l">
                                 <rect key="frame" x="20" y="478" width="44" height="44"/>
                                 <animations/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="44" id="aEo-fe-jFc"/>
                                     <constraint firstAttribute="height" constant="44" id="pKy-f8-bZP"/>
@@ -763,7 +780,7 @@
                                 </connections>
                             </button>
                             <imageView userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="map-pin" translatesAutoresizingMaskIntoConstraints="NO" id="Kpb-mW-ebR">
-                                <rect key="frame" x="275" y="280" width="51" height="41"/>
+                                <rect key="frame" x="275" y="279" width="51" height="41"/>
                                 <animations/>
                             </imageView>
                         </subviews>
@@ -821,6 +838,7 @@
     </scenes>
     <resources>
         <image name="bg" width="512" height="512"/>
+        <image name="close" width="43" height="43"/>
         <image name="currentlocation" width="170" height="170"/>
         <image name="lane_tab" width="22" height="22"/>
         <image name="loader_tab" width="22" height="22"/>
