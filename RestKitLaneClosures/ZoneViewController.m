@@ -12,7 +12,11 @@
 #import "SnowZone.h"
 
 #define kZoneViewControllerServerBanUrl @"http://direct.hotdang.ca/comps/cis/snowzone_in_effect.php"
-#define kZoneViewControllerServerZoneUrl @"http://direct.hotdang.ca/comps/cis/cisproxy_getter.php?lat=%@&lon=%@&uid=%@"
+#define kZoneViewControllerServerZoneUrl @"http://direct.hotdang.ca/comps/cis/cisproxy_getter.php?lat=%4.8f&lon=%4.8f&uid=%@"
+
+#define kZoneViewControllerShareText @"I found my Winnipeg Snow Zone Letter: %@.\nI used the KnowYourZone App, powered by Hot Dang Interactive Media.\nFor More info, visit http://cis.hotdang.ca/"
+
+#define kZoneViewControllerNoZoneDetectedText @"You cannot share your zone, because you haven't successfully detected one yet. Try hitting 'refresh' or 'refine'.\nNote: Snow Zones are only allocated to residential addresses in Winnipeg, Manitoba."
 
 @interface ZoneViewController () {
     CLLocationCoordinate2D _lastCoordinates;
@@ -56,16 +60,35 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    _lastCoordinates = kCLLocationCoordinate2DInvalid;
+    _lastCoordinates = [self restoreCoordinatesFromPrefs];
 
     [_refineButton setHidden:YES];
     [_detailsButton setHidden:YES];
-    
-    // Do any additional setup after loading the view, typically from a nib.
+
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(postLocation:) name:@"LOCATION_FOUND" object:nil];
     self.displayingFront = YES;
     
     [self findMyZonefromDisk:YES];
+}
+
+- (void) saveCoordinatesToPrefs:(CLLocationCoordinate2D) coordinates {
+    if (CLLocationCoordinate2DIsValid(coordinates)) {
+        [[NSUserDefaults standardUserDefaults] setDouble:coordinates.latitude forKey:@"lastLat"];
+        [[NSUserDefaults standardUserDefaults] setDouble:coordinates.longitude forKey:@"lastLng"];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+    }
+}
+
+- (CLLocationCoordinate2D) restoreCoordinatesFromPrefs {
+    double lat = [[NSUserDefaults standardUserDefaults] doubleForKey:@"lastLat"];
+    double lng = [[NSUserDefaults standardUserDefaults] doubleForKey:@"lastLng"];
+    
+    if (lat == 0 || lng == 0) {
+        [self showDisclaimer];
+    }
+    
+    CLLocationCoordinate2D coordinates = CLLocationCoordinate2DMake(lat, lng);
+    return coordinates;
 }
 
 - (void)flip {
@@ -153,7 +176,10 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (void)setCurrentBanText:(NSString *)banText {
-    
+    if (! banText) {
+        self.currentBanLabel.text = @"No current bans reported at this time.";
+    }
+
     NSMutableParagraphStyle *style =  [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
     style.alignment = NSTextAlignmentCenter;
     style.firstLineHeadIndent = 6.0f;
@@ -177,7 +203,6 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
                 
                 NSString *jsonData = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
                 
-                NSLog(@"JSON Data: %@", jsonData);
                 NSMutableDictionary *returnedDict = [NSJSONSerialization JSONObjectWithData:[jsonData dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingAllowFragments error:&error];
                 
                 dispatch_async(dispatch_get_main_queue(), ^{
@@ -187,15 +212,14 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (void)postLocation:(NSNotification *)notification {
-    
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    NSString *lat = [defaults objectForKey:@"LAT"];
-    NSString *lng = [defaults objectForKey:@"LNG"];
-    NSLog(@"Found location: %@, %@", lat, lng);
-    _lastCoordinates = CLLocationCoordinate2DMake([lat doubleValue], [lng doubleValue]);
-    
     // type
-    NSString *urlToUse = [[NSString alloc] initWithFormat:kZoneViewControllerServerZoneUrl, lat, lng, [[NSUserDefaults standardUserDefaults] objectForKey:@"uid"]];
+    NSDictionary *userInfo = notification.userInfo;
+    double lat = [userInfo[@"lat"] doubleValue];
+    double lng = [userInfo[@"lng"] doubleValue];
+    _lastCoordinates = CLLocationCoordinate2DMake(lat, lng);
+    [self saveCoordinatesToPrefs:_lastCoordinates];
+    
+    NSString *urlToUse = [[NSString alloc] initWithFormat:kZoneViewControllerServerZoneUrl, _lastCoordinates.latitude, _lastCoordinates.longitude, [[NSUserDefaults standardUserDefaults] objectForKey:@"uid"]];
     [self postData:urlToUse];
 }
 
@@ -206,9 +230,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     // set button titles.
     if (jsonDictionary.count < 1) {
         NSLog(@"No data returned.");
-        _snowZoneLabel.text = @"N/A";
-        _nearAddressLabel.text = @"Unknown";
-        _electoralWardLabel.text = @"You don't seem to be anywhere where a snowzone exists";
+        [self setNoZoneFound];
         return;
     }
 
@@ -280,12 +302,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 - (IBAction)infoButtonPressed:(id)sender {
     [Answers logCustomEventWithName:@"InfoButtonPressed" customAttributes:nil];
-
-    UIAlertController *disclaimerAlert = [UIAlertController alertControllerWithTitle:@"Disclaimer" message:kZoneViewControllerDisclaimerText preferredStyle:UIAlertControllerStyleAlert];
-    [disclaimerAlert addAction:[UIAlertAction actionWithTitle:@"Understood" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
-        [disclaimerAlert dismissViewControllerAnimated:YES completion:nil];
-    }]];
-    [self presentViewController:disclaimerAlert animated:YES completion:nil];
+    [self showDisclaimer];
 }
 
 - (IBAction)mapPickerPressed:(id)sender {
@@ -309,8 +326,24 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     [self flip];
 }
 
-- (IBAction)refineButtonPressed:(id)sender {
+- (IBAction)shareButtonPressed:(id)sender {
+    NSString *stringResource = [NSString stringWithFormat:kZoneViewControllerShareText, _snowZoneLabel.text];
+    // TODO: have data about this zone saved, eg, hotdang.ca/zones/A
+    NSURL *URL = [NSURL URLWithString:@"http://cis.hotdang.ca"];
     
+    if (_snowZoneLabel.text.length > 0 && ![_snowZoneLabel.text isEqualToString:@"N/A"]) {
+        UIActivityViewController *activityViewController =
+        [[UIActivityViewController alloc] initWithActivityItems:@[stringResource, URL]applicationActivities:nil];
+        
+        [self presentViewController:activityViewController animated:YES completion:^{}];
+    } else {
+        [self showNoZoneCannotShareMessage];
+    }
+
+}
+
+- (IBAction)refineButtonPressed:(id)sender {
+    // already has a segue
 }
 
 - (IBAction)detailsButtonPressed:(id)sender {
@@ -321,23 +354,24 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     [self findMyZoneAgain:sender];
 }
 
-- (IBAction)actionPressed:(id)sender {
-    
-}
-
 - (void) setNoZoneFound {
-    self.nearAddressLabel.text = @"";
-    self.electoralWardLabel.text = @"";
-    
-    self.snowZoneLabel.text = @"...";
-    self.detailsButton.hidden = YES;
-    self.refineButton.hidden = NO;
+    _snowZoneLabel.text = @"N/A";
+    _nearAddressLabel.text = @"Unknown";
+    _electoralWardLabel.text = @"You don't seem to be anywhere where a snowzone exists";
+
+    CGFloat fontSize = 120.0f;
+    [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:fontSize]];
+
+    [_loadingRemoteDataIndicator stopAnimating];
+    [_refineButton setHidden:NO];
+    [_detailsButton setHidden:YES];
 }
 
 #pragma mark - MapPickerDelegate
 -(void)mapPickerDidPickZone:(SnowZone *)zone andLocation:(CLLocation *)location {
     
     _lastCoordinates = location.coordinate;
+    [self saveCoordinatesToPrefs:_lastCoordinates];
     
     if (!zone) {
         NSLog(@"Not a snowzone");
@@ -347,5 +381,32 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     
     [zone persistCollection:@[zone]];
     [self setLabelsWithSnowZone:zone];
+}
+
+
+
+- (void)showNoZoneCannotShareMessage {
+    if ([UIAlertController class]) {
+        UIAlertController *disclaimerAlert = [UIAlertController alertControllerWithTitle:@"No Zone Detected" message:kZoneViewControllerNoZoneDetectedText preferredStyle:UIAlertControllerStyleAlert];
+        [disclaimerAlert addAction:[UIAlertAction actionWithTitle:@"Got it!" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            [disclaimerAlert dismissViewControllerAnimated:YES completion:nil];
+        }]];
+        [self presentViewController:disclaimerAlert animated:YES completion:nil];
+    } else {
+        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"No Zone Detected" message:kZoneViewControllerNoZoneDetectedText delegate:self cancelButtonTitle:@"Got it!" otherButtonTitles: nil];
+        [alertView show];
+    }
+}
+- (void)showDisclaimer {
+    if ([UIAlertController class]) {
+        UIAlertController *disclaimerAlert = [UIAlertController alertControllerWithTitle:@"Disclaimer" message:kZoneViewControllerDisclaimerText preferredStyle:UIAlertControllerStyleAlert];
+        [disclaimerAlert addAction:[UIAlertAction actionWithTitle:@"Got it!" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            [disclaimerAlert dismissViewControllerAnimated:YES completion:nil];
+        }]];
+        [self presentViewController:disclaimerAlert animated:YES completion:nil];
+    } else {
+        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Disclaimer" message:kZoneViewControllerDisclaimerText delegate:self cancelButtonTitle:@"Got it!" otherButtonTitles: nil];
+        [alertView show];
+    }
 }
 @end

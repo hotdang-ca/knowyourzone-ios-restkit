@@ -11,6 +11,7 @@
 @interface AddressSearchBarViewController ()
 @property (weak, nonatomic) IBOutlet UILabel *foundAddressLabel;
 @property (weak, nonatomic) IBOutlet UILabel *foundSnowZoneLetter;
+@property (weak, nonatomic) IBOutlet UIButton *closeButton;
 
 @end
 
@@ -19,6 +20,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
+    [self regionWillChange:nil];
 }
 
 -(void)viewDidAppear:(BOOL)animated {
@@ -51,16 +53,18 @@
 }
 
 - (void)regionDidChange:(NSNotification *)notification {
-    NSLog(@"Did receive regionDidChange notification");
     _foundAddressLabel.text = notification.userInfo[@"newAddress"];
     _foundAddressLabel.textColor = [UIColor darkTextColor];
     
-    NSString *snowZoneLetter = notification.userInfo[@"snowZone"];
-    CGFloat fontSize = snowZoneLetter.length < 5 ? 14.0f : 9.0f;
+    NSString *snowZoneLetter = notification.userInfo[@"snowZone"] ?: @"There is no snow zone letter assigned here.";
+    
+    CGFloat fontSize = snowZoneLetter.length < 20 ? 24.0f : 11.0f;
     [_foundSnowZoneLetter setFont:[UIFont fontWithName:_foundSnowZoneLetter.font.fontName size:fontSize]];
-    
-    _foundSnowZoneLetter.text = notification.userInfo[@"snowZone"];
-    
+    _foundSnowZoneLetter.text = snowZoneLetter;
+}
+
+-(IBAction)closeButtonPressed:(id)sender {
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"MapViewClosing" object:nil];
 }
 
 @end
