@@ -250,15 +250,23 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 - (void)setLabelsWithSnowZone:(SnowZone *)snowZone {
     [_loadingRemoteDataIndicator stopAnimating];
 
-    if (! snowZone.hasSnowZone) {
+    // hide all of them after the first time we try to set a snow zone
+    if (! snowZone.electoralWard) {
         [_detailsButton setHidden:YES];
+        
     } else {
         [_detailsButton setHidden:NO];
         [_refineButton setHidden:NO];
-        _detectNowButton.hidden = YES;
-        _pickFromMapButton.hidden = YES;
     }
     
+//    if (snowZone.hasSnowZone && ! snowZone.electoralWard) {
+//        _detectNowButton.hidden = YES;
+//        _pickFromMapButton.hidden = YES;
+//    } else {
+//        _detectNowButton.hidden = NO;
+//        _pickFromMapButton.hidden = NO;
+//    }
+
     _snowZoneLabel.text = snowZone.snowZone;
     CGFloat fontSize = snowZone.snowZone.length > 10 ? 14.0f : 120.0f;
     [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:fontSize]];
@@ -373,6 +381,9 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     CGFloat fontSize = 120.0f;
     [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:fontSize]];
 
+    _detectNowButton.hidden = YES;
+    _pickFromMapButton.hidden = YES;
+
     [_loadingRemoteDataIndicator stopAnimating];
     [_refineButton setHidden:NO];
     [_detailsButton setHidden:YES];
@@ -393,8 +404,6 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     [zone persistCollection:@[zone]];
     [self setLabelsWithSnowZone:zone];
 }
-
-
 
 - (void)showNoZoneCannotShareMessage {
     if ([UIAlertController class]) {
