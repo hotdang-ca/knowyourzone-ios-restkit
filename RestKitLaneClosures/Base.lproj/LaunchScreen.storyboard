@@ -3,6 +3,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="9049"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
     </dependencies>
     <scenes>
         <!--View Controller-->
@@ -16,8 +17,20 @@
                     <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
                         <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="bg" translatesAutoresizingMaskIntoConstraints="NO" id="SHE-d8-wNN">
+                                <rect key="frame" x="0.0" y="64" width="600" height="536"/>
+                                <animations/>
+                            </imageView>
+                        </subviews>
                         <animations/>
                         <color key="backgroundColor" red="0.078229683280000004" green="0.36032883770000002" blue="0.54360388390000003" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="SHE-d8-wNN" firstAttribute="top" secondItem="Llm-lL-Icb" secondAttribute="bottom" id="HIM-pD-dJH"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="SHE-d8-wNN" secondAttribute="trailing" constant="-20" id="MCj-wa-WXo"/>
+                            <constraint firstItem="xb3-aO-Qok" firstAttribute="top" secondItem="SHE-d8-wNN" secondAttribute="bottom" id="XBT-WM-EGm"/>
+                            <constraint firstItem="SHE-d8-wNN" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leadingMargin" constant="-20" id="bW5-vY-q4d"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="ohT-4C-ka9"/>
                 </viewController>
@@ -45,4 +58,7 @@
             <point key="canvasLocation" x="53" y="375"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="bg" width="512" height="512"/>
+    </resources>
 </document>

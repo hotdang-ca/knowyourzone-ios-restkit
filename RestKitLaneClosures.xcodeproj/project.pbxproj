@@ -467,7 +467,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = ca.hotdang.knowyourzone;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "ac1db159-5c10-4fb2-9b24-fd51277b5ec8";
+				PROVISIONING_PROFILE = "d6838943-ca54-432f-a962-abb5f1cb7a4a";
 			};
 			name = Release;
 		};

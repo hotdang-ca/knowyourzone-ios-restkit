@@ -14,13 +14,15 @@
 #define kZoneViewControllerServerBanUrl @"http://direct.hotdang.ca/comps/cis/snowzone_in_effect.php"
 #define kZoneViewControllerServerZoneUrl @"http://direct.hotdang.ca/comps/cis/cisproxy_getter.php?lat=%4.8f&lon=%4.8f&uid=%@"
 
-#define kZoneViewControllerShareText @"I found my Winnipeg Snow Zone Letter: %@.\nI used the KnowYourZone App, powered by Hot Dang Interactive Media.\nFor More info, visit http://cis.hotdang.ca/"
+#define kZoneViewControllerShareText @"I found my Winnipeg Snow Zone Letter: %@.\nI used the KnowYourZone App. \nFor More info, visit http://cis.hotdang.ca/"
 
 #define kZoneViewControllerNoZoneDetectedText @"You cannot share your zone, because you haven't successfully detected one yet. Try hitting 'refresh' or 'refine'.\nNote: Snow Zones are only allocated to residential addresses in Winnipeg, Manitoba."
 
 @interface ZoneViewController () {
     CLLocationCoordinate2D _lastCoordinates;
 }
+@property (weak, nonatomic) IBOutlet UIButton *detectNowButton;
+@property (weak, nonatomic) IBOutlet UIButton *pickFromMapButton;
 
 @property (weak, nonatomic) IBOutlet UIView *containingView;
 @property BOOL displayingFront;
@@ -84,7 +86,12 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     double lng = [[NSUserDefaults standardUserDefaults] doubleForKey:@"lastLng"];
     
     if (lat == 0 || lng == 0) {
+        _detectNowButton.hidden = NO;
+        _pickFromMapButton.hidden = NO;
         [self showDisclaimer];
+    } else {
+        _detectNowButton.hidden = YES;
+        _pickFromMapButton.hidden = YES;
     }
     
     CLLocationCoordinate2D coordinates = CLLocationCoordinate2DMake(lat, lng);
@@ -242,9 +249,15 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)setLabelsWithSnowZone:(SnowZone *)snowZone {
     [_loadingRemoteDataIndicator stopAnimating];
-    
-    [_refineButton setHidden:NO];
-    [_detailsButton setHidden:NO];
+
+    if (! snowZone.hasSnowZone) {
+        [_detailsButton setHidden:YES];
+    } else {
+        [_detailsButton setHidden:NO];
+        [_refineButton setHidden:NO];
+        _detectNowButton.hidden = YES;
+        _pickFromMapButton.hidden = YES;
+    }
     
     _snowZoneLabel.text = snowZone.snowZone;
     CGFloat fontSize = snowZone.snowZone.length > 10 ? 14.0f : 120.0f;
@@ -328,12 +341,10 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (IBAction)shareButtonPressed:(id)sender {
     NSString *stringResource = [NSString stringWithFormat:kZoneViewControllerShareText, _snowZoneLabel.text];
-    // TODO: have data about this zone saved, eg, hotdang.ca/zones/A
-    NSURL *URL = [NSURL URLWithString:@"http://cis.hotdang.ca"];
     
     if (_snowZoneLabel.text.length > 0 && ![_snowZoneLabel.text isEqualToString:@"N/A"]) {
         UIActivityViewController *activityViewController =
-        [[UIActivityViewController alloc] initWithActivityItems:@[stringResource, URL]applicationActivities:nil];
+        [[UIActivityViewController alloc] initWithActivityItems:@[stringResource]applicationActivities:nil];
         
         [self presentViewController:activityViewController animated:YES completion:^{}];
     } else {

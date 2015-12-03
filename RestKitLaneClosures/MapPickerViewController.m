@@ -35,10 +35,12 @@ static BOOL mapChangedFromUserInteraction = NO;
     [self makeDropShadowWithView:self.locateMeButton];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(mapViewWillClose:) name:@"MapViewClosing" object:nil];
-    
-    [self setupMap];
 }
 
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self setupMap];
+}
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
@@ -57,6 +59,10 @@ static BOOL mapChangedFromUserInteraction = NO;
     
     BOOL isValidCoordinates = CLLocationCoordinate2DIsValid(_initialCoordinates);
     
+    if (_initialCoordinates.latitude == 0 || _initialCoordinates.longitude == 0) {
+        isValidCoordinates = NO;
+    }
+    
     if (isValidCoordinates) {
         // showing them in the mapView
         NSLog(@"Valid coordinates passed in. Going to that location.");
@@ -71,6 +77,8 @@ static BOOL mapChangedFromUserInteraction = NO;
         // setting region to winnipeg
         NSLog(@"Start in WINNIPEG!");
         [_mapView setRegion:MKCoordinateRegionMakeWithDistance(CLLocationCoordinate2DMake(49.8994, -97.1392), 2000, 2000)];
+        mapChangedFromUserInteraction = YES;
+        [self mapView:_mapView regionDidChangeAnimated:YES];
     }
     
     [self.mapView setShowsPointsOfInterest:YES];
@@ -79,9 +87,6 @@ static BOOL mapChangedFromUserInteraction = NO;
 #pragma mark MapViewDelegate Methods
 -(void)mapView:(MKMapView *)mapView didUpdateUserLocation:(MKUserLocation *)userLocation {
     NSLog(@"DID UPDATE USER LOCATION.");
-    mapChangedFromUserInteraction = YES;
-    [self mapView:mapView regionDidChangeAnimated:YES];
-//    [self.mapView setRegion:mapRegion animated:YES];
 }
 
 - (BOOL)mapViewRegionDidChangeFromUserInteraction {
@@ -95,7 +100,6 @@ static BOOL mapChangedFromUserInteraction = NO;
     
     return NO;
 }
-
 
 - (void)mapView:(MKMapView *)mapView regionWillChangeAnimated:(BOOL)animated {
     mapChangedFromUserInteraction = [self mapViewRegionDidChangeFromUserInteraction];
@@ -251,7 +255,7 @@ static BOOL mapChangedFromUserInteraction = NO;
     
     [_mapView setRegion:region animated:TRUE];
     [_mapView regionThatFits:region];
-    
+
     mapChangedFromUserInteraction = YES;
     [self mapView:_mapView regionDidChangeAnimated:YES];
 }
