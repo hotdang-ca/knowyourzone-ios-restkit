@@ -14,6 +14,7 @@
 
 @interface MapPickerViewController () {
     SnowZone *lastSnowZone;
+    CLLocationCoordinate2D lastCoordinates;
 }
 
 @property (weak, nonatomic) IBOutlet MKMapView *mapView;
@@ -52,6 +53,20 @@
 
 -(void)setupMap {
     [self.mapView setDelegate:self];
+    
+    BOOL isValidCoordinates = CLLocationCoordinate2DIsValid(_initialCoordinates);
+    
+    if (isValidCoordinates) {
+        // showing them in the mapView
+        [_mapView setRegion:MKCoordinateRegionMakeWithDistance(_initialCoordinates, 250, 250) animated:YES];
+    } else if (_initialAddress) {
+
+    } else {
+        // setting region to winnipeg
+        NSLog(@"Start in WINNIPEG!");
+        [_mapView setRegion:MKCoordinateRegionMakeWithDistance(CLLocationCoordinate2DMake(49.8994, -97.1392), 250, 250)];
+    }
+    
     [self requestLocation];
     [self.mapView setShowsPointsOfInterest:YES];
 }
@@ -125,6 +140,8 @@ static BOOL mapChangedFromUserInteraction = NO;
         }
         CLLocation *droppedPinLocation = [[CLLocation alloc] initWithLatitude:mapView.region.center.latitude longitude:mapView.region.center.longitude];
 
+        lastCoordinates = droppedPinLocation.coordinate;
+        
         [self getSnapshot];
         
         [self.geocoder reverseGeocodeLocation:droppedPinLocation completionHandler:^(NSArray *placemarks, NSError *error) {
@@ -147,6 +164,7 @@ static BOOL mapChangedFromUserInteraction = NO;
                             NSArray *zones = [returnedDict objectForKey:@"zone"];
                             
                             if ([zones count] == 0 || [[zones firstObject]count] == 0) {
+                                lastSnowZone = nil;
                                 // empty
                                 // return
                                 return;
@@ -218,9 +236,13 @@ static BOOL mapChangedFromUserInteraction = NO;
 }
 
 - (IBAction)useAddressPressed:(id)sender {
+    CLLocation *lastLocation = [[CLLocation alloc] initWithLatitude:lastCoordinates.latitude longitude:lastCoordinates.longitude];
     
-    if (lastSnowZone && self.delegate) {
-        [self.delegate mapPickerDidPickZone:[lastSnowZone copy]];
+    if (lastSnowZone) {
+
+        [self.delegate mapPickerDidPickZone:[lastSnowZone copy] andLocation:lastLocation];
+    } else {
+        [self.delegate mapPickerDidPickZone:nil andLocation:lastLocation];
     }
     
     [self dismissViewControllerAnimated:YES completion:nil];

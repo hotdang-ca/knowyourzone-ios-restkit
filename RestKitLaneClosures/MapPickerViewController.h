@@ -12,10 +12,13 @@
 @class SnowZone;
 
 @protocol MapPickerDelegate <NSObject>
--(void)mapPickerDidPickZone:(SnowZone *)zone;
+-(void)mapPickerDidPickZone:(SnowZone *)zone andLocation:(CLLocation *)location;
 @end
 
 @interface MapPickerViewController : UIViewController <MKMapViewDelegate,CLLocationManagerDelegate>
 @property (weak) id<MapPickerDelegate> delegate;
+@property (nonatomic) CLLocationCoordinate2D initialCoordinates;
+@property (nonatomic) NSString *initialAddress;
+
 @end
 
