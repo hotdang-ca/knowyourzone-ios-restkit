@@ -14,7 +14,14 @@
 #define kZoneViewControllerServerBanUrl @"http://direct.hotdang.ca/comps/cis/snowzone_in_effect.php"
 #define kZoneViewControllerServerZoneUrl @"http://direct.hotdang.ca/comps/cis/cisproxy_getter.php?lat=%@&lon=%@&uid=%@"
 
-@interface ZoneViewController ()
+@interface ZoneViewController () {
+    CLLocationCoordinate2D _lastCoordinates;
+}
+
+@property (weak, nonatomic) IBOutlet UIView *containingView;
+@property BOOL displayingFront;
+@property (weak, nonatomic) IBOutlet UIView *frontPanelView;
+@property (weak, nonatomic) IBOutlet UIScrollView *rearPanelScrollView;
 
 /// Near Address
 @property (weak, nonatomic) IBOutlet UILabel *nearAddressLabel;
@@ -31,7 +38,10 @@
 @property (weak, nonatomic) IBOutlet UILabel *parkingZoneLabel;
 
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *loadingRemoteDataIndicator;
-@property (weak, nonatomic) IBOutlet UIButton *btnDetectAgain;
+
+@property (weak, nonatomic) IBOutlet UIButton *detailsButton;
+@property (weak, nonatomic) IBOutlet UIButton *refineButton;
+
 @property (weak, nonatomic) IBOutlet UILabel *currentBanLabel;
 @end
 
@@ -45,9 +55,40 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    
+    _lastCoordinates = kCLLocationCoordinate2DInvalid;
+
+    [_refineButton setHidden:YES];
+    [_detailsButton setHidden:YES];
+    
     // Do any additional setup after loading the view, typically from a nib.
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(postLocation:) name:@"LOCATION_FOUND" object:nil];
+    self.displayingFront = YES;
+    
     [self findMyZonefromDisk:YES];
+}
+
+- (void)flip {
+    [UIView transitionWithView:self.containingView
+                      duration:0.75
+                       options:(_displayingFront ? UIViewAnimationOptionTransitionFlipFromRight :
+                                UIViewAnimationOptionTransitionFlipFromLeft)
+                    animations: ^{
+                        if(_displayingFront) {
+                            self.frontPanelView.hidden = true;
+                            self.rearPanelScrollView.hidden = false;
+                        }
+                        else {
+                            self.frontPanelView.hidden = false;
+                            self.rearPanelScrollView.hidden = true;
+                        }
+                    }
+     
+                    completion:^(BOOL finished) {
+                        if (finished) {
+                            _displayingFront = !_displayingFront;
+                        }
+                    }];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -151,6 +192,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     NSString *lat = [defaults objectForKey:@"LAT"];
     NSString *lng = [defaults objectForKey:@"LNG"];
     NSLog(@"Found location: %@, %@", lat, lng);
+    _lastCoordinates = CLLocationCoordinate2DMake([lat doubleValue], [lng doubleValue]);
     
     // type
     NSString *urlToUse = [[NSString alloc] initWithFormat:kZoneViewControllerServerZoneUrl, lat, lng, [[NSUserDefaults standardUserDefaults] objectForKey:@"uid"]];
@@ -178,14 +220,16 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)setLabelsWithSnowZone:(SnowZone *)snowZone {
     [_loadingRemoteDataIndicator stopAnimating];
-    _btnDetectAgain.hidden = NO;
+    
+    [_refineButton setHidden:NO];
+    [_detailsButton setHidden:NO];
     
     _snowZoneLabel.text = snowZone.snowZone;
-    CGFloat fontSize = snowZone.snowZone.length > 5 ? 14.0f : 96.0f;
+    CGFloat fontSize = snowZone.snowZone.length > 10 ? 14.0f : 120.0f;
     [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:fontSize]];
     
     if (snowZone.nearAddress.length == 0) {
-        _nearAddressLabel.text = @"Unspecified";
+        _nearAddressLabel.text = @" ";
     } else {
         _nearAddressLabel.text = snowZone.nearAddress;
     }
@@ -254,12 +298,53 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 -(void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.identifier isEqualToString:@"MapPickerSegue"]) {
         MapPickerViewController *mapPicker = (MapPickerViewController *)segue.destinationViewController;
+        
+        mapPicker.initialCoordinates = _lastCoordinates;
+        
         mapPicker.delegate = self;
     }
 }
 
+- (IBAction)backButtonPressed:(id)sender {
+    [self flip];
+}
+
+- (IBAction)refineButtonPressed:(id)sender {
+    
+}
+
+- (IBAction)detailsButtonPressed:(id)sender {
+    [self flip];
+}
+
+- (IBAction)refreshPressed:(id)sender {
+    [self findMyZoneAgain:sender];
+}
+
+- (IBAction)actionPressed:(id)sender {
+    
+}
+
+- (void) setNoZoneFound {
+    self.nearAddressLabel.text = @"";
+    self.electoralWardLabel.text = @"";
+    
+    self.snowZoneLabel.text = @"...";
+    self.detailsButton.hidden = YES;
+    self.refineButton.hidden = NO;
+}
+
 #pragma mark - MapPickerDelegate
--(void)mapPickerDidPickZone:(SnowZone *)zone {
+-(void)mapPickerDidPickZone:(SnowZone *)zone andLocation:(CLLocation *)location {
+    
+    _lastCoordinates = location.coordinate;
+    
+    if (!zone) {
+        NSLog(@"Not a snowzone");
+        [self setNoZoneFound];
+        return;
+    }
+    
     [zone persistCollection:@[zone]];
     [self setLabelsWithSnowZone:zone];
 }
