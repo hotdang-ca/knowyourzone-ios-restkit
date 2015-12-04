@@ -259,14 +259,15 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
         [_refineButton setHidden:NO];
     }
     
-//    if (snowZone.hasSnowZone && ! snowZone.electoralWard) {
-//        _detectNowButton.hidden = YES;
-//        _pickFromMapButton.hidden = YES;
-//    } else {
-//        _detectNowButton.hidden = NO;
-//        _pickFromMapButton.hidden = NO;
-//    }
+    if (snowZone.councillorName) {
+        _detectNowButton.hidden = YES;
+        _pickFromMapButton.hidden = YES;
+    } else {
+        _detectNowButton.hidden = NO;
+        _pickFromMapButton.hidden = NO;
+    }
 
+    
     _snowZoneLabel.text = snowZone.snowZone;
     CGFloat fontSize = snowZone.snowZone.length > 10 ? 14.0f : 120.0f;
     [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:fontSize]];
