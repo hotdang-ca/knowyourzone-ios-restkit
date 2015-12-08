@@ -11,7 +11,7 @@
 
 @interface ZoneViewController : UIViewController <MapPickerDelegate>
 - (IBAction)findMyZoneAgain:(id)sender;
-
+@property (nonatomic, strong) NSMutableArray *snowZones;
 
 @end
 

@@ -65,7 +65,6 @@ static BOOL mapChangedFromUserInteraction = NO;
     
     if (isValidCoordinates) {
         // showing them in the mapView
-        NSLog(@"Valid coordinates passed in. Going to that location.");
         // does this call RegionDidChange?
         [_mapView setRegion:MKCoordinateRegionMakeWithDistance(_initialCoordinates, 250, 250) animated:YES];
         mapChangedFromUserInteraction = YES;
@@ -75,7 +74,6 @@ static BOOL mapChangedFromUserInteraction = NO;
         
     } else {
         // setting region to winnipeg
-        NSLog(@"Start in WINNIPEG!");
         [_mapView setRegion:MKCoordinateRegionMakeWithDistance(CLLocationCoordinate2DMake(49.8994, -97.1392), 2000, 2000)];
         mapChangedFromUserInteraction = YES;
         [self mapView:_mapView regionDidChangeAnimated:YES];
@@ -86,7 +84,6 @@ static BOOL mapChangedFromUserInteraction = NO;
 
 #pragma mark MapViewDelegate Methods
 -(void)mapView:(MKMapView *)mapView didUpdateUserLocation:(MKUserLocation *)userLocation {
-    NSLog(@"DID UPDATE USER LOCATION.");
 }
 
 - (BOOL)mapViewRegionDidChangeFromUserInteraction {
@@ -106,7 +103,6 @@ static BOOL mapChangedFromUserInteraction = NO;
     
     if (mapChangedFromUserInteraction) {
         // user changed map region
-        NSLog(@"Region will change.");
         [[NSNotificationCenter defaultCenter] postNotificationName:@"RegionWillChange" object:nil];
     }
 }
@@ -165,7 +161,6 @@ static BOOL mapChangedFromUserInteraction = NO;
 - (void)mapView:(MKMapView *)mapView regionDidChangeAnimated:(BOOL)animated {
     if (mapChangedFromUserInteraction) {
         // user changed map region
-        NSLog(@"Region did change.");
         
         if (! self.geocoder) {
             self.geocoder = [[CLGeocoder alloc] init];

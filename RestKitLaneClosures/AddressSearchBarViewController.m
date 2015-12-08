@@ -25,7 +25,6 @@
 
 -(void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    NSLog(@"AddressSearchBarDidAppear");
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(regionWillChange:) name:@"RegionWillChange" object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(regionDidChange:) name:@"RegionDidChange" object:nil];

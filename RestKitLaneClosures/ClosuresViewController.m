@@ -174,8 +174,6 @@
 //        }];
 
         
-        NSLog(@"Need coordinates for:\n%@\n%@", firstPoint, lastPoint);
-        
     } else {
         // it's something else... maybe use the main address point
     }
