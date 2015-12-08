@@ -25,13 +25,29 @@
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "RestKitLaneClosures/MapPickerViewController.m"
-            timestampString = "470806305.563547"
+            filePath = "RestKitLaneClosures/ZoneViewController.m"
+            timestampString = "470849862.51412"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "260"
-            endingLineNumber = "260"
-            landmarkName = "-mapViewWillClose:"
+            startingLineNumber = "404"
+            endingLineNumber = "404"
+            landmarkName = "-mapPickerDidPickZone:andLocation:"
+            landmarkType = "5">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "RestKitLaneClosures/ZoneViewController.m"
+            timestampString = "470849785.057769"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "261"
+            endingLineNumber = "261"
+            landmarkName = "-setLabelsWithSnowZone:"
             landmarkType = "5">
          </BreakpointContent>
       </BreakpointProxy>

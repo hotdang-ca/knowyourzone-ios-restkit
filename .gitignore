@@ -1,3 +1,5 @@
 DerivedData/**
 Pods/**
 *.xcuserdatad/**
+UserInterfaceState.xcuserstate
+Breakpoints_v2.xcbkptlist
