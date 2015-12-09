@@ -24,6 +24,8 @@
 @property (strong, nonatomic) NSString *zoningCode;
 @property (strong, nonatomic) NSString *zoningDesc;
 
+@property (nonatomic) BOOL isLocationBased;
+
 -(instancetype)initWithJsonDictionary:(NSDictionary *)jsonData;
 
 -(void)persistCollection:(NSArray *)collection;

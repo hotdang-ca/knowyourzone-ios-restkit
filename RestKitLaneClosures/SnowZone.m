@@ -22,6 +22,7 @@ NSString * const kSnowZoneKeyWasteCalendarUrl = @"calendarUrl";
 NSString * const kSnowZoneKeyInsectMgmtZone = @"insectMgmtZone";
 NSString * const kSnowZoneKeyZoningCode = @"zoningCode";
 NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
+NSString * const kSnowZoneKeyIsLocationBased = @"isLocationBased";
 
 @implementation SnowZone
 
@@ -42,6 +43,9 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
         self.insectMgmtZone = [jsonData objectForKey:kSnowZoneKeyInsectMgmtZone];
         self.zoningCode = [jsonData objectForKey:kSnowZoneKeyZoningCode];
         self.zoningDesc = [jsonData objectForKey:kSnowZoneKeyZoningDesc];
+        
+        // not from dictionary
+        self.isLocationBased = NO;
     }
     return self;
 }
@@ -64,6 +68,9 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
         [copy setInsectMgmtZone:[self.insectMgmtZone copyWithZone:zone]];
         [copy setZoningCode:[self.zoningCode copyWithZone:zone]];
         [copy setZoningDesc:[self.zoningDesc copyWithZone:zone]];
+        
+        // no zone for this
+        [copy setIsLocationBased:self.isLocationBased];
     }
     
     return copy;
@@ -87,6 +94,9 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
         self.insectMgmtZone = [decoder decodeObjectForKey:kSnowZoneKeyInsectMgmtZone];
         self.zoningCode = [decoder decodeObjectForKey:kSnowZoneKeyZoningCode];
         self.zoningDesc = [decoder decodeObjectForKey:kSnowZoneKeyZoningDesc];
+        
+        self.isLocationBased = [decoder decodeBoolForKey:kSnowZoneKeyIsLocationBased];
+        
     }
     return self;
 }
@@ -106,6 +116,7 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
     [encoder encodeObject:self.insectMgmtZone forKey:kSnowZoneKeyInsectMgmtZone];
     [encoder encodeObject:self.zoningCode forKey:kSnowZoneKeyZoningCode];
     [encoder encodeObject:self.zoningDesc forKey:kSnowZoneKeyZoningDesc];
+    [encoder encodeBool:self.isLocationBased forKey:kSnowZoneKeyIsLocationBased];
 }
 
 -(void)persistCollection:(NSArray *)collection {
@@ -134,8 +145,10 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
     }
     NSString *filePath = [cachePath stringByAppendingPathComponent:@"CurrentSnowZone"];
 
+
     NSArray *zones = [NSKeyedUnarchiver unarchiveObjectWithData:[NSData dataWithContentsOfFile:filePath]];
     
+    // TODO: this might hold the secret to multi-zones saved to disk.
     SnowZone *zone = [zones firstObject];
     if (zone) {
         return zone;

@@ -21,6 +21,7 @@
 
 @interface ZoneViewController () {
     CLLocationCoordinate2D _lastCoordinates;
+    BOOL nextZoneIsLocationBased;
 }
 @property (weak, nonatomic) IBOutlet UIButton *detectNowButton;
 @property (weak, nonatomic) IBOutlet UIButton *pickFromMapButton;
@@ -149,8 +150,6 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)makeSnowZoneFromJsonDictionary:(NSDictionary *)jsonDictionary {
     // reset loading UI
-    [Answers logCustomEventWithName:@"ReceivedData" customAttributes:@{@"data":jsonDictionary}];
-    
     // set button titles.
     if (jsonDictionary.count < 1) {
         [self setNoZoneFound];
@@ -158,21 +157,36 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     }
     
     SnowZone *snowZone = [[SnowZone alloc] initWithJsonDictionary:jsonDictionary];
+    snowZone.isLocationBased = nextZoneIsLocationBased;
     
     [self addSnowZoneToCollection:snowZone];
-    
     [snowZone persistCollection:@[snowZone]];
-    
     [self setLabelsWithSnowZone:snowZone];
+    
+    nextZoneIsLocationBased = NO;
 }
 
 -(void)addSnowZoneToCollection:(SnowZone *)zone {
     if (!_snowZones) {
         _snowZones = [[NSMutableArray alloc] initWithArray:@[]];
     }
+
+    // TODO: add a segment for the number of zones we have.
+    // BUT... we only add the zone if it's non-location-based.
+    // If it is based on location, replace the location zone.
+    // We SHOULD always have the location zone at position 0,
+    // but that's not a hard-fast rule.
+    NSLog(@"%@ zones in storage.", @(_snowZones.count));
+    
+    SnowZone *lastSnowZone = _snowZones.lastObject;
+    if ([zone.snowZone isEqualToString:lastSnowZone.snowZone] &&
+        [zone.nearAddress isEqualToString:lastSnowZone.nearAddress]) {
+        NSLog(@"Already has this one.");
+        return;
+    }
     
     [_snowZones addObject:zone];
-    NSLog(@"%@ zones collected.", @(_snowZones.count));
+    NSLog(@"%@ zones now in collection.", @(_snowZones.count));
     
 }
 
@@ -404,10 +418,12 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     NSDictionary *userInfo = notification.userInfo;
     double lat = [userInfo[@"lat"] doubleValue];
     double lng = [userInfo[@"lng"] doubleValue];
+    
     _lastCoordinates = CLLocationCoordinate2DMake(lat, lng);
     [self saveCoordinatesToPrefs:_lastCoordinates];
     
     NSString *urlToUse = [[NSString alloc] initWithFormat:kZoneViewControllerServerZoneUrl, _lastCoordinates.latitude, _lastCoordinates.longitude, [[NSUserDefaults standardUserDefaults] objectForKey:@"uid"]];
+    nextZoneIsLocationBased = YES;
     [self postData:urlToUse];
 }
 
@@ -421,7 +437,8 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
         [self setNoZoneFound];
         return;
     }
-
+    
+    zone.isLocationBased = NO;
     [self addSnowZoneToCollection:zone];
     
     [zone persistCollection:@[zone]];
