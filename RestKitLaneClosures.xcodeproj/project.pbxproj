@@ -15,6 +15,7 @@
 		FE7055DE1C02214200E93D58 /* ClosureMapViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE7055DD1C02214200E93D58 /* ClosureMapViewController.m */; };
 		FE7055E01C02216A00E93D58 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE7055DF1C02216A00E93D58 /* MapKit.framework */; };
 		FE7055E31C02220D00E93D58 /* Pin.m in Sources */ = {isa = PBXBuildFile; fileRef = FE7055E21C02220D00E93D58 /* Pin.m */; };
+		FEB5C10D1C17CBEC004ADD0E /* ZoneNotificationController.m in Sources */ = {isa = PBXBuildFile; fileRef = FEB5C10C1C17CBEC004ADD0E /* ZoneNotificationController.m */; };
 		FEF8BC311C00087400CFFB67 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC301C00087400CFFB67 /* main.m */; };
 		FEF8BC341C00087400CFFB67 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC331C00087400CFFB67 /* AppDelegate.m */; };
 		FEF8BC371C00087400CFFB67 /* ClosuresViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF8BC361C00087400CFFB67 /* ClosuresViewController.m */; };
@@ -46,6 +47,8 @@
 		FE7055DF1C02216A00E93D58 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		FE7055E11C02220D00E93D58 /* Pin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Pin.h; sourceTree = "<group>"; };
 		FE7055E21C02220D00E93D58 /* Pin.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Pin.m; sourceTree = "<group>"; };
+		FEB5C10B1C17CBEC004ADD0E /* ZoneNotificationController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ZoneNotificationController.h; sourceTree = "<group>"; };
+		FEB5C10C1C17CBEC004ADD0E /* ZoneNotificationController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ZoneNotificationController.m; sourceTree = "<group>"; };
 		FEF8BC2C1C00087400CFFB67 /* RestKitLaneClosures.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RestKitLaneClosures.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FEF8BC301C00087400CFFB67 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		FEF8BC321C00087400CFFB67 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
@@ -205,6 +208,8 @@
 			children = (
 				FEF8BC611C002EE600CFFB67 /* LocationController.h */,
 				FEF8BC621C002EE600CFFB67 /* LocationController.m */,
+				FEB5C10B1C17CBEC004ADD0E /* ZoneNotificationController.h */,
+				FEB5C10C1C17CBEC004ADD0E /* ZoneNotificationController.m */,
 			);
 			name = Utilities;
 			sourceTree = "<group>";
@@ -334,6 +339,7 @@
 				FEF8BC631C002EE600CFFB67 /* LocationController.m in Sources */,
 				FEF8BC371C00087400CFFB67 /* ClosuresViewController.m in Sources */,
 				FEF8BC481C000C5E00CFFB67 /* LaneClosure.m in Sources */,
+				FEB5C10D1C17CBEC004ADD0E /* ZoneNotificationController.m in Sources */,
 				FE5926531C0A5F0A0092E7B3 /* SnowZone.m in Sources */,
 				FEF8BC5C1C002D8E00CFFB67 /* ZoneViewController.m in Sources */,
 				FEF8BC341C00087400CFFB67 /* AppDelegate.m in Sources */,

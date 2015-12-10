@@ -10,6 +10,7 @@
 #import "ZoneViewController.h"
 #import <Answers.h>
 #import "SnowZone.h"
+#import "ZoneNotificationController.h"
 
 #define kZoneViewControllerServerBanUrl @"http://direct.hotdang.ca/comps/cis/snowzone_in_effect.php"
 #define kZoneViewControllerServerZoneUrl @"http://direct.hotdang.ca/comps/cis/cisproxy_getter.php?lat=%4.8f&lon=%4.8f&uid=%@"
@@ -61,6 +62,12 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+
+    _snowZoneLabel.tag = kNotificationTagSnowZone;
+    _garbageDayLabel.tag = kNotificationTagGarbageDay;
+    
+    [_snowZoneLabel addObserver:[ZoneNotificationController sharedController] forKeyPath:@"text" options:0 context:NULL];
+    [_garbageDayLabel addObserver:[ZoneNotificationController sharedController] forKeyPath:@"text" options:0 context:NULL];
     
     _lastCoordinates = [self restoreCoordinatesFromPrefs];
 
