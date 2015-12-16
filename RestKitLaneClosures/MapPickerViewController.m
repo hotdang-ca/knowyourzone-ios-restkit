@@ -8,10 +8,11 @@
 #import "MapPickerViewController.h"
 #import <MapKit/MapKit.h>
 #import "SnowZone.h"
+#import <GoogleMaps/GoogleMaps.h>
 
 #define kZoneViewControllerServerZoneUrl @"http://direct.hotdang.ca/comps/cis/cisproxy_getter.php?lat=%f&lon=%f&uid=%@"
 
-@interface MapPickerViewController () {
+@interface MapPickerViewController () <GMSAutocompleteViewControllerDelegate> {
     SnowZone *lastSnowZone;
     CLLocationCoordinate2D lastCoordinates;
 }
@@ -20,6 +21,8 @@
 @property (weak, nonatomic) IBOutlet UIButton *useThisAddressButton;
 @property (weak, nonatomic) IBOutlet UIView *containerView;
 @property (weak, nonatomic) IBOutlet UIButton *locateMeButton;
+@property (weak, nonatomic) IBOutlet UIButton *enterAddressButton;
+
 @property (nonatomic) CLGeocoder *geocoder;
 
 @end
@@ -29,6 +32,7 @@ static BOOL mapChangedFromUserInteraction = NO;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    [GMSServices provideAPIKey:@"AIzaSyB_e0V2CMKE9IbuHxEIhPU-b0v6jBoxlL0"];
     // Do any additional setup after loading the view, typically from a nib.
     [self makeDropShadowWithView:self.useThisAddressButton];
     [self makeDropShadowWithView:self.containerView];
@@ -39,6 +43,7 @@ static BOOL mapChangedFromUserInteraction = NO;
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
+    
     [self setupMap];
 }
 - (void)didReceiveMemoryWarning {
@@ -265,4 +270,40 @@ static BOOL mapChangedFromUserInteraction = NO;
         //
     }];
 }
+
+- (IBAction)enterAddressPressed:(id)sender {
+    GMSAutocompleteViewController *acViewController = [[GMSAutocompleteViewController alloc] init];
+    acViewController.delegate = self;
+    GMSCoordinateBounds *bounds = [[GMSCoordinateBounds alloc] initWithCoordinate:CLLocationCoordinate2DMake(49.990084, -97.319641) coordinate:CLLocationCoordinate2DMake(49.781264, -96.940613)];
+    acViewController.autocompleteBounds = bounds;
+    
+    [self presentViewController:acViewController animated:YES completion:nil];
+}
+
+#pragma mark - Google Places Autocomplete Delegate methods
+- (void)viewController:(GMSAutocompleteViewController *)viewController didAutocompleteWithPlace:(GMSPlace *)place {
+    [self dismissViewControllerAnimated:YES completion:nil];
+    
+    // Do something with the selected place.
+    double latitude = place.coordinate.latitude;
+    double longitude = place.coordinate.longitude;
+    
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.75 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [_mapView setRegion:MKCoordinateRegionMakeWithDistance(CLLocationCoordinate2DMake(latitude, longitude), 250, 250) animated:YES];
+        mapChangedFromUserInteraction = YES;
+        [self mapView:_mapView regionDidChangeAnimated:YES];
+    });
+}
+
+- (void)viewController:(GMSAutocompleteViewController *)viewController didAutocompleteWithError:(NSError *)error {
+    [self dismissViewControllerAnimated:YES completion:nil];
+    // TODO: handle the error.
+    NSLog(@"Error: %@", [error description]);
+}
+
+// User canceled the operation.
+- (void)wasCancelled:(GMSAutocompleteViewController *)viewController {
+    [self dismissViewControllerAnimated:YES completion:nil];
+}
+
 @end
