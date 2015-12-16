@@ -767,10 +767,10 @@
                         </constraints>
                         <variation key="default">
                             <mask key="constraints">
+                                <exclude reference="4Rs-C4-nMU"/>
                                 <exclude reference="HEH-lg-KGH"/>
                                 <exclude reference="L2V-tE-QXS"/>
                                 <exclude reference="NWo-BA-h8e"/>
-                                <exclude reference="4Rs-C4-nMU"/>
                             </mask>
                         </variation>
                     </view>
@@ -845,6 +845,13 @@
                                 <rect key="frame" x="275" y="279" width="51" height="41"/>
                                 <animations/>
                             </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5fa-GZ-4iw">
+                                <rect key="frame" x="92" y="94" width="453" height="55"/>
+                                <animations/>
+                                <connections>
+                                    <action selector="enterAddressPressed:" destination="XSR-Tp-wgD" eventType="touchUpInside" id="hTh-Dn-1IO"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <animations/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
@@ -852,22 +859,37 @@
                             <constraint firstItem="eNl-5a-8Hh" firstAttribute="leading" secondItem="5XN-mD-mbM" secondAttribute="leadingMargin" constant="-4" id="1OI-x9-JOA"/>
                             <constraint firstItem="Kpb-mW-ebR" firstAttribute="centerX" secondItem="5XN-mD-mbM" secondAttribute="centerX" id="9q6-Zd-pxk"/>
                             <constraint firstItem="J0D-a2-Poq" firstAttribute="leading" secondItem="5XN-mD-mbM" secondAttribute="leadingMargin" constant="-16" id="9rz-ir-IHX"/>
+                            <constraint firstItem="5fa-GZ-4iw" firstAttribute="bottom" secondItem="eNl-5a-8Hh" secondAttribute="bottom" id="KYa-B3-1hN"/>
+                            <constraint firstItem="5fa-GZ-4iw" firstAttribute="top" secondItem="eNl-5a-8Hh" secondAttribute="top" id="NhX-a5-BtA"/>
                             <constraint firstItem="eNl-5a-8Hh" firstAttribute="trailing" secondItem="5XN-mD-mbM" secondAttribute="trailingMargin" constant="4" id="Oez-re-aCA"/>
                             <constraint firstItem="IEz-LY-o8R" firstAttribute="trailing" secondItem="5XN-mD-mbM" secondAttribute="trailingMargin" id="U4Y-5a-V9S"/>
+                            <constraint firstItem="5fa-GZ-4iw" firstAttribute="leading" secondItem="eNl-5a-8Hh" secondAttribute="leading" constant="60" id="U6E-gM-yVj"/>
+                            <constraint firstItem="5fa-GZ-4iw" firstAttribute="top" secondItem="apo-Fy-ek2" secondAttribute="bottom" id="UAe-Cm-qht"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="5fa-GZ-4iw" secondAttribute="trailing" id="UXx-LY-hje"/>
                             <constraint firstItem="Web-aC-b9q" firstAttribute="top" secondItem="J0D-a2-Poq" secondAttribute="bottom" id="WzT-0Z-2zk"/>
+                            <constraint firstItem="5fa-GZ-4iw" firstAttribute="trailing" secondItem="eNl-5a-8Hh" secondAttribute="trailing" id="YdE-Nr-8of"/>
                             <constraint firstItem="Web-aC-b9q" firstAttribute="top" secondItem="IEz-LY-o8R" secondAttribute="bottom" constant="26" id="YwT-Tc-1Yb"/>
                             <constraint firstItem="J0D-a2-Poq" firstAttribute="top" secondItem="apo-Fy-ek2" secondAttribute="bottom" constant="-64" id="Z7P-ci-xl8"/>
                             <constraint firstItem="TSD-IY-04l" firstAttribute="leading" secondItem="5XN-mD-mbM" secondAttribute="leadingMargin" id="cII-lT-arF"/>
                             <constraint firstItem="IEz-LY-o8R" firstAttribute="top" secondItem="TSD-IY-04l" secondAttribute="bottom" constant="8" id="fZ6-tL-ISH"/>
+                            <constraint firstItem="5fa-GZ-4iw" firstAttribute="leading" secondItem="5XN-mD-mbM" secondAttribute="leadingMargin" id="ic0-mQ-cDf"/>
                             <constraint firstItem="IEz-LY-o8R" firstAttribute="leading" secondItem="5XN-mD-mbM" secondAttribute="leadingMargin" id="k6A-TU-t9w"/>
                             <constraint firstAttribute="trailingMargin" secondItem="J0D-a2-Poq" secondAttribute="trailing" constant="-16" id="n4Z-el-Krc"/>
                             <constraint firstItem="eNl-5a-8Hh" firstAttribute="top" secondItem="apo-Fy-ek2" secondAttribute="bottom" constant="8" id="nFU-Tw-Ue8"/>
                             <constraint firstItem="Kpb-mW-ebR" firstAttribute="centerY" secondItem="5XN-mD-mbM" secondAttribute="centerY" id="qrr-p5-mk8"/>
                         </constraints>
+                        <variation key="default">
+                            <mask key="constraints">
+                                <exclude reference="UAe-Cm-qht"/>
+                                <exclude reference="UXx-LY-hje"/>
+                                <exclude reference="ic0-mQ-cDf"/>
+                            </mask>
+                        </variation>
                     </view>
                     <navigationItem key="navigationItem" id="W0W-cw-qJU"/>
                     <connections>
                         <outlet property="containerView" destination="eNl-5a-8Hh" id="40c-Xe-M5B"/>
+                        <outlet property="enterAddressButton" destination="5fa-GZ-4iw" id="ghj-7U-Cvt"/>
                         <outlet property="locateMeButton" destination="TSD-IY-04l" id="MIg-Zn-qxT"/>
                         <outlet property="mapView" destination="J0D-a2-Poq" id="HhZ-sJ-uP8"/>
                         <outlet property="useThisAddressButton" destination="IEz-LY-o8R" id="K2H-sn-Ah3"/>

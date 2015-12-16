@@ -6,5 +6,6 @@ target 'RestKitLaneClosures' do
   pod 'DTCollectionViewManager', '~> 3.1.2'
   pod 'Fabric'
   pod 'Crashlytics'
+  pod 'GoogleMaps'
 end
 
