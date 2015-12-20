@@ -267,13 +267,6 @@
                                                     <segue destination="XSR-Tp-wgD" kind="presentation" identifier="MapPickerSegue" id="ZH4-zA-mtB"/>
                                                 </connections>
                                             </button>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="W" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="G22-02-59M">
-                                                <rect key="frame" x="224" y="88" width="113" height="144"/>
-                                                <animations/>
-                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="120"/>
-                                                <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cG3-qO-axa">
                                                 <rect key="frame" x="291" y="270" width="92" height="34"/>
                                                 <animations/>
@@ -319,7 +312,7 @@
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sCp-UF-Cri">
-                                                <rect key="frame" x="233" y="216" width="94" height="34"/>
+                                                <rect key="frame" x="233" y="232" width="94" height="34"/>
                                                 <animations/>
                                                 <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                                 <constraints>
@@ -342,6 +335,13 @@
                                                     <action selector="plowScheduleButtonPressed:" destination="cNA-sC-M1U" eventType="touchUpInside" id="3L0-J8-v2u"/>
                                                 </connections>
                                             </button>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="W" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="G22-02-59M">
+                                                <rect key="frame" x="224" y="88" width="113" height="144"/>
+                                                <animations/>
+                                                <fontDescription key="fontDescription" name="Avenir-Medium" family="Avenir" pointSize="120"/>
+                                                <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
                                         </subviews>
                                         <animations/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -353,11 +353,12 @@
                                             <constraint firstItem="Lbb-nC-v9h" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Eyh-je-jai" secondAttribute="leading" constant="6" id="Bp8-ix-0kr"/>
                                             <constraint firstItem="g2P-tf-NzR" firstAttribute="top" secondItem="wHS-Az-jWF" secondAttribute="bottom" constant="55" id="DNb-dq-cpX"/>
                                             <constraint firstItem="Lbb-nC-v9h" firstAttribute="centerX" secondItem="q4e-jt-uP7" secondAttribute="centerX" id="Fmd-Ax-viF"/>
+                                            <constraint firstItem="pR0-YR-MMG" firstAttribute="top" secondItem="sCp-UF-Cri" secondAttribute="bottom" constant="4" id="GnG-ce-dMx"/>
                                             <constraint firstItem="7XP-mX-SL1" firstAttribute="top" secondItem="g2P-tf-NzR" secondAttribute="bottom" constant="6" id="MkX-8r-1Vy"/>
                                             <constraint firstItem="wHS-Az-jWF" firstAttribute="top" secondItem="Lbb-nC-v9h" secondAttribute="bottom" constant="8" id="Mw4-NL-Jks"/>
                                             <constraint firstItem="g2P-tf-NzR" firstAttribute="centerX" secondItem="wHS-Az-jWF" secondAttribute="centerX" id="OoH-yw-0kK"/>
                                             <constraint firstAttribute="bottom" secondItem="6Nt-P9-Jdj" secondAttribute="bottom" id="PiA-Rf-wrI"/>
-                                            <constraint firstItem="sCp-UF-Cri" firstAttribute="top" secondItem="G22-02-59M" secondAttribute="bottom" constant="-16" id="PtN-JJ-Y1p"/>
+                                            <constraint firstItem="sCp-UF-Cri" firstAttribute="top" secondItem="G22-02-59M" secondAttribute="bottom" constant="8" id="PtN-JJ-Y1p"/>
                                             <constraint firstItem="cG3-qO-axa" firstAttribute="leading" secondItem="6Nt-P9-Jdj" secondAttribute="trailing" constant="8" id="XI5-FL-EvT"/>
                                             <constraint firstItem="6Nt-P9-Jdj" firstAttribute="centerX" secondItem="Eyh-je-jai" secondAttribute="centerX" id="ZtE-6e-ne8"/>
                                             <constraint firstItem="q4e-jt-uP7" firstAttribute="top" secondItem="Eyh-je-jai" secondAttribute="top" constant="8" id="daH-rK-3nv"/>
@@ -374,6 +375,11 @@
                                             <constraint firstItem="G22-02-59M" firstAttribute="centerX" secondItem="Lbb-nC-v9h" secondAttribute="centerX" id="ykR-9h-acV"/>
                                             <constraint firstItem="Lbb-nC-v9h" firstAttribute="top" secondItem="q4e-jt-uP7" secondAttribute="bottom" constant="-3" id="zLR-5J-xYe"/>
                                         </constraints>
+                                        <variation key="default">
+                                            <mask key="constraints">
+                                                <exclude reference="PtN-JJ-Y1p"/>
+                                            </mask>
+                                        </variation>
                                     </view>
                                     <scrollView hidden="YES" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" misplaced="YES" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CTz-iK-njE">
                                         <rect key="frame" x="459" y="256" width="101" height="64"/>
