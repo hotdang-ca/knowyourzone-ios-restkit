@@ -23,6 +23,8 @@
 }
 @property (weak, nonatomic) IBOutlet UIButton *detectNowButton;
 @property (weak, nonatomic) IBOutlet UIButton *pickFromMapButton;
+@property (weak, nonatomic) IBOutlet UIButton *plowScheduleButton;
+@property (strong, nonatomic) NSString *plowScheduleAlertText;
 
 @property (weak, nonatomic) IBOutlet UIView *containingView;
 @property BOOL displayingFront;
@@ -48,6 +50,7 @@
 @property (weak, nonatomic) IBOutlet UIButton *detailsButton;
 @property (weak, nonatomic) IBOutlet UIButton *refineButton;
 
+@property (weak, nonatomic) IBOutlet UITextView *currentBanTextView;
 @property (weak, nonatomic) IBOutlet UILabel *currentBanLabel;
 @end
 
@@ -66,6 +69,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
     [_refineButton setHidden:YES];
     [_detailsButton setHidden:YES];
+    _currentBanTextView.userInteractionEnabled = YES;
 
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(postLocation:) name:@"LOCATION_FOUND" object:nil];
     self.displayingFront = YES;
@@ -160,7 +164,6 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     } else {
         [self setLabelsWithSnowZone:snowZone];
     }
-
 }
 
 - (void)getBansWithUrl:(NSString *)url {
@@ -184,18 +187,18 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)setCurrentBanText:(NSString *)banText {
     if (! banText) {
-        self.currentBanLabel.text = @"No current bans reported at this time.";
+        banText = @"No curren bans reported at this time.";
     }
-
-    NSMutableParagraphStyle *style =  [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
-    style.alignment = NSTextAlignmentCenter;
-    style.firstLineHeadIndent = 6.0f;
-    style.headIndent = 6.0f;
-    style.tailIndent = -6.0f;
-    
-    NSAttributedString *attrText = [[NSAttributedString alloc] initWithString:banText attributes:@{ NSParagraphStyleAttributeName : style}];
-    
-    self.currentBanLabel.attributedText = attrText;
+//
+//    NSMutableParagraphStyle *style =  [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
+//    style.alignment = NSTextAlignmentCenter;
+//    style.firstLineHeadIndent = 6.0f;
+//    style.headIndent = 6.0f;
+//    style.tailIndent = -6.0f;
+//    
+//    NSAttributedString *attrText = [[NSAttributedString alloc] initWithString:banText attributes:@{ NSParagraphStyleAttributeName : style}];
+//    
+    self.currentBanTextView.text = banText;
 }
 
 - (void)postData:(NSString*)url {
@@ -250,6 +253,16 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 - (void)setLabelsWithSnowZone:(SnowZone *)snowZone {
     [_loadingRemoteDataIndicator stopAnimating];
 
+    if (snowZone.plowSchedule) {
+        self.plowScheduleButton.hidden = NO;
+        self.plowScheduleAlertText = snowZone.plowSchedule;
+        [self plowScheduleButtonPressed:nil];
+        
+    } else {
+        self.plowScheduleAlertText = @"";
+        self.plowScheduleButton.hidden = YES;
+    }
+    
     // hide all of them after the first time we try to set a snow zone
     if (! snowZone.electoralWard) {
         [_detailsButton setHidden:YES];
@@ -429,5 +442,10 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
         UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Disclaimer" message:kZoneViewControllerDisclaimerText delegate:self cancelButtonTitle:@"Got it!" otherButtonTitles: nil];
         [alertView show];
     }
+}
+
+- (IBAction)plowScheduleButtonPressed:(id)sender {
+    UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Plow Schedule" message:self.plowScheduleAlertText delegate:self cancelButtonTitle:@"Got it!" otherButtonTitles: nil];
+    [alertView show];
 }
 @end

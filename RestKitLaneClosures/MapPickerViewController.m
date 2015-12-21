@@ -15,6 +15,7 @@
 @interface MapPickerViewController () <GMSAutocompleteViewControllerDelegate> {
     SnowZone *lastSnowZone;
     CLLocationCoordinate2D lastCoordinates;
+    CLLocationCoordinate2D _lastCenter;
 }
 
 @property (weak, nonatomic) IBOutlet MKMapView *mapView;
@@ -170,6 +171,11 @@ static BOOL mapChangedFromUserInteraction = NO;
 - (void)mapView:(MKMapView *)mapView regionDidChangeAnimated:(BOOL)animated {
     if (mapChangedFromUserInteraction) {
         // user changed map region
+        if (mapView.region.center.latitude == _lastCenter.latitude && mapView.region.center.longitude == _lastCenter.longitude) {
+            return;
+        }
+        
+        _lastCenter = mapView.region.center;
         NSLog(@"Region did change.");
         
         if (! self.geocoder) {
@@ -287,9 +293,10 @@ static BOOL mapChangedFromUserInteraction = NO;
     // Do something with the selected place.
     double latitude = place.coordinate.latitude;
     double longitude = place.coordinate.longitude;
-    
+
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.75 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        [_mapView setRegion:MKCoordinateRegionMakeWithDistance(CLLocationCoordinate2DMake(latitude, longitude), 250, 250) animated:YES];
+        
+    [_mapView setRegion:MKCoordinateRegionMakeWithDistance(CLLocationCoordinate2DMake(latitude, longitude), 250, 250) animated:YES];
         mapChangedFromUserInteraction = YES;
         [self mapView:_mapView regionDidChangeAnimated:YES];
     });

@@ -22,6 +22,7 @@ NSString * const kSnowZoneKeyWasteCalendarUrl = @"calendarUrl";
 NSString * const kSnowZoneKeyInsectMgmtZone = @"insectMgmtZone";
 NSString * const kSnowZoneKeyZoningCode = @"zoningCode";
 NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
+NSString * const kSnowZoneKeyPlowSchedule = @"plowSchedule";
 
 @implementation SnowZone
 
@@ -42,6 +43,8 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
         self.insectMgmtZone = [jsonData objectForKey:kSnowZoneKeyInsectMgmtZone];
         self.zoningCode = [jsonData objectForKey:kSnowZoneKeyZoningCode];
         self.zoningDesc = [jsonData objectForKey:kSnowZoneKeyZoningDesc];
+        self.plowSchedule = [jsonData objectForKey:kSnowZoneKeyPlowSchedule];
+        
     }
     return self;
 }
@@ -64,6 +67,7 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
         [copy setInsectMgmtZone:[self.insectMgmtZone copyWithZone:zone]];
         [copy setZoningCode:[self.zoningCode copyWithZone:zone]];
         [copy setZoningDesc:[self.zoningDesc copyWithZone:zone]];
+        [copy setPlowSchedule:[self.plowSchedule copyWithZone:zone]];
     }
     
     return copy;
@@ -87,6 +91,8 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
         self.insectMgmtZone = [decoder decodeObjectForKey:kSnowZoneKeyInsectMgmtZone];
         self.zoningCode = [decoder decodeObjectForKey:kSnowZoneKeyZoningCode];
         self.zoningDesc = [decoder decodeObjectForKey:kSnowZoneKeyZoningDesc];
+        self.plowSchedule = [decoder decodeObjectForKey:kSnowZoneKeyPlowSchedule];
+        
     }
     return self;
 }
@@ -106,6 +112,8 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
     [encoder encodeObject:self.insectMgmtZone forKey:kSnowZoneKeyInsectMgmtZone];
     [encoder encodeObject:self.zoningCode forKey:kSnowZoneKeyZoningCode];
     [encoder encodeObject:self.zoningDesc forKey:kSnowZoneKeyZoningDesc];
+    [encoder encodeObject:self.plowSchedule forKey:kSnowZoneKeyPlowSchedule];
+    
 }
 
 -(void)persistCollection:(NSArray *)collection {
