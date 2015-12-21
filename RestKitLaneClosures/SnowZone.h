@@ -23,6 +23,7 @@
 @property (strong, nonatomic) NSString *insectMgmtZone;
 @property (strong, nonatomic) NSString *zoningCode;
 @property (strong, nonatomic) NSString *zoningDesc;
+@property (strong, nonatomic) NSString *plowSchedule;
 
 -(instancetype)initWithJsonDictionary:(NSDictionary *)jsonData;
 
