@@ -52,6 +52,7 @@
 
 @property (weak, nonatomic) IBOutlet UITextView *currentBanTextView;
 @property (weak, nonatomic) IBOutlet UILabel *currentBanLabel;
+@property (weak, nonatomic) IBOutlet NSLayoutConstraint *banTextHeightConstraint;
 @end
 
 @implementation ZoneViewController
@@ -447,5 +448,19 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 - (IBAction)plowScheduleButtonPressed:(id)sender {
     UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Plow Schedule" message:self.plowScheduleAlertText delegate:self cancelButtonTitle:@"Got it!" otherButtonTitles: nil];
     [alertView show];
+}
+
+- (IBAction)toggleBanTextDisplay:(id)sender {
+    [self.view layoutSubviews];
+    
+    [UIView animateWithDuration:0.25 animations:^{
+        if (self.banTextHeightConstraint.constant == 0) {
+            self.banTextHeightConstraint.constant = 80;
+        } else {
+            self.banTextHeightConstraint.constant = 0;
+        }
+        
+        [self.view layoutSubviews];
+    }];
 }
 @end
