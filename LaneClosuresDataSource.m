@@ -64,7 +64,7 @@
     
     RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:mainObjectMapping method:RKRequestMethodAny pathPattern:nil keyPath:nil statusCodes:nil];
     
-    NSURL *url = [NSURL URLWithString:@"http://direct.hotdang.ca/comps/cis/lane_closures.php"];
+    NSURL *url = [NSURL URLWithString:@"https://cis.hotdang.ca/lane_closures.php"];
     
     NSURLRequest *request = [NSURLRequest requestWithURL:url];
     

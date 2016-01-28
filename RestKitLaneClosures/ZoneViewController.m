@@ -11,10 +11,10 @@
 #import <Answers.h>
 #import "SnowZone.h"
 
-#define kZoneViewControllerServerBanUrl @"http://direct.hotdang.ca/comps/cis/snowzone_in_effect.php"
-#define kZoneViewControllerServerZoneUrl @"http://direct.hotdang.ca/comps/cis/cisproxy_getter.php?lat=%4.8f&lon=%4.8f&uid=%@"
+#define kZoneViewControllerServerBanUrl @"https://cis.hotdang.ca/snowzone_in_effect.php"
+#define kZoneViewControllerServerZoneUrl @"https://cis.hotdang.ca/cisproxy_getter.php?lat=%4.8f&lon=%4.8f&uid=%@"
 
-#define kZoneViewControllerShareText @"I found my Winnipeg Snow Zone Letter: %@.\nI used the KnowYourZone App. \nFor More info, visit http://cis.hotdang.ca/"
+#define kZoneViewControllerShareText @"I found my Winnipeg Snow Zone Letter: %@.\nI used the KnowYourZone App. \nFor More info, visit https://cis.hotdang.ca/"
 
 #define kZoneViewControllerNoZoneDetectedText @"You cannot share your zone, because you haven't successfully detected one yet. Try hitting 'refresh' or 'refine'.\nNote: Snow Zones are only allocated to residential addresses in Winnipeg, Manitoba."
 
