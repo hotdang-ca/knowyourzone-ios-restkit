@@ -11,6 +11,7 @@
 		FE02FFB61C5A66B1008491F3 /* ReportsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE02FFB51C5A66B1008491F3 /* ReportsViewController.m */; };
 		FE02FFB91C5A686E008491F3 /* ReportTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FE02FFB81C5A686E008491F3 /* ReportTableViewCell.m */; };
 		FE02FFBB1C5A6D70008491F3 /* no-reports.png in Resources */ = {isa = PBXBuildFile; fileRef = FE02FFBA1C5A6D70008491F3 /* no-reports.png */; };
+		FE02FFBF1C5A8101008491F3 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = FE02FFC11C5A8101008491F3 /* Localizable.strings */; };
 		FE5926531C0A5F0A0092E7B3 /* SnowZone.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926521C0A5F0A0092E7B3 /* SnowZone.m */; };
 		FE5926561C0A870D0092E7B3 /* AddressSearchBarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926551C0A870D0092E7B3 /* AddressSearchBarViewController.m */; };
 		FE5926591C0A87590092E7B3 /* MapPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926581C0A87590092E7B3 /* MapPickerViewController.m */; };
@@ -42,6 +43,9 @@
 		FE02FFB71C5A686E008491F3 /* ReportTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReportTableViewCell.h; sourceTree = "<group>"; };
 		FE02FFB81C5A686E008491F3 /* ReportTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReportTableViewCell.m; sourceTree = "<group>"; };
 		FE02FFBA1C5A6D70008491F3 /* no-reports.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "no-reports.png"; sourceTree = "<group>"; };
+		FE02FFBE1C5A80C6008491F3 /* fr-CA */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr-CA"; path = "fr-CA.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
+		FE02FFC01C5A8101008491F3 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		FE02FFC21C5A810D008491F3 /* fr-CA */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr-CA"; path = "fr-CA.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		FE5926511C0A5F0A0092E7B3 /* SnowZone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SnowZone.h; sourceTree = "<group>"; };
 		FE5926521C0A5F0A0092E7B3 /* SnowZone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SnowZone.m; sourceTree = "<group>"; };
 		FE5926541C0A870D0092E7B3 /* AddressSearchBarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddressSearchBarViewController.h; sourceTree = "<group>"; };
@@ -142,6 +146,7 @@
 				FEF8BC561C002C7F00CFFB67 /* Views */,
 				FEF8BC3B1C00087400CFFB67 /* Assets.xcassets */,
 				FE59265A1C0A9CDB0092E7B3 /* Main.storyboard */,
+				FE02FFC11C5A8101008491F3 /* Localizable.strings */,
 				FEF8BC3D1C00087400CFFB67 /* LaunchScreen.storyboard */,
 				FEF8BC401C00087400CFFB67 /* Info.plist */,
 				FEF8BC2F1C00087400CFFB67 /* Supporting Files */,
@@ -267,6 +272,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"fr-CA",
 			);
 			mainGroup = FEF8BC231C00087400CFFB67;
 			productRefGroup = FEF8BC2D1C00087400CFFB67 /* Products */;
@@ -284,6 +290,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FE02FFBB1C5A6D70008491F3 /* no-reports.png in Resources */,
+				FE02FFBF1C5A8101008491F3 /* Localizable.strings in Resources */,
 				FEF8BC3F1C00087400CFFB67 /* LaunchScreen.storyboard in Resources */,
 				FEF8BC3C1C00087400CFFB67 /* Assets.xcassets in Resources */,
 				FEF8BC531C001E8C00CFFB67 /* LaneClosureCell.xib in Resources */,
@@ -366,10 +373,20 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
+		FE02FFC11C5A8101008491F3 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				FE02FFC01C5A8101008491F3 /* en */,
+				FE02FFC21C5A810D008491F3 /* fr-CA */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
 		FEF8BC3D1C00087400CFFB67 /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
 				FEF8BC3E1C00087400CFFB67 /* Base */,
+				FE02FFBE1C5A80C6008491F3 /* fr-CA */,
 			);
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";

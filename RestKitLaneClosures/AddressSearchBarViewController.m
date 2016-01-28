@@ -11,7 +11,9 @@
 @interface AddressSearchBarViewController ()
 @property (weak, nonatomic) IBOutlet UILabel *foundAddressLabel;
 @property (weak, nonatomic) IBOutlet UILabel *foundSnowZoneLetter;
+@property (weak, nonatomic) IBOutlet UILabel *snowZoneDescriptionLabel;
 @property (weak, nonatomic) IBOutlet UIButton *closeButton;
+@property (weak, nonatomic) IBOutlet UILabel *detectedAddressDescriptionLabel;
 
 @end
 
@@ -19,10 +21,15 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    [self localize];
     // Do any additional setup after loading the view.
     [self regionWillChange:nil];
 }
 
+- (void)localize {
+    self.snowZoneDescriptionLabel.text = NSLocalizedString(@"Snow Zone:", nil);
+    self.detectedAddressDescriptionLabel.text = NSLocalizedString(@"Detected Address", nil);
+}
 -(void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     NSLog(@"AddressSearchBarDidAppear");
@@ -47,7 +54,7 @@
 */
 
 - (void)regionWillChange:(NSNotification *)notification {
-    _foundAddressLabel.text = @"Searching...";
+    _foundAddressLabel.text = NSLocalizedString(@"Searching...", nil);
     _foundAddressLabel.textColor = [UIColor lightGrayColor];
     _foundSnowZoneLetter.text = @"";
 }
@@ -56,7 +63,7 @@
     _foundAddressLabel.text = notification.userInfo[@"newAddress"];
     _foundAddressLabel.textColor = [UIColor darkTextColor];
     
-    NSString *snowZoneLetter = notification.userInfo[@"snowZone"] ?: @"There is no snow zone letter assigned here.";
+    NSString *snowZoneLetter = notification.userInfo[@"snowZone"] ?: NSLocalizedString(@"There is no snow zone letter assigned here.", nil);
     
     CGFloat fontSize = snowZoneLetter.length < 20 ? 24.0f : 11.0f;
     [_foundSnowZoneLetter setFont:[UIFont fontWithName:_foundSnowZoneLetter.font.fontName size:fontSize]];

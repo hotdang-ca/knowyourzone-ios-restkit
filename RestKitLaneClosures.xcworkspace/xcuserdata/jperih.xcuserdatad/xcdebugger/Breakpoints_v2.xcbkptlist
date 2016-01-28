@@ -26,11 +26,11 @@
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "RestKitLaneClosures/ZoneViewController.m"
-            timestampString = "475689723.999919"
+            timestampString = "475695545.141969"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "262"
-            endingLineNumber = "262"
+            startingLineNumber = "274"
+            endingLineNumber = "274"
             landmarkName = "-setLabelsWithSnowZone:"
             landmarkType = "5">
          </BreakpointContent>

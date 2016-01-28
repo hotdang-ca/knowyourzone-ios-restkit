@@ -1,0 +1,70 @@
+/* 
+  Localizable.strings
+  RestKitLaneClosures
+
+  Created by James Perih on 2016-01-28.
+  Copyright © 2016 Hot Dang Interactive. All rights reserved.
+*/
+// describing the Know Your Zone program (but in a non-trademark-infrigement way)
+"Know Your Zone" = "Know Your Zone";
+
+// describing that the text below is what your snow zone letter (or a longer phrase) is your snow zone
+"Your Snow Zone Is..." = "Your Snow Zone Is...";
+
+// describing an action to correct an inaccurate address result, and open a map
+"Refine..." = "Refine...";
+
+// describing an action to reveal additional information about the zone result
+"Details..." = "Details...";
+"Plow Schedule" = "Plow Schedule";
+"Detect now..." = "Detect now...";
+"Pick From Map" = "Pick From Map";
+
+// describing one's own Snow Zone result, and the app used to retrieve it.
+"I found my Winnipeg Snow Zone Letter: %@\n I used the KnowYourZone App.\nFor more info, visit http://cis.hotdang.ca" = "I found my Winnipeg Snow Zone Letter: %@\n I used the KnowYourZone App.\nFor more info, visit http://cis.hotdang.ca";
+
+// describing text as the zone's waste collection day
+"Waste Collection:" = "Waste Collection:";
+
+// describing text as the zone's Electoral Ward
+"Electoral Ward:" = "Electoral Ward:";
+
+// describing text as the zone's Councillor name, number, web address
+"Councillor:" = "Councillor:";
+
+// describing text as the zone's zoning code and description
+"Zoning:" = "Zoning:";
+
+// describing text as the zone's assigned parking zone code or area name
+"Parking Zone:" = "Parking Zone:";
+
+// describing an action that returns the view to the previous screen
+"Back" = "Back";
+
+// describing the title of a block of text as being a disclaimer
+"Disclaimer" = "Disclaimer";
+
+// text describing an implied set of rules and information about the app
+"The detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address" = "The detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address";
+
+"You cannot share your zone, because you haven't successfully detected one yet. Try hitting 'refresh' or 'refine'.\nNote: Snow Zones are only allocated to residential addresses in Winnipeg, Manitoba." = "You cannot share your zone, because you haven't successfully detected one yet. Try hitting 'refresh' or 'refine'.\nNote: Snow Zones are only allocated to residential addresses in Winnipeg, Manitoba.";
+
+"Got it!" = "Got it!";
+
+"You don't seem to be anywhere where a snowzone exists" = "You don't seem to be anywhere where a snowzone exists";
+
+"Detected Address" = "Detected Address";
+"Snow Zone:" = "Snow Zone";
+"There is no snow zone letter assigned here." = "There is no snow zone letter assigned here.";
+"Use This Address!" = "Use This Address!";
+"Searching..." = "Searching...";
+
+/* android strings:
+"Location not Available" -- describes an announcement that the current geo-location is not present or available
+
+"Location Found!" -- describes an announcement that the location was found
+
+"No valid zone letter found yet." -- describes a situation where the snow zone is not yet known for this location
+
+"This app is meant to find your City of Winnipeg Snow Zone letter, as well as some other details. \n\nThe detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Refresh, Refine, or confirm your address. Written in Winnipeg by: James Robert Perih Hot Dang Interactive http://cis.hotdang.ca/" -- describing a bock of text that acts as a disclaimer or set of implied rules or terms of service.
+*/

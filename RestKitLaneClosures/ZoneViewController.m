@@ -14,13 +14,14 @@
 #define kZoneViewControllerServerBanUrl @"https://cis.hotdang.ca/snowzone_in_effect.php"
 #define kZoneViewControllerServerZoneUrl @"https://cis.hotdang.ca/cisproxy_getter.php?lat=%4.8f&lon=%4.8f&uid=%@"
 
-#define kZoneViewControllerShareText @"I found my Winnipeg Snow Zone Letter: %@.\nI used the KnowYourZone App. \nFor More info, visit https://cis.hotdang.ca/"
-
+#define kZoneViewControllerShareText @"I found my Winnipeg Snow Zone Letter: %@\n I used the KnowYourZone App.\nFor more info, visit http://cis.hotdang.ca"
 #define kZoneViewControllerNoZoneDetectedText @"You cannot share your zone, because you haven't successfully detected one yet. Try hitting 'refresh' or 'refine'.\nNote: Snow Zones are only allocated to residential addresses in Winnipeg, Manitoba."
 
 @interface ZoneViewController () {
     CLLocationCoordinate2D _lastCoordinates;
 }
+@property (weak, nonatomic) IBOutlet UILabel *yourZoneIsLabel;
+
 @property (weak, nonatomic) IBOutlet UIButton *detectNowButton;
 @property (weak, nonatomic) IBOutlet UIButton *pickFromMapButton;
 @property (weak, nonatomic) IBOutlet UIButton *plowScheduleButton;
@@ -30,6 +31,15 @@
 @property BOOL displayingFront;
 @property (weak, nonatomic) IBOutlet UIView *frontPanelView;
 @property (weak, nonatomic) IBOutlet UIScrollView *rearPanelScrollView;
+
+// Labels describing labels
+@property (weak, nonatomic) IBOutlet UILabel *wasteCollectionDescriptionLabel;
+@property (weak, nonatomic) IBOutlet UILabel *electoralWardDescriptionLabel;
+@property (weak, nonatomic) IBOutlet UILabel *councillorDescriptionLabel;
+@property (weak, nonatomic) IBOutlet UILabel *zoningDescriptionLabel;
+@property (weak, nonatomic) IBOutlet UILabel *parkingZoneDescriptionLabel;
+@property (weak, nonatomic) IBOutlet UIButton *backFromDetailsButton;
+
 
 /// Near Address
 @property (weak, nonatomic) IBOutlet UILabel *nearAddressLabel;
@@ -57,7 +67,7 @@
 
 @implementation ZoneViewController
 
-NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address.";
+NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address";
 
 - (UIStatusBarStyle) preferredStatusBarStyle {
     return UIStatusBarStyleLightContent;
@@ -65,6 +75,8 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    
+    [self localize];
     
     _lastCoordinates = [self restoreCoordinatesFromPrefs];
 
@@ -188,7 +200,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)setCurrentBanText:(NSString *)banText {
     if (! banText) {
-        banText = @"No curren bans reported at this time.";
+        banText = @"No current bans reported at this time.";
     }
 //
 //    NSMutableParagraphStyle *style =  [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
@@ -363,7 +375,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (IBAction)shareButtonPressed:(id)sender {
-    NSString *stringResource = [NSString stringWithFormat:kZoneViewControllerShareText, _snowZoneLabel.text];
+    NSString *stringResource = [NSString stringWithFormat:NSLocalizedString(kZoneViewControllerShareText, nil), _snowZoneLabel.text];
     
     if (_snowZoneLabel.text.length > 0 && ![_snowZoneLabel.text isEqualToString:@"N/A"]) {
         UIActivityViewController *activityViewController =
@@ -391,7 +403,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 - (void) setNoZoneFound {
     _snowZoneLabel.text = @"N/A";
     _nearAddressLabel.text = @"Unknown";
-    _electoralWardLabel.text = @"You don't seem to be anywhere where a snowzone exists";
+    _electoralWardLabel.text = NSLocalizedString(@"You don't seem to be anywhere where a snowzone exists", nil);
 
     CGFloat fontSize = 120.0f;
     [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:fontSize]];
@@ -423,30 +435,30 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 - (void)showNoZoneCannotShareMessage {
     if ([UIAlertController class]) {
         UIAlertController *disclaimerAlert = [UIAlertController alertControllerWithTitle:@"No Zone Detected" message:kZoneViewControllerNoZoneDetectedText preferredStyle:UIAlertControllerStyleAlert];
-        [disclaimerAlert addAction:[UIAlertAction actionWithTitle:@"Got it!" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        [disclaimerAlert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"Got it!", nil) style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
             [disclaimerAlert dismissViewControllerAnimated:YES completion:nil];
         }]];
         [self presentViewController:disclaimerAlert animated:YES completion:nil];
     } else {
-        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"No Zone Detected" message:kZoneViewControllerNoZoneDetectedText delegate:self cancelButtonTitle:@"Got it!" otherButtonTitles: nil];
+        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"No Zone Detected" message:kZoneViewControllerNoZoneDetectedText delegate:self cancelButtonTitle:NSLocalizedString(@"Got it!", nil) otherButtonTitles: nil];
         [alertView show];
     }
 }
 - (void)showDisclaimer {
     if ([UIAlertController class]) {
-        UIAlertController *disclaimerAlert = [UIAlertController alertControllerWithTitle:@"Disclaimer" message:kZoneViewControllerDisclaimerText preferredStyle:UIAlertControllerStyleAlert];
-        [disclaimerAlert addAction:[UIAlertAction actionWithTitle:@"Got it!" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        UIAlertController *disclaimerAlert = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Disclaimer", nil) message:NSLocalizedString(kZoneViewControllerDisclaimerText, nil) preferredStyle:UIAlertControllerStyleAlert];
+        [disclaimerAlert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"Got it!", nil) style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
             [disclaimerAlert dismissViewControllerAnimated:YES completion:nil];
         }]];
         [self presentViewController:disclaimerAlert animated:YES completion:nil];
     } else {
-        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Disclaimer" message:kZoneViewControllerDisclaimerText delegate:self cancelButtonTitle:@"Got it!" otherButtonTitles: nil];
+        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Disclaimer", nil) message:NSLocalizedString(kZoneViewControllerDisclaimerText, nil) delegate:self cancelButtonTitle:NSLocalizedString(@"Got it!", nil) otherButtonTitles: nil];
         [alertView show];
     }
 }
 
 - (IBAction)plowScheduleButtonPressed:(id)sender {
-    UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Plow Schedule" message:self.plowScheduleAlertText delegate:self cancelButtonTitle:@"Got it!" otherButtonTitles: nil];
+    UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Plow Schedule", nil) message:self.plowScheduleAlertText delegate:self cancelButtonTitle:NSLocalizedString(@"Got it!", nil) otherButtonTitles: nil];
     [alertView show];
 }
 
@@ -462,5 +474,25 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
         
         [self.view layoutSubviews];
     }];
+}
+
+-(void)localize {
+    [_refineButton setTitle:NSLocalizedString(@"Refine...", nil) forState:UIControlStateNormal];
+    [_detailsButton setTitle:NSLocalizedString(@"Details...", nil) forState:UIControlStateNormal];
+    _yourZoneIsLabel.text = NSLocalizedString(@"Your Snow Zone Is...", nil);
+    [_plowScheduleButton setTitle:NSLocalizedString(@"Plow Schedule", nil) forState:UIControlStateNormal];
+    [_detectNowButton setTitle:NSLocalizedString(@"Detect now...", nil) forState:UIControlStateNormal];
+    
+    _wasteCollectionDescriptionLabel.text = NSLocalizedString(@"Waste Collection:", nil);
+    _electoralWardDescriptionLabel.text = NSLocalizedString(@"Electoral Ward:", nil);
+    _councillorDescriptionLabel.text = NSLocalizedString(@"Councillor:", nil);
+    _zoningDescriptionLabel.text = NSLocalizedString(@"Zoning:", nil);
+    _parkingZoneDescriptionLabel.text = NSLocalizedString(@"Parking Zone:", nil);
+    
+    [_backFromDetailsButton setTitle:NSLocalizedString(@"Back", nil) forState:UIControlStateNormal];
+    
+    self.title = NSLocalizedString(@"Know Your Zone", nil);
+    
+    // pick from map button
 }
 @end

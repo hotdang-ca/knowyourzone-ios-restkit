@@ -186,8 +186,8 @@
                             <view contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MDf-4x-seU" userLabel="ContainerView">
                                 <rect key="frame" x="20" y="80" width="560" height="328"/>
                                 <subviews>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Eyh-je-jai">
-                                        <rect key="frame" x="0.0" y="0.0" width="560" height="320"/>
+                                    <view contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Eyh-je-jai">
+                                        <rect key="frame" x="0.0" y="0.0" width="151" height="320"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="6Nt-P9-Jdj" userLabel="CenteringView">
                                                 <rect key="frame" x="298" y="0.0" width="5" height="300"/>
@@ -360,12 +360,12 @@
                                         </variation>
                                     </view>
                                     <scrollView hidden="YES" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" misplaced="YES" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CTz-iK-njE">
-                                        <rect key="frame" x="459" y="256" width="101" height="64"/>
+                                        <rect key="frame" x="439" y="258" width="121" height="62"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="nTX-oa-SLv" userLabel="Content View">
-                                                <rect key="frame" x="-459" y="-240" width="540" height="282"/>
+                                                <rect key="frame" x="-439" y="-242" width="540" height="282"/>
                                                 <subviews>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Waste Collection:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yyk-lW-5oc">
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Waste Collection:" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yyk-lW-5oc">
                                                         <rect key="frame" x="178" y="0.0" width="116" height="20"/>
                                                         <fontDescription key="fontDescription" name="Avenir-Black" family="Avenir" pointSize="14"/>
                                                         <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
@@ -383,7 +383,7 @@
                                                         <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Electoral Ward:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3Ze-aQ-buo">
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Electoral Ward:" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3Ze-aQ-buo">
                                                         <rect key="frame" x="192" y="50" width="102" height="20"/>
                                                         <fontDescription key="fontDescription" name="Avenir-Black" family="Avenir" pointSize="14"/>
                                                         <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
@@ -439,7 +439,7 @@
                                                         <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Parking Zone:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VFE-I9-f4F">
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Parking Zone:" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VFE-I9-f4F">
                                                         <rect key="frame" x="201" y="184" width="93" height="20"/>
                                                         <fontDescription key="fontDescription" name="Avenir-Black" family="Avenir" pointSize="14"/>
                                                         <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
@@ -496,6 +496,7 @@
                                                     <constraint firstItem="yyk-lW-5oc" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="nTX-oa-SLv" secondAttribute="leading" priority="750" id="77e-gr-swO"/>
                                                     <constraint firstItem="AeH-1f-g2Z" firstAttribute="leading" secondItem="SBi-2Q-6Ze" secondAttribute="leading" id="7EO-yr-JJW"/>
                                                     <constraint firstItem="yyk-lW-5oc" firstAttribute="top" secondItem="nTX-oa-SLv" secondAttribute="top" id="7fU-t5-FWi"/>
+                                                    <constraint firstItem="eOs-S1-5RJ" firstAttribute="top" secondItem="3Ze-aQ-buo" secondAttribute="top" id="B8P-k0-P9O"/>
                                                     <constraint firstItem="sWP-L3-Ldh" firstAttribute="top" secondItem="3Ze-aQ-buo" secondAttribute="top" id="Eol-vc-nVb"/>
                                                     <constraint firstItem="VLh-BW-1os" firstAttribute="top" secondItem="AeH-1f-g2Z" secondAttribute="bottom" constant="-5" id="FKc-TX-4bg"/>
                                                     <constraint firstItem="1gx-83-7dp" firstAttribute="centerX" secondItem="nTX-oa-SLv" secondAttribute="centerX" id="HQR-60-Qyd"/>
@@ -508,6 +509,7 @@
                                                     <constraint firstItem="VFE-I9-f4F" firstAttribute="top" secondItem="5IY-gj-Yw8" secondAttribute="bottom" constant="8" id="Th8-Ze-FF0"/>
                                                     <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="SBi-2Q-6Ze" secondAttribute="trailing" id="Tp5-PZ-hVW"/>
                                                     <constraint firstItem="3Ze-aQ-buo" firstAttribute="top" secondItem="dMW-qC-rpC" secondAttribute="bottom" constant="8" id="UCO-8c-2yV"/>
+                                                    <constraint firstItem="VFE-I9-f4F" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="nTX-oa-SLv" secondAttribute="leading" id="UZu-PD-ENU"/>
                                                     <constraint firstAttribute="trailing" secondItem="VLh-BW-1os" secondAttribute="trailing" id="UpW-eP-jT0"/>
                                                     <constraint firstItem="sWP-L3-Ldh" firstAttribute="leading" secondItem="1gx-83-7dp" secondAttribute="trailing" id="VnW-k4-xb3"/>
                                                     <constraint firstItem="VLh-BW-1os" firstAttribute="leading" secondItem="SBi-2Q-6Ze" secondAttribute="leading" id="Wqj-mg-Qd9"/>
@@ -518,19 +520,29 @@
                                                     <constraint firstItem="zqT-ew-EbC" firstAttribute="leading" secondItem="1gx-83-7dp" secondAttribute="trailing" id="d3e-R9-b8T"/>
                                                     <constraint firstItem="5IY-gj-Yw8" firstAttribute="top" secondItem="R32-RE-YDc" secondAttribute="top" id="dGP-Zm-feb"/>
                                                     <constraint firstItem="1gx-83-7dp" firstAttribute="leading" secondItem="eOs-S1-5RJ" secondAttribute="trailing" id="dNB-YV-noc"/>
+                                                    <constraint firstItem="3Ze-aQ-buo" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="nTX-oa-SLv" secondAttribute="leading" id="fC3-ZZ-5Ow"/>
                                                     <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="dMW-qC-rpC" secondAttribute="trailing" constant="6" id="fem-Gx-4qb"/>
                                                     <constraint firstItem="AeH-1f-g2Z" firstAttribute="top" secondItem="SBi-2Q-6Ze" secondAttribute="bottom" constant="-3" id="jIa-7W-Zfz"/>
                                                     <constraint firstItem="dc4-gh-PP1" firstAttribute="top" secondItem="zqT-ew-EbC" secondAttribute="bottom" constant="16" id="jdm-Bs-liB"/>
+                                                    <constraint firstItem="eOs-S1-5RJ" firstAttribute="top" secondItem="3Ze-aQ-buo" secondAttribute="bottom" constant="8" id="kdD-cp-Oe3"/>
                                                     <constraint firstItem="1gx-83-7dp" firstAttribute="top" secondItem="nTX-oa-SLv" secondAttribute="top" id="nCs-Y8-dF4"/>
                                                     <constraint firstItem="eOs-S1-5RJ" firstAttribute="top" secondItem="sWP-L3-Ldh" secondAttribute="bottom" constant="8" id="og0-Kd-sDq"/>
                                                     <constraint firstItem="ozy-yA-gp4" firstAttribute="centerY" secondItem="dc4-gh-PP1" secondAttribute="centerY" id="pCf-gQ-LQc"/>
                                                     <constraint firstItem="1gx-83-7dp" firstAttribute="leading" secondItem="3Ze-aQ-buo" secondAttribute="trailing" id="pWa-aB-8pD"/>
                                                     <constraint firstItem="1gx-83-7dp" firstAttribute="leading" secondItem="yyk-lW-5oc" secondAttribute="trailing" id="s22-NS-6EI"/>
                                                     <constraint firstItem="drz-r7-MqM" firstAttribute="leading" secondItem="1gx-83-7dp" secondAttribute="trailing" id="sMb-rN-jPY"/>
+                                                    <constraint firstItem="drz-r7-MqM" firstAttribute="top" secondItem="yyk-lW-5oc" secondAttribute="top" id="uZy-AH-h7h"/>
                                                     <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="sWP-L3-Ldh" secondAttribute="trailing" id="vHH-Pp-JKC"/>
                                                     <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="drz-r7-MqM" secondAttribute="trailing" priority="750" id="wzj-qv-LKr"/>
                                                     <constraint firstItem="R32-RE-YDc" firstAttribute="top" secondItem="VLh-BW-1os" secondAttribute="bottom" constant="8" id="xYf-3Y-IGx"/>
                                                 </constraints>
+                                                <variation key="default">
+                                                    <mask key="constraints">
+                                                        <exclude reference="B8P-k0-P9O"/>
+                                                        <exclude reference="og0-Kd-sDq"/>
+                                                        <exclude reference="2l3-OG-tmR"/>
+                                                    </mask>
+                                                </variation>
                                             </view>
                                         </subviews>
                                         <color key="backgroundColor" white="0.0" alpha="0.38108836206896551" colorSpace="calibratedWhite"/>
@@ -614,20 +626,24 @@
                         </rightBarButtonItems>
                     </navigationItem>
                     <connections>
+                        <outlet property="backFromDetailsButton" destination="dc4-gh-PP1" id="eSF-jW-i99"/>
                         <outlet property="banTextHeightConstraint" destination="TVv-cH-ICI" id="ZBR-qx-sfh"/>
                         <outlet property="containingView" destination="MDf-4x-seU" id="sZU-d1-bH6"/>
                         <outlet property="councellorNameLabel" destination="SBi-2Q-6Ze" id="smg-9n-uuI"/>
                         <outlet property="councellorPhoneButton" destination="AeH-1f-g2Z" id="atA-03-39F"/>
                         <outlet property="councellorUrlButton" destination="VLh-BW-1os" id="yKv-Ly-kr5"/>
+                        <outlet property="councillorDescriptionLabel" destination="eOs-S1-5RJ" id="YUE-tY-6yU"/>
                         <outlet property="currentBanTextView" destination="PNw-qP-PmV" id="7qo-hI-iUp"/>
                         <outlet property="detailsButton" destination="cG3-qO-axa" id="hmM-nM-Ect"/>
                         <outlet property="detectNowButton" destination="g2P-tf-NzR" id="6vS-Nw-zaW"/>
+                        <outlet property="electoralWardDescriptionLabel" destination="3Ze-aQ-buo" id="eaF-Bl-9C1"/>
                         <outlet property="electoralWardLabel" destination="Lbb-nC-v9h" id="IOW-Bg-Nj0"/>
                         <outlet property="electoralWardListLabel" destination="sWP-L3-Ldh" id="ypp-Hs-E0c"/>
                         <outlet property="frontPanelView" destination="Eyh-je-jai" id="cu3-5J-VPs"/>
                         <outlet property="garbageDayLabel" destination="drz-r7-MqM" id="OiO-zx-3Ip"/>
                         <outlet property="loadingRemoteDataIndicator" destination="bjg-2o-rDj" id="b58-q5-n7g"/>
                         <outlet property="nearAddressLabel" destination="q4e-jt-uP7" id="iCD-OH-jZO"/>
+                        <outlet property="parkingZoneDescriptionLabel" destination="VFE-I9-f4F" id="YOV-qw-sri"/>
                         <outlet property="parkingZoneLabel" destination="zqT-ew-EbC" id="zPo-Nd-DU1"/>
                         <outlet property="pickFromMapButton" destination="7XP-mX-SL1" id="P54-xA-wb1"/>
                         <outlet property="pickupLocationLabel" destination="dMW-qC-rpC" id="FW7-bh-Psh"/>
@@ -635,7 +651,10 @@
                         <outlet property="rearPanelScrollView" destination="CTz-iK-njE" id="tlQ-6D-Fwm"/>
                         <outlet property="refineButton" destination="pR0-YR-MMG" id="gL3-dC-u7R"/>
                         <outlet property="snowZoneLabel" destination="G22-02-59M" id="Tof-Bc-Pyt"/>
+                        <outlet property="wasteCollectionDescriptionLabel" destination="yyk-lW-5oc" id="uvo-GN-je4"/>
+                        <outlet property="yourZoneIsLabel" destination="wHS-Az-jWF" id="KaE-uo-Fgh"/>
                         <outlet property="zoningCodeLabel" destination="5IY-gj-Yw8" id="R0w-Gf-xTK"/>
+                        <outlet property="zoningDescriptionLabel" destination="R32-RE-YDc" id="Hsb-oR-daD"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Lnl-s5-c5g" sceneMemberID="firstResponder"/>
@@ -873,8 +892,10 @@
                     <toolbarItems/>
                     <connections>
                         <outlet property="closeButton" destination="fod-1X-sk0" id="tgf-OL-Mta"/>
+                        <outlet property="detectedAddressDescriptionLabel" destination="EUH-mv-wni" id="9pE-X2-iVH"/>
                         <outlet property="foundAddressLabel" destination="BKl-Xa-unQ" id="zo4-oa-TmI"/>
                         <outlet property="foundSnowZoneLetter" destination="daX-wS-bkE" id="eGb-G5-QFA"/>
+                        <outlet property="snowZoneDescriptionLabel" destination="CGq-Df-MHe" id="3rQ-Dg-kc3"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="7Ec-zG-50W" userLabel="First Responder" sceneMemberID="firstResponder"/>

@@ -1,0 +1,72 @@
+/* 
+  Localizable.strings
+  RestKitLaneClosures
+
+  Created by James Perih on 2016-01-28.
+  Copyright © 2016 Hot Dang Interactive. All rights reserved.
+*/
+// describing the Know Your Zone program (but in a non-trademark-infrigement way)
+"Know Your Zone" = "Connaissez votre zone";
+
+// describing that the text below is what your snow zone letter (or a longer phrase) is your snow zone
+"Your Snow Zone Is..." = "Votre zone de déneigement est...";
+
+// describing an action to correct an inaccurate address result, and open a map
+"Refine..." = "Préciser...";
+
+// describing an action to reveal additional information about the zone result
+"Details..." = "Détails...";
+"Plow Schedule" = "calendrier de charrue";
+
+"Detect now..." = "Détecter...";
+"Pick From Map" = "Choisir l'emplacement";
+
+// describing one's own Snow Zone result, and the app used to retrieve it.
+"I found my Winnipeg Snow Zone Letter: %@\n I used the KnowYourZone App.\nFor more info, visit http://cis.hotdang.ca" = "J’ai trouvé la lettre qui correspond à ma zone de déneigement à Winnipeg : %@. \nJ’ai utilisé l’application \"Connaissez votre zone\". \nPour en savoir plus, consultez http://cis.hotdang.ca";
+
+// describing text as the zone's waste collection day
+"Waste Collection:" = "Collecte des déchets:";
+
+// describing text as the zone's Electoral Ward
+"Electoral Ward:" = "Circonscription électorale:";
+
+// describing text as the zone's Councillor name, number, web address
+"Councillor:" = "Conseiller(ère):";
+
+// describing text as the zone's zoning code and description
+"Zoning:" = "Zonage:";
+
+// describing text as the zone's assigned parking zone code or area name
+"Parking Zone:" = "Zone de stationnement:";
+
+// describing an action that returns the view to the previous screen
+"Back" = "Retour";
+
+// describing the title of a block of text as being a disclaimer
+"Disclaimer" = "Avis de non-responsabilité";
+
+// text describing an implied set of rules and information about the app
+"The detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address" = "La zone de déneigement repérée est basée sur les données d’emplacement géographique fournies par votre appareil cellulaire, et sont aussi exactes que ces données le permettent. Pour déterminer correctement votre zone, il vous faudra peut-être réessayer ou confirmer votre adresse.";
+
+"Got it!" = "Je l'ai!";
+
+"You don't seem to be anywhere where a snowzone exists" = "Pas certain...";
+
+"You cannot share your zone, because you haven't successfully detected one yet. Try hitting 'refresh' or 'refine'.\nNote: Snow Zones are only allocated to residential addresses in Winnipeg, Manitoba." = "Vous ne pouvez pas partager votre zone, parce que vous ne l'avez pas encore détecté avec succès un. Essayer de frapper «rafraîchissement» et «Préciser» \ NOTE: Zones de neige sont attribués uniquement aux adresses résidentielles à Winnipeg, au Manitoba.";
+
+"Detected Address" = "Adresse Ici";
+"Snow Zone:" = "Lettre «Snow Zone»";
+"There is no snow zone letter assigned here." = "Il n'y a sucune zones de neige assigné ici.";
+"Use This Address!" = "Utilise cette adresse";
+"Searching..." = "Découvrir...";
+
+
+/* android strings:
+"Location not Available" -- describes an announcement that the current geo-location is not present or available
+
+"Location Found!" -- describes an announcement that the location was found
+
+"No valid zone letter found yet." -- describes a situation where the snow zone is not yet known for this location
+
+"This app is meant to find your City of Winnipeg Snow Zone letter, as well as some other details. \n\nThe detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Refresh, Refine, or confirm your address. Written in Winnipeg by: James Robert Perih Hot Dang Interactive http://cis.hotdang.ca/" -- describing a bock of text that acts as a disclaimer or set of implied rules or terms of service.
+*/

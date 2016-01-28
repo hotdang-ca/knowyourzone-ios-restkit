@@ -44,9 +44,14 @@ static BOOL mapChangedFromUserInteraction = NO;
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    
+    [self localize];
     [self setupMap];
 }
+
+- (void)localize {
+    [_useThisAddressButton setTitle:NSLocalizedString(@"Use This Address!", nil) forState:UIControlStateNormal];
+}
+
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
