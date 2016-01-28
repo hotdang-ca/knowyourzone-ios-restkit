@@ -10,7 +10,7 @@
 #import "SnowZone.h"
 #import <GoogleMaps/GoogleMaps.h>
 
-#define kZoneViewControllerServerZoneUrl @"http://direct.hotdang.ca/comps/cis/cisproxy_getter.php?lat=%f&lon=%f&uid=%@"
+#define kZoneViewControllerServerZoneUrl @"https://cis.hotdang.ca/cisproxy_getter.php?lat=%f&lon=%f&uid=%@"
 
 @interface MapPickerViewController () <GMSAutocompleteViewControllerDelegate> {
     SnowZone *lastSnowZone;
