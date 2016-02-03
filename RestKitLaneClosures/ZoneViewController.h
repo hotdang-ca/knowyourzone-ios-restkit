@@ -9,6 +9,11 @@
 #import <UIKit/UIKit.h>
 #import "MapPickerViewController.h"
 
+typedef NS_ENUM(NSUInteger, kSeason) {
+    kSeasonWinter = 0,
+    kSeasonSummer = 1
+};
+
 @interface ZoneViewController : UIViewController <MapPickerDelegate>
 - (IBAction)findMyZoneAgain:(id)sender;
 

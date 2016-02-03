@@ -20,7 +20,9 @@
 
 @interface ZoneViewController () {
     CLLocationCoordinate2D _lastCoordinates;
+    kSeason currentSeason;
 }
+
 @property (weak, nonatomic) IBOutlet UIButton *detectNowButton;
 @property (weak, nonatomic) IBOutlet UIButton *pickFromMapButton;
 @property (weak, nonatomic) IBOutlet UIButton *plowScheduleButton;
@@ -52,9 +54,15 @@
 
 @property (weak, nonatomic) IBOutlet UITextView *currentBanTextView;
 @property (weak, nonatomic) IBOutlet UILabel *currentBanLabel;
+
+@property (weak, nonatomic) IBOutlet UIImageView *winterImageView;
+@property (weak, nonatomic) IBOutlet UIImageView *summerImageView;
+@property (weak, nonatomic) IBOutlet UIImageView *backgroundImageView;
+
 @end
 
 @implementation ZoneViewController
+
 
 NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address.";
 
@@ -75,6 +83,44 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     self.displayingFront = YES;
     
     [self findMyZonefromDisk:YES];
+    
+    UITapGestureRecognizer *summerTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(switchToSummer:)];
+    [_summerImageView addGestureRecognizer:summerTapGesture];
+    
+    UITapGestureRecognizer *winterTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(switchToWinter:)];
+    [_winterImageView addGestureRecognizer:winterTapGesture];
+}
+
+- (void)switchToSummer:(id)sender {
+    NSLog(@"SUMMER!");
+    [UIView animateWithDuration:1.0 delay:0.0 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+        _backgroundImageView.alpha = 0.0;
+    } completion:^(BOOL finished) {
+        if (finished) {
+            _backgroundImageView.image = [UIImage imageNamed:@"green"];
+            [UIView animateWithDuration:1.0 delay:0.0 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+                _backgroundImageView.alpha = 1.0;
+            } completion:^(BOOL finished) {
+                //
+            }];
+        }
+    }];
+}
+
+- (void)switchToWinter:(id)sender {
+    NSLog(@"WINTER!");
+    [UIView animateWithDuration:1.0 delay:0.0 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+        _backgroundImageView.alpha = 0.0;
+    } completion:^(BOOL finished) {
+        if (finished) {
+            _backgroundImageView.image = [UIImage imageNamed:@"bg"];
+            [UIView animateWithDuration:1.0 delay:0.0 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+                _backgroundImageView.alpha = 1.0;
+            } completion:^(BOOL finished) {
+                //
+            }];
+        }
+    }];
 }
 
 - (void) saveCoordinatesToPrefs:(CLLocationCoordinate2D) coordinates {
