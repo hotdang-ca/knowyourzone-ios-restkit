@@ -12,6 +12,8 @@
 		FE02FFB91C5A686E008491F3 /* ReportTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FE02FFB81C5A686E008491F3 /* ReportTableViewCell.m */; };
 		FE02FFBB1C5A6D70008491F3 /* no-reports.png in Resources */ = {isa = PBXBuildFile; fileRef = FE02FFBA1C5A6D70008491F3 /* no-reports.png */; };
 		FE02FFBF1C5A8101008491F3 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = FE02FFC11C5A8101008491F3 /* Localizable.strings */; };
+		FE02FFC51C5AE862008491F3 /* ReportStep1ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE02FFC41C5AE862008491F3 /* ReportStep1ViewController.m */; };
+		FE02FFC81C5AEC19008491F3 /* ReportStep2ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE02FFC71C5AEC19008491F3 /* ReportStep2ViewController.m */; };
 		FE5926531C0A5F0A0092E7B3 /* SnowZone.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926521C0A5F0A0092E7B3 /* SnowZone.m */; };
 		FE5926561C0A870D0092E7B3 /* AddressSearchBarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926551C0A870D0092E7B3 /* AddressSearchBarViewController.m */; };
 		FE5926591C0A87590092E7B3 /* MapPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926581C0A87590092E7B3 /* MapPickerViewController.m */; };
@@ -46,6 +48,10 @@
 		FE02FFBE1C5A80C6008491F3 /* fr-CA */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr-CA"; path = "fr-CA.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
 		FE02FFC01C5A8101008491F3 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FE02FFC21C5A810D008491F3 /* fr-CA */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr-CA"; path = "fr-CA.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		FE02FFC31C5AE862008491F3 /* ReportStep1ViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReportStep1ViewController.h; sourceTree = "<group>"; };
+		FE02FFC41C5AE862008491F3 /* ReportStep1ViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReportStep1ViewController.m; sourceTree = "<group>"; };
+		FE02FFC61C5AEC19008491F3 /* ReportStep2ViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReportStep2ViewController.h; sourceTree = "<group>"; };
+		FE02FFC71C5AEC19008491F3 /* ReportStep2ViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReportStep2ViewController.m; sourceTree = "<group>"; };
 		FE5926511C0A5F0A0092E7B3 /* SnowZone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SnowZone.h; sourceTree = "<group>"; };
 		FE5926521C0A5F0A0092E7B3 /* SnowZone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SnowZone.m; sourceTree = "<group>"; };
 		FE5926541C0A870D0092E7B3 /* AddressSearchBarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddressSearchBarViewController.h; sourceTree = "<group>"; };
@@ -189,6 +195,10 @@
 				FE02FFB51C5A66B1008491F3 /* ReportsViewController.m */,
 				FE02FFB71C5A686E008491F3 /* ReportTableViewCell.h */,
 				FE02FFB81C5A686E008491F3 /* ReportTableViewCell.m */,
+				FE02FFC31C5AE862008491F3 /* ReportStep1ViewController.h */,
+				FE02FFC41C5AE862008491F3 /* ReportStep1ViewController.m */,
+				FE02FFC61C5AEC19008491F3 /* ReportStep2ViewController.h */,
+				FE02FFC71C5AEC19008491F3 /* ReportStep2ViewController.m */,
 			);
 			name = ViewControllers;
 			sourceTree = "<group>";
@@ -358,8 +368,10 @@
 				FE5926531C0A5F0A0092E7B3 /* SnowZone.m in Sources */,
 				FEF8BC5C1C002D8E00CFFB67 /* ZoneViewController.m in Sources */,
 				FEF8BC341C00087400CFFB67 /* AppDelegate.m in Sources */,
+				FE02FFC81C5AEC19008491F3 /* ReportStep2ViewController.m in Sources */,
 				FE7055DE1C02214200E93D58 /* ClosureMapViewController.m in Sources */,
 				FEF8BC4B1C000C7800CFFB67 /* LaneClosureObject.m in Sources */,
+				FE02FFC51C5AE862008491F3 /* ReportStep1ViewController.m in Sources */,
 				FE02FFB61C5A66B1008491F3 /* ReportsViewController.m in Sources */,
 				FE5926561C0A870D0092E7B3 /* AddressSearchBarViewController.m in Sources */,
 				FEF8BC521C001E8C00CFFB67 /* LaneClosureCell.m in Sources */,

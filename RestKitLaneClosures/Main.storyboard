@@ -728,6 +728,7 @@
                                 </state>
                                 <connections>
                                     <action selector="refineButtonPressed:" destination="cNA-sC-M1U" eventType="touchUpInside" id="vfI-Dq-8uZ"/>
+                                    <segue destination="a1X-Sg-f6V" kind="presentation" modalTransitionStyle="coverVertical" id="a6E-UI-JIP"/>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c26-Bb-vyy" userLabel="Info Label">
@@ -770,6 +771,147 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="XCM-Wp-gzL" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1674" y="53"/>
+        </scene>
+        <!--Step 1-->
+        <scene sceneID="nZK-wX-STf">
+            <objects>
+                <viewController id="w4l-Lf-7Yo" customClass="ReportStep1ViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="VGC-yP-s9T"/>
+                        <viewControllerLayoutGuide type="bottom" id="VMJ-TP-reZ"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="p0S-A4-A0f">
+                        <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Prepare 311 Report" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Sgn-gs-yiL">
+                                <rect key="frame" x="194" y="28" width="213" height="33"/>
+                                <fontDescription key="fontDescription" name="Avenir-Medium" family="Avenir" pointSize="24"/>
+                                <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Checking to see if the 311 Service will accept our Snow-related complaint..." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="T4z-Sn-wUf" userLabel="Info Label">
+                                <rect key="frame" x="99" y="113" width="404" height="17"/>
+                                <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="12"/>
+                                <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="Xn1-cG-IyQ">
+                                <rect key="frame" x="282" y="282" width="37" height="37"/>
+                                <color key="color" red="0.14117647059999999" green="0.61960784310000006" blue="0.92156862750000001" alpha="1" colorSpace="calibratedRGB"/>
+                            </activityIndicatorView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XXK-r0-Oka">
+                                <rect key="frame" x="196" y="138" width="210" height="34"/>
+                                <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="210" id="EvG-Cs-tPJ"/>
+                                    <constraint firstAttribute="height" constant="34" id="ySg-Ee-uLH"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Avenir-Heavy" family="Avenir" pointSize="12"/>
+                                <inset key="contentEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="0.0"/>
+                                <state key="normal" title="Next">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="firstButtonTapped:" destination="w4l-Lf-7Yo" eventType="touchUpInside" id="juk-y1-e5B"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UY6-Ke-WcK">
+                                <rect key="frame" x="196" y="180" width="210" height="34"/>
+                                <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="34" id="Vgf-aV-9D1"/>
+                                    <constraint firstAttribute="width" constant="210" id="smU-NR-jKP"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Avenir-Heavy" family="Avenir" pointSize="12"/>
+                                <inset key="contentEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="0.0"/>
+                                <state key="normal" title="Next">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="secondButtonTapped:" destination="w4l-Lf-7Yo" eventType="touchUpInside" id="Lfa-vN-Udt"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstItem="Xn1-cG-IyQ" firstAttribute="centerY" secondItem="p0S-A4-A0f" secondAttribute="centerY" id="5i4-F0-SI0"/>
+                            <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="T4z-Sn-wUf" secondAttribute="trailing" constant="5" id="79d-jI-uqW"/>
+                            <constraint firstItem="XXK-r0-Oka" firstAttribute="centerX" secondItem="p0S-A4-A0f" secondAttribute="centerX" constant="1" id="MHl-eT-zWK"/>
+                            <constraint firstItem="T4z-Sn-wUf" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="p0S-A4-A0f" secondAttribute="leadingMargin" constant="5" id="MUW-Gj-MMX"/>
+                            <constraint firstItem="Xn1-cG-IyQ" firstAttribute="centerX" secondItem="p0S-A4-A0f" secondAttribute="centerX" id="Myb-Mz-04q"/>
+                            <constraint firstItem="T4z-Sn-wUf" firstAttribute="top" secondItem="Sgn-gs-yiL" secondAttribute="bottom" constant="8" id="Owk-en-Afj"/>
+                            <constraint firstItem="UY6-Ke-WcK" firstAttribute="top" secondItem="XXK-r0-Oka" secondAttribute="bottom" constant="8" id="RyP-D4-iFl"/>
+                            <constraint firstItem="XXK-r0-Oka" firstAttribute="top" secondItem="T4z-Sn-wUf" secondAttribute="bottom" constant="8" id="ZjR-13-kRd"/>
+                            <constraint firstItem="T4z-Sn-wUf" firstAttribute="centerX" secondItem="Sgn-gs-yiL" secondAttribute="centerX" id="b8c-1Z-GOy"/>
+                            <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="Sgn-gs-yiL" secondAttribute="trailing" constant="5" id="ctc-h9-icW"/>
+                            <constraint firstItem="Sgn-gs-yiL" firstAttribute="top" secondItem="VGC-yP-s9T" secondAttribute="bottom" constant="8" id="mAW-di-aUi"/>
+                            <constraint firstItem="Sgn-gs-yiL" firstAttribute="centerX" secondItem="p0S-A4-A0f" secondAttribute="centerX" id="pXU-4s-pGn"/>
+                            <constraint firstItem="Sgn-gs-yiL" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="p0S-A4-A0f" secondAttribute="leadingMargin" constant="5" id="xqv-g1-cCC"/>
+                            <constraint firstItem="UY6-Ke-WcK" firstAttribute="centerX" secondItem="XXK-r0-Oka" secondAttribute="centerX" id="zv4-BC-pTV"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Step 1" id="JOS-t2-Zc2">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="3ax-9G-Djf">
+                            <connections>
+                                <action selector="cancelPressed:" destination="w4l-Lf-7Yo" id="uDa-V7-aDQ"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="activityView" destination="Xn1-cG-IyQ" id="GFG-no-vyU"/>
+                        <outlet property="firstOption" destination="XXK-r0-Oka" id="L2t-IH-VJz"/>
+                        <outlet property="secondOption" destination="UY6-Ke-WcK" id="s5S-AP-tJZ"/>
+                        <segue destination="hVa-aC-xW5" kind="show" identifier="ToStepTwo" id="7ZC-dz-BFw"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="pz4-R1-RKL" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3249" y="48"/>
+        </scene>
+        <!--Step 2-->
+        <scene sceneID="vV5-34-9D9">
+            <objects>
+                <viewController title="Step 2" id="hVa-aC-xW5" customClass="ReportStep2ViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="VsL-qq-eYG"/>
+                        <viewControllerLayoutGuide type="bottom" id="vK7-hh-IeN"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="X5I-9L-w1e">
+                        <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DBP-A0-OrH" userLabel="Info Label">
+                                <rect key="frame" x="26" y="123" width="548" height="33"/>
+                                <string key="text">We need to collect some information in order to prepare and submit your 311 report. This data is only stored on your device, and then transmitted to the 311 service. </string>
+                                <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="12"/>
+                                <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" animating="YES" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="MdS-AA-lTg">
+                                <rect key="frame" x="282" y="282" width="37" height="37"/>
+                                <color key="color" red="0.14117647059999999" green="0.61960784310000006" blue="0.92156862750000001" alpha="1" colorSpace="calibratedRGB"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstItem="MdS-AA-lTg" firstAttribute="centerY" secondItem="X5I-9L-w1e" secondAttribute="centerY" id="9ck-C4-koY"/>
+                            <constraint firstItem="DBP-A0-OrH" firstAttribute="top" secondItem="VsL-qq-eYG" secondAttribute="bottom" constant="59" id="F4d-nJ-qzU"/>
+                            <constraint firstItem="MdS-AA-lTg" firstAttribute="centerX" secondItem="X5I-9L-w1e" secondAttribute="centerX" id="ICh-kD-o0i"/>
+                            <constraint firstItem="DBP-A0-OrH" firstAttribute="leading" secondItem="X5I-9L-w1e" secondAttribute="leadingMargin" constant="6" id="JGu-Fa-egO"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="DBP-A0-OrH" secondAttribute="trailing" constant="6" id="Kuq-6P-nIB"/>
+                            <constraint firstItem="DBP-A0-OrH" firstAttribute="centerX" secondItem="X5I-9L-w1e" secondAttribute="centerX" id="veg-Rc-3P9"/>
+                        </constraints>
+                    </view>
+                    <toolbarItems>
+                        <barButtonItem title="Item" id="C9p-NL-2fI"/>
+                    </toolbarItems>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ga2-eF-T8M" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="4007" y="48"/>
         </scene>
         <!--Lane Closures-->
         <scene sceneID="D3f-SR-XT5">
@@ -1046,6 +1188,24 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="cQe-t5-ur2" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="894" y="-98"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="1nd-HV-tkB">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="a1X-Sg-f6V" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="wkX-hG-tl4">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="w4l-Lf-7Yo" kind="relationship" relationship="rootViewController" id="Qor-Zf-yMH"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="YzO-Yy-zaX" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2469" y="48"/>
         </scene>
     </scenes>
     <resources>
