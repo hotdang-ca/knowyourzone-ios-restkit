@@ -12,6 +12,5 @@
 @interface ZoneViewController : UIViewController <MapPickerDelegate>
 - (IBAction)findMyZoneAgain:(id)sender;
 
-
 @end
 

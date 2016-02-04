@@ -20,7 +20,9 @@
 
 @interface ZoneViewController () {
     CLLocationCoordinate2D _lastCoordinates;
+    kSeason currentSeason;
 }
+
 @property (weak, nonatomic) IBOutlet UIButton *detectNowButton;
 @property (weak, nonatomic) IBOutlet UIButton *pickFromMapButton;
 @property (weak, nonatomic) IBOutlet UIButton *plowScheduleButton;
@@ -52,9 +54,15 @@
 
 @property (weak, nonatomic) IBOutlet UITextView *currentBanTextView;
 @property (weak, nonatomic) IBOutlet UILabel *currentBanLabel;
+
+@property (weak, nonatomic) IBOutlet UIImageView *winterImageView;
+@property (weak, nonatomic) IBOutlet UIImageView *summerImageView;
+@property (weak, nonatomic) IBOutlet UIImageView *backgroundImageView;
+@property (weak, nonatomic) IBOutlet UILabel *yourZoneIsPrompt;
 @end
 
 @implementation ZoneViewController
+
 
 NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address.";
 
@@ -64,17 +72,118 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    // get season from prefs
+    currentSeason = [[NSUserDefaults standardUserDefaults] integerForKey:@"season"];
     
     _lastCoordinates = [self restoreCoordinatesFromPrefs];
 
     [_refineButton setHidden:YES];
     [_detailsButton setHidden:YES];
     _currentBanTextView.userInteractionEnabled = YES;
-
+    
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(postLocation:) name:@"LOCATION_FOUND" object:nil];
     self.displayingFront = YES;
     
     [self findMyZonefromDisk:YES];
+    
+    UITapGestureRecognizer *summerTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(switchToSummerTapped:)];
+    [_summerImageView addGestureRecognizer:summerTapGesture];
+    
+    UITapGestureRecognizer *winterTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(switchToWinterTapped:)];
+    [_winterImageView addGestureRecognizer:winterTapGesture];
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    
+    if (currentSeason == kSeasonWinter) {
+        [self switchToWinterAnimated:NO];
+    } else {
+        [self switchToSummerAnimated:NO];
+    }
+}
+
+- (void)switchToSummerAnimated:(BOOL)animated {
+    [self findMyZonefromDisk:YES];
+    if (!animated) {
+        _yourZoneIsPrompt.textColor = [UIColor blackColor];
+        _snowZoneLabel.textColor = [UIColor blackColor];
+        _nearAddressLabel.textColor = [UIColor blackColor];
+        _electoralWardLabel.textColor = [UIColor blackColor];
+        
+        _backgroundImageView.image = [UIImage imageNamed:@"green"];
+        return;
+    }
+    
+    [UIView animateWithDuration:1.0 delay:0.0 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+        _backgroundImageView.alpha = 0.0;
+    } completion:^(BOOL finished) {
+        if (finished) {
+            
+            _yourZoneIsPrompt.textColor = [UIColor blackColor];
+            _snowZoneLabel.textColor = [UIColor blackColor];
+            _nearAddressLabel.textColor = [UIColor blackColor];
+            _electoralWardLabel.textColor = [UIColor blackColor];
+            
+            [self findMyZonefromDisk:YES];
+            _backgroundImageView.image = [UIImage imageNamed:@"green"];
+            [UIView animateWithDuration:1.0 delay:0.0 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+                _backgroundImageView.alpha = 1.0;
+            } completion:^(BOOL finished) {
+                //
+            }];
+        }
+    }];
+}
+
+- (void)switchToWinterAnimated:(BOOL)animated {
+    
+    if (!animated) {
+        
+        _yourZoneIsPrompt.textColor = [UIColor whiteColor];
+        _snowZoneLabel.textColor = [UIColor whiteColor];
+        _nearAddressLabel.textColor = [UIColor whiteColor];
+        _electoralWardLabel.textColor = [UIColor whiteColor];
+        
+        [self findMyZonefromDisk:YES];
+        _backgroundImageView.image = [UIImage imageNamed:@"bg"];
+        
+        return;
+    }
+    
+    [UIView animateWithDuration:1.0 delay:0.0 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+        _backgroundImageView.alpha = 0.0;
+    } completion:^(BOOL finished) {
+        if (finished) {
+            
+            [self findMyZonefromDisk:YES];
+            _backgroundImageView.image = [UIImage imageNamed:@"bg"];
+            
+            _yourZoneIsPrompt.textColor = [UIColor whiteColor];
+            _snowZoneLabel.textColor = [UIColor whiteColor];
+            _nearAddressLabel.textColor = [UIColor whiteColor];
+            _electoralWardLabel.textColor = [UIColor whiteColor];
+            
+            [UIView animateWithDuration:1.0 delay:0.0 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+                _backgroundImageView.alpha = 1.0;
+            } completion:^(BOOL finished) {
+                //
+            }];
+        }
+    }];
+}
+- (void)switchToSummerTapped:(id)sender {
+    currentSeason = kSeasonSummer;
+    
+    [[NSUserDefaults standardUserDefaults] setInteger:currentSeason forKey:@"season"];
+    [self switchToSummerAnimated:YES];
+}
+
+- (void)switchToWinterTapped:(id)sender {
+    NSLog(@"WINTER!");
+    currentSeason = kSeasonWinter;
+    [[NSUserDefaults standardUserDefaults] setInteger:currentSeason forKey:@"season"];
+    [self switchToWinterAnimated:YES];
 }
 
 - (void) saveCoordinatesToPrefs:(CLLocationCoordinate2D) coordinates {
@@ -280,9 +389,13 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
         _pickFromMapButton.hidden = NO;
     }
 
+    _snowZoneLabel.text = currentSeason ==kSeasonWinter ? snowZone.snowZone : [[snowZone.insectMgmtZone componentsSeparatedByString:@" "] firstObject];
+    _yourZoneIsPrompt.text = currentSeason == kSeasonWinter ? @"Your snow zone is..." : @"Your Insect Management Zone is...";
     
-    _snowZoneLabel.text = snowZone.snowZone;
-    CGFloat fontSize = snowZone.snowZone.length > 10 ? 14.0f : 120.0f;
+    NSString *string = currentSeason == kSeasonWinter ?snowZone.snowZone : [[snowZone.insectMgmtZone componentsSeparatedByString:@" "] firstObject];
+    
+    CGFloat fontSize = string.length > 10 ? 14.0f : 120.0f;
+    
     [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:fontSize]];
     
     if (snowZone.nearAddress.length == 0) {
@@ -352,6 +465,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
         MapPickerViewController *mapPicker = (MapPickerViewController *)segue.destinationViewController;
         
         mapPicker.initialCoordinates = _lastCoordinates;
+        mapPicker.season = currentSeason;
         
         mapPicker.delegate = self;
     }
@@ -390,7 +504,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 - (void) setNoZoneFound {
     _snowZoneLabel.text = @"N/A";
     _nearAddressLabel.text = @"Unknown";
-    _electoralWardLabel.text = @"You don't seem to be anywhere where a snowzone exists";
+    _electoralWardLabel.text = [NSString stringWithFormat:@"You don't seem to be anywhere where a %@ exists", currentSeason == kSeasonWinter ? @"snow zone" : @"insect management zone"];
 
     CGFloat fontSize = 120.0f;
     [_snowZoneLabel setFont:[UIFont fontWithName:_snowZoneLabel.font.fontName size:fontSize]];

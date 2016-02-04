@@ -162,7 +162,7 @@ static BOOL mapChangedFromUserInteraction = NO;
                 
                 NSString *firstLine = [addressDictionary[@"FormattedAddressLines"] objectAtIndex:0];
                 
-                [[NSNotificationCenter defaultCenter] postNotificationName:@"RegionDidChange" object:nil userInfo:@{@"newAddress": firstLine, @"snowZone": snowZone.snowZone}];
+                [[NSNotificationCenter defaultCenter] postNotificationName:@"RegionDidChange" object:nil userInfo:@{@"newAddress": firstLine, @"data": self.season == kSeasonWinter ? snowZone.snowZone : [[snowZone.insectMgmtZone componentsSeparatedByString:@" "] firstObject]}];
             });
         }] resume];
     }
