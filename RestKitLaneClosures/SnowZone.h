@@ -8,6 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+typedef NS_ENUM(NSUInteger, kSeason) {
+    kSeasonWinter = 0,
+    kSeasonSummer = 1
+};
+
 @interface SnowZone : NSObject <NSCoding,NSCopying>
 @property (strong, nonatomic) NSString *snowZone;
 @property (nonatomic) BOOL hasSnowZone;

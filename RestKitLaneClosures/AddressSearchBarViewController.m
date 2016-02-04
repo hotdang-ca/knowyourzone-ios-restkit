@@ -13,6 +13,8 @@
 @property (weak, nonatomic) IBOutlet UILabel *foundSnowZoneLetter;
 @property (weak, nonatomic) IBOutlet UIButton *closeButton;
 
+@property (weak, nonatomic) IBOutlet UILabel *zoneDescriptionLabel;
+
 @end
 
 @implementation AddressSearchBarViewController
@@ -29,7 +31,9 @@
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(regionWillChange:) name:@"RegionWillChange" object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(regionDidChange:) name:@"RegionDidChange" object:nil];
-
+    
+    _zoneDescriptionLabel.text = @"Zone:";
+    
 }
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
@@ -56,7 +60,7 @@
     _foundAddressLabel.text = notification.userInfo[@"newAddress"];
     _foundAddressLabel.textColor = [UIColor darkTextColor];
     
-    NSString *snowZoneLetter = notification.userInfo[@"snowZone"] ?: @"There is no snow zone letter assigned here.";
+    NSString *snowZoneLetter = notification.userInfo[@"data"] ?: @"There is no zone assigned here.";
     
     CGFloat fontSize = snowZoneLetter.length < 20 ? 24.0f : 11.0f;
     [_foundSnowZoneLetter setFont:[UIFont fontWithName:_foundSnowZoneLetter.font.fontName size:fontSize]];

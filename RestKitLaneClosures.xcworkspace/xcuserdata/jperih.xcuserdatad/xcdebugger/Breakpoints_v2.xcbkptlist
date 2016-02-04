@@ -26,11 +26,11 @@
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "RestKitLaneClosures/ZoneViewController.m"
-            timestampString = "476218842.046388"
+            timestampString = "476246748.283493"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "425"
-            endingLineNumber = "425"
+            startingLineNumber = "472"
+            endingLineNumber = "472"
             landmarkName = "-prepareForSegue:sender:"
             landmarkType = "5">
          </BreakpointContent>
@@ -42,11 +42,11 @@
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "RestKitLaneClosures/ZoneViewController.m"
-            timestampString = "476218842.046388"
+            timestampString = "476246748.283493"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "281"
-            endingLineNumber = "281"
+            startingLineNumber = "324"
+            endingLineNumber = "324"
             landmarkName = "-postData:"
             landmarkType = "5">
          </BreakpointContent>

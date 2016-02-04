@@ -179,7 +179,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="bg" translatesAutoresizingMaskIntoConstraints="NO" id="o5Q-MX-R37">
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="o5Q-MX-R37">
                                 <rect key="frame" x="0.0" y="64" width="600" height="536"/>
                             </imageView>
                             <view contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MDf-4x-seU" userLabel="ContainerView">
@@ -580,7 +580,7 @@
                                 </constraints>
                             </imageView>
                         </subviews>
-                        <color key="backgroundColor" red="0.078229683281156051" green="0.36032883769746482" blue="0.54360388391025638" alpha="1" colorSpace="calibratedRGB"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <constraints>
                             <constraint firstItem="gET-0f-XZi" firstAttribute="top" secondItem="PNw-qP-PmV" secondAttribute="bottom" constant="8" id="03a-KG-mSJ"/>
                             <constraint firstAttribute="trailingMargin" secondItem="MDf-4x-seU" secondAttribute="trailing" id="5QZ-Nw-3aW"/>
@@ -767,6 +767,7 @@
                         <outlet property="closeButton" destination="fod-1X-sk0" id="tgf-OL-Mta"/>
                         <outlet property="foundAddressLabel" destination="BKl-Xa-unQ" id="zo4-oa-TmI"/>
                         <outlet property="foundSnowZoneLetter" destination="daX-wS-bkE" id="eGb-G5-QFA"/>
+                        <outlet property="zoneDescriptionLabel" destination="CGq-Df-MHe" id="KdB-2m-HGe"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="7Ec-zG-50W" userLabel="First Responder" sceneMemberID="firstResponder"/>

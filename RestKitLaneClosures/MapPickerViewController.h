@@ -9,6 +9,8 @@
 #import <UIKit/UIKit.h>
 #import <MapKit/MapKit.h>
 #import <CoreLocation/CoreLocation.h>
+#import "SnowZone.h"
+
 @class SnowZone;
 
 @protocol MapPickerDelegate <NSObject>
@@ -19,6 +21,7 @@
 @property (weak) id<MapPickerDelegate> delegate;
 @property (nonatomic) CLLocationCoordinate2D initialCoordinates;
 @property (nonatomic) NSString *initialAddress;
+@property kSeason season;
 
 @end
 
