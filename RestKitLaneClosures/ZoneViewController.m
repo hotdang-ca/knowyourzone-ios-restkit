@@ -104,12 +104,13 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (void)switchToSummerAnimated:(BOOL)animated {
-    [self findMyZonefromDisk:YES];
     if (!animated) {
         _yourZoneIsPrompt.textColor = [UIColor blackColor];
         _snowZoneLabel.textColor = [UIColor blackColor];
         _nearAddressLabel.textColor = [UIColor blackColor];
         _electoralWardLabel.textColor = [UIColor blackColor];
+        
+        [self findMyZonefromDisk:YES];
         
         _backgroundImageView.image = [UIImage imageNamed:@"green"];
         return;
@@ -119,13 +120,14 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
         _backgroundImageView.alpha = 0.0;
     } completion:^(BOOL finished) {
         if (finished) {
+            [self findMyZonefromDisk:YES];
             
             _yourZoneIsPrompt.textColor = [UIColor blackColor];
             _snowZoneLabel.textColor = [UIColor blackColor];
             _nearAddressLabel.textColor = [UIColor blackColor];
             _electoralWardLabel.textColor = [UIColor blackColor];
             
-            [self findMyZonefromDisk:YES];
+
             _backgroundImageView.image = [UIImage imageNamed:@"green"];
             [UIView animateWithDuration:1.0 delay:0.0 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
                 _backgroundImageView.alpha = 1.0;

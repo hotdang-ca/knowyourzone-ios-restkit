@@ -38,15 +38,11 @@ static BOOL mapChangedFromUserInteraction = NO;
     [self makeDropShadowWithView:self.useThisAddressButton];
     [self makeDropShadowWithView:self.containerView];
     [self makeDropShadowWithView:self.locateMeButton];
+    [self setupMap];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(mapViewWillClose:) name:@"MapViewClosing" object:nil];
 }
 
-- (void)viewWillAppear:(BOOL)animated {
-    [super viewWillAppear:animated];
-    
-    [self setupMap];
-}
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
@@ -60,8 +56,72 @@ static BOOL mapChangedFromUserInteraction = NO;
     view.layer.shadowOpacity = 0.9f;
 }
 
+-(void)downloadPolygonsForSeason:(kSeason)season {
+    // summer? load insect. winter? load snowzones. Here are snow zones.
+    
+    NSURL *url = season == kSeasonWinter
+    ?[NSURL URLWithString:@"https://data.winnipeg.ca/api/views/39ur-higg/rows.json?accessType=DOWNLOAD"]
+    :[NSURL URLWithString:@"https://data.winnipeg.ca/api/views/yfpu-qu2t/rows.json?accessType=DOWNLOAD"];
+    
+    NSURLSession *session = [NSURLSession sharedSession];
+    
+    [[session dataTaskWithURL:url
+            completionHandler:^(NSData *data,
+                                NSURLResponse *response,
+                                NSError *error) {
+                
+                NSString *jsonData = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
+                NSMutableDictionary *returnedDict = [NSJSONSerialization JSONObjectWithData:[jsonData dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingAllowFragments error:&error];
+                
+                NSArray *zonePolys = returnedDict[@"data"];
+                NSMutableArray *arrayStrings = [[NSMutableArray alloc] init];
+                
+                for (NSArray *zones in zonePolys) {
+                    // always 9
+                    NSString *zonePolyString = zones[9];
+                    
+                    NSString *zoneName = season == kSeasonWinter
+                    ? zones[11]
+                    : zones[8];
+                    
+                    [arrayStrings addObject:[NSString stringWithFormat:@"%@|%@", zoneName, zonePolyString]];
+                }
+                
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self drawSnowZoneWithArray:[NSArray arrayWithArray:arrayStrings]];
+                });
+            }] resume];
+}
+
+-(void)drawSnowZoneWithArray:(NSArray *)polygonArray {
+    
+    for (NSString *polygon_set in polygonArray) {
+        NSArray *parts = [polygon_set componentsSeparatedByString:@"|"];
+        NSString *zoneLetter = [parts firstObject];
+        NSArray *coordinateArray = [[[parts[1] stringByReplacingOccurrencesOfString:@"MULTIPOLYGON (((" withString:@""] stringByReplacingOccurrencesOfString:@")))" withString:@""] componentsSeparatedByString:@", "];
+        
+        NSInteger pointCount = coordinateArray.count;
+        
+        CLLocationCoordinate2D pointsCoOrds[pointCount];
+        
+        for(int i = 0; i < pointCount; i++) {
+            NSString *set = [coordinateArray objectAtIndex:i];
+            NSArray *latLngArray = [set componentsSeparatedByString:@" "];
+            NSString *lat = latLngArray[1];
+            NSString *lng = latLngArray[0];
+            
+            pointsCoOrds[i] = CLLocationCoordinate2DMake([lat doubleValue], [lng doubleValue]);
+        }
+        
+        MKPolygon *zonePolygon = [MKPolygon polygonWithCoordinates:pointsCoOrds count:pointCount];
+        [zonePolygon setTitle:zoneLetter];
+        [self.mapView addOverlay:zonePolygon];
+    }
+    
+}
 -(void)setupMap {
     [self.mapView setDelegate:self];
+    [self downloadPolygonsForSeason:self.season];
     
     BOOL isValidCoordinates = CLLocationCoordinate2DIsValid(_initialCoordinates);
     
@@ -93,6 +153,23 @@ static BOOL mapChangedFromUserInteraction = NO;
 #pragma mark MapViewDelegate Methods
 -(void)mapView:(MKMapView *)mapView didUpdateUserLocation:(MKUserLocation *)userLocation {
     NSLog(@"DID UPDATE USER LOCATION.");
+}
+
+-(MKOverlayRenderer *)mapView:(MKMapView *)mapView rendererForOverlay:(id<MKOverlay>)overlay {
+    
+    if ([overlay isKindOfClass:MKPolygon.class]) {
+        MKPolygonRenderer *renderer = [[MKPolygonRenderer alloc] initWithOverlay:overlay];
+        renderer.lineWidth = 4.0;
+        renderer.strokeColor = self.season == kSeasonWinter
+        ? [UIColor blueColor]
+        : [UIColor colorWithRed:0 green:102 blue:0 alpha:1.0];
+        renderer.fillColor = renderer.strokeColor;
+        
+        renderer.alpha = 0.2;
+
+        return renderer;
+    }
+    return nil;
 }
 
 - (BOOL)mapViewRegionDidChangeFromUserInteraction {
