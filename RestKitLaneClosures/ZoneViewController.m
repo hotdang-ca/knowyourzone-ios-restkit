@@ -634,8 +634,20 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
     NSString *html = [NSString stringWithFormat:@"<html><body>%@</body></html>", [webView stringByEvaluatingJavaScriptFromString:
                       @"document.body.innerHTML"]];
     if (html) {
+        CGRect webViewRect = CGRectMake(20, 80, self.view.frame.size.width - 40, self.view.frame.size.height - 120);
+        [self.view addSubview:webView];
+        webView.frame = webViewRect;
+        UIButton *closeWebViewButton = [[UIButton alloc] initWithFrame:CGRectMake(webView.frame.size.width-22, 0 - 22, 44, 44)];
+        [closeWebViewButton setTitle:@"X" forState:UIControlStateNormal];
+        [closeWebViewButton setBackgroundColor:[UIColor blackColor]];
+        [closeWebViewButton addTarget:self action:@selector(closeWebViewIfNeeded:) forControlEvents:UIControlEventTouchUpInside];
+        [webView addSubview:closeWebViewButton];
         [self postPrefetchedZoneDataWithHtml:html];
     }
 }
 
+-(void)closeWebViewIfNeeded:(id)sender {
+    [_cityWebView removeFromSuperview];
+    [_loadingRemoteDataIndicator stopAnimating];
+}
 @end
