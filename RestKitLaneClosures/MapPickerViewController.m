@@ -9,6 +9,7 @@
 #import <MapKit/MapKit.h>
 #import "SnowZone.h"
 #import <GoogleMaps/GoogleMaps.h>
+#import <Answers.h>
 
 #define kZoneViewControllerServerZoneUrl @"https://cis.hotdang.ca/cisproxy_getter.php?lat=%f&lon=%f&uid=%@"
 
@@ -355,6 +356,7 @@ static BOOL mapChangedFromUserInteraction = NO;
 }
 
 - (IBAction)enterAddressPressed:(id)sender {
+    [Answers logCustomEventWithName:@"AddressSearchPressed" customAttributes:nil];
     GMSAutocompleteViewController *acViewController = [[GMSAutocompleteViewController alloc] init];
     acViewController.delegate = self;
     GMSCoordinateBounds *bounds = [[GMSCoordinateBounds alloc] initWithCoordinate:CLLocationCoordinate2DMake(49.990084, -97.319641) coordinate:CLLocationCoordinate2DMake(49.781264, -96.940613)];
@@ -390,4 +392,7 @@ static BOOL mapChangedFromUserInteraction = NO;
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
+- (void)viewController:(GMSAutocompleteViewController *)viewController didFailAutocompleteWithError:(NSError *)error {
+    [Answers logCustomEventWithName:@"AutoCompleteFailed" customAttributes:error.localizedDescription];
+}
 @end
