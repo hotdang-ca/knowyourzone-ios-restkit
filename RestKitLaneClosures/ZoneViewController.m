@@ -14,11 +14,11 @@
 #define kZoneViewControllerServerBanUrl @"https://cis.hotdang.ca/snowzone_in_effect.php"
 #define kZoneViewControllerServerZoneUrl @"https://cis.hotdang.ca/cisproxy_getter.php?lat=%4.8f&lon=%4.8f&uid=%@"
 
-#define kZoneViewControllerShareText @"I found my Winnipeg Snow Zone Letter: %@.\nI used the KnowYourZone App. \nFor More info, visit https://cis.hotdang.ca/"
+#define kZoneViewControllerShareText @"I found my Winnipeg %@ Zone Letter: %@.\nI used the KnowYourZone App. \nFor More info, visit https://cis.hotdang.ca/"
 
-#define kZoneViewControllerNoZoneDetectedText @"You cannot share your zone, because you haven't successfully detected one yet. Try hitting 'refresh' or 'refine'.\nNote: Snow Zones are only allocated to residential addresses in Winnipeg, Manitoba."
+#define kZoneViewControllerNoZoneDetectedText @"You cannot share your zone, because you haven't successfully detected one yet. Try hitting 'refresh' or 'refine'.\nNote: Zones are only allocated to addresses in Winnipeg, Manitoba."
 
-@interface ZoneViewController () {
+@interface ZoneViewController () <UIWebViewDelegate> {
     CLLocationCoordinate2D _lastCoordinates;
     kSeason currentSeason;
 }
@@ -59,12 +59,14 @@
 @property (weak, nonatomic) IBOutlet UIImageView *summerImageView;
 @property (weak, nonatomic) IBOutlet UIImageView *backgroundImageView;
 @property (weak, nonatomic) IBOutlet UILabel *yourZoneIsPrompt;
+
+@property (strong, nonatomic) UIWebView *cityWebView;
 @end
 
 @implementation ZoneViewController
 
 
-NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address.";
+NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is based on geographic location data provided by your cellular device, and is only as accurate as that data provides. To properly determine your zone, you may need to Detect again, or confirm your address.";
 
 - (UIStatusBarStyle) preferredStatusBarStyle {
     return UIStatusBarStyleLightContent;
@@ -73,6 +75,8 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 - (void)viewDidLoad {
     [super viewDidLoad];
     // get season from prefs
+    _cityWebView = [[UIWebView alloc] init];
+    
     currentSeason = [[NSUserDefaults standardUserDefaults] integerForKey:@"season"];
     
     _lastCoordinates = [self restoreCoordinatesFromPrefs];
@@ -139,7 +143,6 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (void)switchToWinterAnimated:(BOOL)animated {
-    
     if (!animated) {
         
         _yourZoneIsPrompt.textColor = [UIColor whiteColor];
@@ -175,6 +178,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     }];
 }
 - (void)switchToSummerTapped:(id)sender {
+    [Answers logCustomEventWithName:@"SwitchToSummerTapped" customAttributes:nil];
     currentSeason = kSeasonSummer;
     
     [[NSUserDefaults standardUserDefaults] setInteger:currentSeason forKey:@"season"];
@@ -182,6 +186,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (void)switchToWinterTapped:(id)sender {
+    [Answers logCustomEventWithName:@"SwitchToWinterTapped" customAttributes:nil];
     NSLog(@"WINTER!");
     currentSeason = kSeasonWinter;
     [[NSUserDefaults standardUserDefaults] setInteger:currentSeason forKey:@"season"];
@@ -298,7 +303,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)setCurrentBanText:(NSString *)banText {
     if (! banText) {
-        banText = @"No curren bans reported at this time.";
+        banText = @"No current bans reported at this time.";
     }
 //
 //    NSMutableParagraphStyle *style =  [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
@@ -311,6 +316,51 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 //    
     self.currentBanTextView.text = banText;
 }
+
+- (void)postPrefetchedZoneDataWithHtml:(NSString *)html {
+    // we have html data, let's send to the server for rendering
+    NSURLSession *session = [NSURLSession sharedSession];
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:@"https://cis.hotdang.ca/cisproxy_getter.dev.php"]];
+    
+    NSDictionary *params = @{@"prefetched_data": html};
+    [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
+    [request setHTTPMethod:@"POST"];
+    [request setHTTPBody:[self httpBodyForParamsDictionary:params]];
+    
+    [[session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
+
+        NSString *jsonData = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
+        
+        NSMutableDictionary *returnedDict = [NSJSONSerialization JSONObjectWithData:[jsonData dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingAllowFragments error:&error];
+        
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self makeSnowZoneFromJsonDictionary:[[returnedDict objectForKey:@"zone"] firstObject]];
+        });
+    }] resume];
+}
+
+- (NSData *)httpBodyForParamsDictionary:(NSDictionary *)paramDictionary {
+    NSMutableArray *parameterArray = [NSMutableArray array];
+    
+    [paramDictionary enumerateKeysAndObjectsUsingBlock:^(NSString *key, NSString *obj, BOOL *stop) {
+        NSString *param = [NSString stringWithFormat:@"%@=%@", key, [self percentEscapeString:obj]];
+        [parameterArray addObject:param];
+    }];
+    
+    NSString *string = [parameterArray componentsJoinedByString:@"&"];
+    
+    return [string dataUsingEncoding:NSUTF8StringEncoding];
+}
+
+- (NSString *)percentEscapeString:(NSString *)string {
+    NSString *result = CFBridgingRelease(CFURLCreateStringByAddingPercentEscapes(kCFAllocatorDefault,
+                                                                                 (CFStringRef)string,
+                                                                                 (CFStringRef)@" ",
+                                                                                 (CFStringRef)@":/?@!$&'()*+,;=",
+                                                                                 kCFStringEncodingUTF8));
+    return [result stringByReplacingOccurrencesOfString:@" " withString:@"+"];
+}
+
 
 - (void)postData:(NSString*)url {
     [Answers logCustomEventWithName:@"SentLocationToServer" customAttributes:@{@"url": url}];
@@ -340,21 +390,35 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     _lastCoordinates = CLLocationCoordinate2DMake(lat, lng);
     [self saveCoordinatesToPrefs:_lastCoordinates];
     
-    NSString *urlToUse = [[NSString alloc] initWithFormat:kZoneViewControllerServerZoneUrl, _lastCoordinates.latitude, _lastCoordinates.longitude, [[NSUserDefaults standardUserDefaults] objectForKey:@"uid"]];
-    [self postData:urlToUse];
+    // we have coordinates... we want to fetch data from the city, then
+    
+    NSString *urlToUse = [NSString stringWithFormat:@"http://cms00asa1.winnipeg.ca/AddressInfo.jsp?js=y&lat=%@&lon=%@", @(lat), @(lng)];
+    // load the url in the webview... then get the webview's contents and pass to the server
+    [_cityWebView setDelegate:self];
+    [_cityWebView loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:urlToUse]]];
+    
+    
 }
 
 - (void)makeSnowZoneFromJsonDictionary:(NSDictionary *)jsonDictionary {
     // reset loading UI
-    [Answers logCustomEventWithName:@"ReceivedData" customAttributes:@{@"data":jsonDictionary}];
+    [Answers logCustomEventWithName:@"ReceivedData" customAttributes:nil];
     
     // set button titles.
-    if (jsonDictionary.count < 1) {
-        NSLog(@"No data returned.");
-        [self setNoZoneFound];
+    if (!jsonDictionary && jsonDictionary.count < 2) {
+        
+        [[[UIAlertView alloc] initWithTitle:@"Whoops" message:@"There was no snow zone returned that time. Try a different location, or wait a bit for the City's data service to permit your request again." delegate:nil cancelButtonTitle:@"Okay" otherButtonTitles:nil] show];
+
+        SnowZone *oldSnowZone = [SnowZone retrieve];
+        if (oldSnowZone) {
+            [self setLabelsWithSnowZone:oldSnowZone];
+        } else {
+            [self setNoZoneFound];
+        }
+
         return;
     }
-
+    
     SnowZone *snowZone = [[SnowZone alloc] initWithJsonDictionary:jsonDictionary];
     [snowZone persistCollection:@[snowZone]];
 
@@ -363,7 +427,23 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (void)setLabelsWithSnowZone:(SnowZone *)snowZone {
     [_loadingRemoteDataIndicator stopAnimating];
-
+    
+    
+    // set button titles.
+    if (!snowZone) {
+        
+        [[[UIAlertView alloc] initWithTitle:@"Whoops" message:@"There was no snow zone returned that time. Try a different location, or wait a bit for the City's data service to permit your request again." delegate:nil cancelButtonTitle:@"Okay" otherButtonTitles:nil] show];
+        
+        SnowZone *oldSnowZone = [SnowZone retrieve];
+        if (oldSnowZone) {
+            [self setLabelsWithSnowZone:oldSnowZone];
+        } else {
+            [self setNoZoneFound];
+        }
+        
+        return;
+    }
+    
     if (snowZone.plowSchedule) {
         self.plowScheduleButton.hidden = NO;
         self.plowScheduleAlertText = snowZone.plowSchedule;
@@ -432,7 +512,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 
 - (IBAction)councellorPhonePressed:(id)sender {
     // phone
-    [Answers logCustomEventWithName:@"councellorPhonePressed" customAttributes:nil];
+    [Answers logCustomEventWithName:@"CouncellorPhonePressed" customAttributes:nil];
 
     UIButton *pressed = (UIButton *)sender;
     
@@ -456,6 +536,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (IBAction)mapPickerPressed:(id)sender {
+    [Answers logCustomEventWithName:@"MapPickerPressed" customAttributes:nil];
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     MapPickerViewController *mapPicker = [storyboard instantiateViewControllerWithIdentifier:@"MapPickerViewController"];
     mapPicker.delegate = self;
@@ -478,13 +559,16 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (IBAction)shareButtonPressed:(id)sender {
-    NSString *stringResource = [NSString stringWithFormat:kZoneViewControllerShareText, _snowZoneLabel.text];
+    [Answers logCustomEventWithName:@"ShareButtonPressed" customAttributes:nil];
+    NSString *stringResource = [NSString stringWithFormat:kZoneViewControllerShareText, currentSeason == kSeasonWinter ? @"Snow" : @"Insect Management",  _snowZoneLabel.text];
     
     if (_snowZoneLabel.text.length > 0 && ![_snowZoneLabel.text isEqualToString:@"N/A"]) {
         UIActivityViewController *activityViewController =
         [[UIActivityViewController alloc] initWithActivityItems:@[stringResource]applicationActivities:nil];
         
-        [self presentViewController:activityViewController animated:YES completion:^{}];
+        [self presentViewController:activityViewController animated:YES completion:^{
+            [Answers logCustomEventWithName:@"ShareCompleted" customAttributes:nil];
+        }];
     } else {
         [self showNoZoneCannotShareMessage];
     }
@@ -496,14 +580,17 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (IBAction)detailsButtonPressed:(id)sender {
+    [Answers logCustomEventWithName:@"DetailsButtonPressed" customAttributes:nil];
     [self flip];
 }
 
 - (IBAction)refreshPressed:(id)sender {
+    [Answers logCustomEventWithName:@"RefreshButtonPressed" customAttributes:nil];
     [self findMyZoneAgain:sender];
 }
 
 - (void) setNoZoneFound {
+    [Answers logCustomEventWithName:@"NoSnowZoneFound" customAttributes:nil];
     _snowZoneLabel.text = @"N/A";
     _nearAddressLabel.text = @"Unknown";
     _electoralWardLabel.text = [NSString stringWithFormat:@"You don't seem to be anywhere where a %@ exists", currentSeason == kSeasonWinter ? @"snow zone" : @"insect management zone"];
@@ -525,9 +612,17 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
     _lastCoordinates = location.coordinate;
     [self saveCoordinatesToPrefs:_lastCoordinates];
     
-    if (!zone) {
-        NSLog(@"Not a snowzone");
-        [self setNoZoneFound];
+    if (!zone || !zone.snowZone) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [[[UIAlertView alloc] initWithTitle:@"Whoops" message:@"There was no snow zone returned that time. Try a different location, or wait a bit for the City's data service to permit your request again." delegate:nil cancelButtonTitle:@"Okay" otherButtonTitles:nil] show];            
+        });
+        
+        SnowZone *oldSnowZone = [SnowZone retrieve];
+        if (oldSnowZone) {
+            [self setLabelsWithSnowZone:oldSnowZone];
+        } else {
+            [self setNoZoneFound];
+        }
         return;
     }
     
@@ -561,7 +656,32 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Snow Zone\
 }
 
 - (IBAction)plowScheduleButtonPressed:(id)sender {
+    [Answers logCustomEventWithName:@"PlowScheduleButtonPressed" customAttributes:nil];
     UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Plow Schedule" message:self.plowScheduleAlertText delegate:self cancelButtonTitle:@"Got it!" otherButtonTitles: nil];
     [alertView show];
+}
+
+#pragma mark - UIWebView Delegate
+-(void)webViewDidFinishLoad:(UIWebView *)webView {
+    NSString *html = [NSString stringWithFormat:@"<html><body>%@</body></html>", [webView stringByEvaluatingJavaScriptFromString:
+                      @"document.body.innerHTML"]];
+    if (html) {
+        /*
+        CGRect webViewRect = CGRectMake(20, 80, self.view.frame.size.width - 40, self.view.frame.size.height - 120);
+        [self.view addSubview:webView];
+        webView.frame = webViewRect;
+        UIButton *closeWebViewButton = [[UIButton alloc] initWithFrame:CGRectMake(webView.frame.size.width-22, 0 - 22, 44, 44)];
+        [closeWebViewButton setTitle:@"X" forState:UIControlStateNormal];
+        [closeWebViewButton setBackgroundColor:[UIColor blackColor]];
+        [closeWebViewButton addTarget:self action:@selector(closeWebViewIfNeeded:) forControlEvents:UIControlEventTouchUpInside];
+        [webView addSubview:closeWebViewButton];
+         */
+        [self postPrefetchedZoneDataWithHtml:html];
+    }
+}
+
+-(void)closeWebViewIfNeeded:(id)sender {
+    [_cityWebView removeFromSuperview];
+    [_loadingRemoteDataIndicator stopAnimating];
 }
 @end
