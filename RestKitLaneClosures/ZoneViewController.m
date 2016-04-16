@@ -405,12 +405,20 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
     [Answers logCustomEventWithName:@"ReceivedData" customAttributes:nil];
     
     // set button titles.
-    if (jsonDictionary.count < 1) {
-        NSLog(@"No data returned.");
-        [self setNoZoneFound];
+    if (!jsonDictionary && jsonDictionary.count < 2) {
+        
+        [[[UIAlertView alloc] initWithTitle:@"Whoops" message:@"There was no snow zone returned that time. Try a different location, or wait a bit for the City's data service to permit your request again." delegate:nil cancelButtonTitle:@"Okay" otherButtonTitles:nil] show];
+
+        SnowZone *oldSnowZone = [SnowZone retrieve];
+        if (oldSnowZone) {
+            [self setLabelsWithSnowZone:oldSnowZone];
+        } else {
+            [self setNoZoneFound];
+        }
+
         return;
     }
-
+    
     SnowZone *snowZone = [[SnowZone alloc] initWithJsonDictionary:jsonDictionary];
     [snowZone persistCollection:@[snowZone]];
 
@@ -419,7 +427,23 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
 
 - (void)setLabelsWithSnowZone:(SnowZone *)snowZone {
     [_loadingRemoteDataIndicator stopAnimating];
-
+    
+    
+    // set button titles.
+    if (!snowZone) {
+        
+        [[[UIAlertView alloc] initWithTitle:@"Whoops" message:@"There was no snow zone returned that time. Try a different location, or wait a bit for the City's data service to permit your request again." delegate:nil cancelButtonTitle:@"Okay" otherButtonTitles:nil] show];
+        
+        SnowZone *oldSnowZone = [SnowZone retrieve];
+        if (oldSnowZone) {
+            [self setLabelsWithSnowZone:oldSnowZone];
+        } else {
+            [self setNoZoneFound];
+        }
+        
+        return;
+    }
+    
     if (snowZone.plowSchedule) {
         self.plowScheduleButton.hidden = NO;
         self.plowScheduleAlertText = snowZone.plowSchedule;
@@ -588,9 +612,17 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
     _lastCoordinates = location.coordinate;
     [self saveCoordinatesToPrefs:_lastCoordinates];
     
-    if (!zone) {
-        NSLog(@"Not a snowzone");
-        [self setNoZoneFound];
+    if (!zone || !zone.snowZone) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [[[UIAlertView alloc] initWithTitle:@"Whoops" message:@"There was no snow zone returned that time. Try a different location, or wait a bit for the City's data service to permit your request again." delegate:nil cancelButtonTitle:@"Okay" otherButtonTitles:nil] show];            
+        });
+        
+        SnowZone *oldSnowZone = [SnowZone retrieve];
+        if (oldSnowZone) {
+            [self setLabelsWithSnowZone:oldSnowZone];
+        } else {
+            [self setNoZoneFound];
+        }
         return;
     }
     
@@ -634,6 +666,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
     NSString *html = [NSString stringWithFormat:@"<html><body>%@</body></html>", [webView stringByEvaluatingJavaScriptFromString:
                       @"document.body.innerHTML"]];
     if (html) {
+        /*
         CGRect webViewRect = CGRectMake(20, 80, self.view.frame.size.width - 40, self.view.frame.size.height - 120);
         [self.view addSubview:webView];
         webView.frame = webViewRect;
@@ -642,6 +675,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
         [closeWebViewButton setBackgroundColor:[UIColor blackColor]];
         [closeWebViewButton addTarget:self action:@selector(closeWebViewIfNeeded:) forControlEvents:UIControlEventTouchUpInside];
         [webView addSubview:closeWebViewButton];
+         */
         [self postPrefetchedZoneDataWithHtml:html];
     }
 }

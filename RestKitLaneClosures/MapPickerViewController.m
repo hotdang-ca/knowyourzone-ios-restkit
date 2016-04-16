@@ -13,7 +13,7 @@
 
 #define kZoneViewControllerServerZoneUrl @"https://cis.hotdang.ca/cisproxy_getter.php?lat=%f&lon=%f&uid=%@"
 
-@interface MapPickerViewController () <GMSAutocompleteViewControllerDelegate> {
+@interface MapPickerViewController () <GMSAutocompleteViewControllerDelegate,UIWebViewDelegate> {
     SnowZone *lastSnowZone;
     CLLocationCoordinate2D lastCoordinates;
     CLLocationCoordinate2D _lastCenter;
@@ -27,6 +27,8 @@
 
 @property (nonatomic) CLGeocoder *geocoder;
 
+@property (strong, nonatomic) UIActivityIndicatorView *loadingView;
+@property (strong, nonatomic) UIWebView *loadDataWebView;
 @end
 
 @implementation MapPickerViewController
@@ -34,6 +36,10 @@ static BOOL mapChangedFromUserInteraction = NO;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    
+    _loadDataWebView = [[UIWebView alloc] init];
+    [_loadDataWebView setDelegate:self];
+    
     [GMSServices provideAPIKey:@"AIzaSyB_e0V2CMKE9IbuHxEIhPU-b0v6jBoxlL0"];
     // Do any additional setup after loading the view, typically from a nib.
     [self makeDropShadowWithView:self.useThisAddressButton];
@@ -203,46 +209,6 @@ static BOOL mapChangedFromUserInteraction = NO;
         NSDictionary *addressDictionary = placemark.addressDictionary;
         NSString *firstLine = [addressDictionary[@"FormattedAddressLines"] objectAtIndex:0];
         [[NSNotificationCenter defaultCenter] postNotificationName:@"RegionDidChange" object:nil userInfo:@{@"newAddress": firstLine}];
-        
-        NSString *urlToUse = [[NSString alloc] initWithFormat:kZoneViewControllerServerZoneUrl, placemark.location.coordinate.latitude, placemark.location.coordinate.longitude, [[NSUserDefaults standardUserDefaults] objectForKey:@"uid"]];
-        
-        NSURLSession *session = [NSURLSession sharedSession];
-        
-        [[session dataTaskWithURL:[NSURL URLWithString:urlToUse] completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
-            
-                    
-            NSString *jsonData = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
-            
-            NSMutableDictionary *returnedDict = [NSJSONSerialization JSONObjectWithData:[jsonData dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingAllowFragments error:&error];
-            
-            NSArray *zones = [returnedDict objectForKey:@"zone"];
-            
-            if ([zones count] == 0 || [[zones firstObject]count] == 0) {
-                lastSnowZone = nil;
-                // empty
-                // return
-                return;
-            }
-            
-            NSDictionary *zoneDictionary = [[returnedDict objectForKey:@"zone"] firstObject];
-            
-            SnowZone *snowZone = [[SnowZone alloc] initWithJsonDictionary:zoneDictionary];
-            
-            if (!lastSnowZone) {
-                lastSnowZone = [[SnowZone alloc] init];
-            }
-            
-            lastSnowZone = snowZone;
-            
-            dispatch_async(dispatch_get_main_queue(), ^{
-                
-                NSDictionary *addressDictionary = placemark.addressDictionary;
-                
-                NSString *firstLine = [addressDictionary[@"FormattedAddressLines"] objectAtIndex:0];
-                
-                [[NSNotificationCenter defaultCenter] postNotificationName:@"RegionDidChange" object:nil userInfo:@{@"newAddress": firstLine, @"data": self.season == kSeasonWinter ? snowZone.snowZone : [[snowZone.insectMgmtZone componentsSeparatedByString:@" "] firstObject]}];
-            });
-        }] resume];
     }
 }
 
@@ -320,14 +286,26 @@ static BOOL mapChangedFromUserInteraction = NO;
 - (IBAction)useAddressPressed:(id)sender {
     CLLocation *lastLocation = [[CLLocation alloc] initWithLatitude:lastCoordinates.latitude longitude:lastCoordinates.longitude];
     
-    if (lastSnowZone) {
-
-        [self.delegate mapPickerDidPickZone:[lastSnowZone copy] andLocation:lastLocation];
-    } else {
-        [self.delegate mapPickerDidPickZone:nil andLocation:lastLocation];
+    CGFloat lat = lastCoordinates.latitude;
+    CGFloat lng = lastCoordinates.longitude;
+    
+    NSString *urlToUse = [NSString stringWithFormat:@"http://cms00asa1.winnipeg.ca/AddressInfo.jsp?js=y&lat=%@&lon=%@", @(lat), @(lng)];
+    
+    if (!_loadingView) {
+        _loadingView = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhite];
     }
     
-    [self dismissViewControllerAnimated:YES completion:nil];
+    [_useThisAddressButton addSubview:_loadingView];
+    
+    CGRect loadingRect = CGRectMake(_useThisAddressButton.frame.size.width - 22 - 8, (_useThisAddressButton.frame.size.height / 2) - 11 , 22, 22);
+    _loadingView.frame = loadingRect;
+    
+    [_loadingView startAnimating];
+    [_loadingView setHidesWhenStopped:YES];
+    
+    [_loadDataWebView loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:urlToUse]]];
+    
+    // TODO: show activity
 }
 
 - (IBAction)locateMePressed:(id)sender {
@@ -350,9 +328,7 @@ static BOOL mapChangedFromUserInteraction = NO;
 }
 
 -(void)mapViewWillClose:(NSNotification *)notification {
-    [self dismissViewControllerAnimated:YES completion:^{
-        //
-    }];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (IBAction)enterAddressPressed:(id)sender {
@@ -394,5 +370,69 @@ static BOOL mapChangedFromUserInteraction = NO;
 
 - (void)viewController:(GMSAutocompleteViewController *)viewController didFailAutocompleteWithError:(NSError *)error {
     [Answers logCustomEventWithName:@"AutoCompleteFailed" customAttributes:error.localizedDescription];
+}
+
+-(void)webViewDidFinishLoad:(UIWebView *)webView {
+    
+    NSString *html = [NSString stringWithFormat:@"<html><body>%@</body></html>", [webView stringByEvaluatingJavaScriptFromString:
+                                                                                  @"document.body.innerHTML"]];
+    if (html) {
+        
+        NSURLSession *session = [NSURLSession sharedSession];
+        NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:@"https://cis.hotdang.ca/cisproxy_getter.dev.php"]];
+        
+        NSDictionary *params = @{@"prefetched_data": html};
+        [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
+        [request setHTTPMethod:@"POST"];
+        
+        [request setHTTPBody:[self httpBodyForParamsDictionary:params]];
+        [[session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
+            
+            NSString *jsonData = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
+            
+            NSMutableDictionary *returnedDict = [NSJSONSerialization JSONObjectWithData:[jsonData dataUsingEncoding:NSUTF8StringEncoding] options:NSJSONReadingAllowFragments error:&error];
+
+            SnowZone *snowZone = [[SnowZone alloc] initWithJsonDictionary:returnedDict[@"zone"][0]];
+            
+            CLLocation *lastLocation = [[CLLocation alloc] initWithLatitude:lastCoordinates.latitude longitude:lastCoordinates.longitude];
+            
+            if (snowZone) {
+                [self.delegate mapPickerDidPickZone:[snowZone copy] andLocation:lastLocation];
+            } else {
+                [self.delegate mapPickerDidPickZone:nil andLocation:lastLocation];
+            }
+            
+            dispatch_async(dispatch_get_main_queue(), ^{
+                if (_loadingView) {
+                    [_loadingView startAnimating];
+                }
+                [self dismissViewControllerAnimated:YES completion:nil];
+            });
+            
+        }] resume];
+    }
+}
+
+// TODO: move this to a provider of some sort
+- (NSData *)httpBodyForParamsDictionary:(NSDictionary *)paramDictionary {
+    NSMutableArray *parameterArray = [NSMutableArray array];
+    
+    [paramDictionary enumerateKeysAndObjectsUsingBlock:^(NSString *key, NSString *obj, BOOL *stop) {
+        NSString *param = [NSString stringWithFormat:@"%@=%@", key, [self percentEscapeString:obj]];
+        [parameterArray addObject:param];
+    }];
+    
+    NSString *string = [parameterArray componentsJoinedByString:@"&"];
+    
+    return [string dataUsingEncoding:NSUTF8StringEncoding];
+}
+
+- (NSString *)percentEscapeString:(NSString *)string {
+    NSString *result = CFBridgingRelease(CFURLCreateStringByAddingPercentEscapes(kCFAllocatorDefault,
+                                                                                 (CFStringRef)string,
+                                                                                 (CFStringRef)@" ",
+                                                                                 (CFStringRef)@":/?@!$&'()*+,;=",
+                                                                                 kCFStringEncodingUTF8));
+    return [result stringByReplacingOccurrencesOfString:@" " withString:@"+"];
 }
 @end

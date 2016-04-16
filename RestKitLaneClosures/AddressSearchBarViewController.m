@@ -60,7 +60,7 @@
     _foundAddressLabel.text = notification.userInfo[@"newAddress"];
     _foundAddressLabel.textColor = [UIColor darkTextColor];
     
-    NSString *snowZoneLetter = notification.userInfo[@"data"] ?: @"There is no zone assigned here.";
+    NSString *snowZoneLetter = notification.userInfo[@"data"] ?: @"Zone will be provided after closing the view...";
     
     CGFloat fontSize = snowZoneLetter.length < 20 ? 24.0f : 11.0f;
     [_foundSnowZoneLetter setFont:[UIFont fontWithName:_foundSnowZoneLetter.font.fontName size:fontSize]];
