@@ -320,7 +320,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
 - (void)postPrefetchedZoneDataWithHtml:(NSString *)html {
     // we have html data, let's send to the server for rendering
     NSURLSession *session = [NSURLSession sharedSession];
-    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:@"https://cis.hotdang.ca/cisproxy_getter.dev.php"]];
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:[NSString stringWithFormat:@"https://cis.hotdang.ca/cisproxy_getter.dev.php?lat=%@&lon=%@&uid=%@", [[NSUserDefaults standardUserDefaults] objectForKey:@"uid"], @(_lastCoordinates.latitude), @(_lastCoordinates.longitude)]]];
     
     NSDictionary *params = @{@"prefetched_data": html};
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
