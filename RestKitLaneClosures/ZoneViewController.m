@@ -105,6 +105,35 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
     } else {
         [self switchToSummerAnimated:NO];
     }
+    
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        [self checkForPreferredSeason];
+    });
+}
+
+- (void)checkForPreferredSeason {
+    // find the current date; snow routes in effect dec 1 - mar 1; during that time, we should prefer winter; otherwise prefer summer.
+    // if we are in the opposite season, ask to change.
+    // let's also just do this once per cold session
+    
+    NSDate *today = [NSDate date];
+    NSCalendar *calendar = [NSCalendar currentCalendar];
+    NSInteger monthInteger = [calendar component:NSCalendarUnitMonth fromDate:today];
+    BOOL isWinter = (monthInteger >= 12 || monthInteger <= 2);
+    
+    if (isWinter && currentSeason == kSeasonSummer) {
+        // offer to switch to winter.. or maybe we just will :p
+        [self switchToWinterTapped:self];
+    } else if (!isWinter && currentSeason == kSeasonWinter) {
+        // offer to switch to summer
+        [self switchToSummerTapped:self];
+    } else {
+        return; // and do nothing
+    }
+    
+    [[[UIAlertView alloc] initWithTitle:@"Season Switched" message:[NSString stringWithFormat:@"Hey, the current season is %@, so we just thought to switch you to the right view.\nYou can switch between seasons with the top-left and top-right buttons", currentSeason == kSeasonWinter ? @"winter" : @"summer" ] delegate:nil cancelButtonTitle:@"Alright" otherButtonTitles:nil] show];
+    
 }
 
 - (void)switchToSummerAnimated:(BOOL)animated {
