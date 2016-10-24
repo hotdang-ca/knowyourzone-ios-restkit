@@ -307,7 +307,7 @@ static BOOL mapChangedFromUserInteraction = NO;
     CGFloat lat = lastCoordinates.latitude;
     CGFloat lng = lastCoordinates.longitude;
     
-    NSString *urlToUse = [NSString stringWithFormat:@"http://cms00asa1.winnipeg.ca/AddressInfo.jsp?js=y&lat=%@&lon=%@", @(lat), @(lng)];
+    NSString *urlToUse = [NSString stringWithFormat:@"https://cms00asa1.winnipeg.ca/AddressInfo.jsp?js=y&lat=%@&lon=%@", @(lat), @(lng)];
     
     if (!_loadingView) {
         _loadingView = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhite];

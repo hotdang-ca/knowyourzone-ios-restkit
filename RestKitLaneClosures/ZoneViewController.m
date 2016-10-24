@@ -421,7 +421,7 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
     
     // we have coordinates... we want to fetch data from the city, then
     
-    NSString *urlToUse = [NSString stringWithFormat:@"http://cms00asa1.winnipeg.ca/AddressInfo.jsp?js=y&lat=%@&lon=%@", @(lat), @(lng)];
+    NSString *urlToUse = [NSString stringWithFormat:@"https://cms00asa1.winnipeg.ca/AddressInfo.jsp?js=y&lat=%@&lon=%@", @(lat), @(lng)];
     // load the url in the webview... then get the webview's contents and pass to the server
     [_cityWebView setDelegate:self];
     [_cityWebView loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:urlToUse]]];
