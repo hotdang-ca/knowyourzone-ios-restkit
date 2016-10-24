@@ -104,8 +104,26 @@ static BOOL mapChangedFromUserInteraction = NO;
     
     for (NSString *polygon_set in polygonArray) {
         NSArray *parts = [polygon_set componentsSeparatedByString:@"|"];
-        NSString *zoneLetter = [parts firstObject];
-        NSArray *coordinateArray = [[[parts[1] stringByReplacingOccurrencesOfString:@"MULTIPOLYGON (((" withString:@""] stringByReplacingOccurrencesOfString:@")))" withString:@""] componentsSeparatedByString:@", "];
+        
+        // one of these parts has the polygons, one of these has the zone letter/number.
+        // up to us to figure out which one.
+        
+        NSString *zoneLetter = nil;
+        NSArray *coordinateArray = nil;
+        
+        NSString *testForPolyString = [parts firstObject];
+        
+        if ([testForPolyString rangeOfString:@"MULTIPOLYGON"].location != NSNotFound) {
+            // if 0 has the polyons
+            zoneLetter = [parts lastObject];
+            coordinateArray = [[[parts[0] stringByReplacingOccurrencesOfString:@"MULTIPOLYGON (((" withString:@""] stringByReplacingOccurrencesOfString:@")))" withString:@""] componentsSeparatedByString:@", "];
+        } else if ([[parts lastObject] rangeOfString:@"MULTIPOLYGON"].location != NSNotFound) {
+            zoneLetter = [parts firstObject];
+            coordinateArray = [[[parts[1] stringByReplacingOccurrencesOfString:@"MULTIPOLYGON (((" withString:@""] stringByReplacingOccurrencesOfString:@")))" withString:@""] componentsSeparatedByString:@", "];
+        } else {
+            continue;
+            // neither had it.. for now, lets just not draw the map.
+        }
         
         NSInteger pointCount = coordinateArray.count;
         
