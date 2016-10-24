@@ -7,10 +7,10 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "MapPickerViewController.h"
 
-@interface ZoneViewController : UIViewController
+@interface ZoneViewController : UIViewController <MapPickerDelegate>
 - (IBAction)findMyZoneAgain:(id)sender;
-
 
 @end
 

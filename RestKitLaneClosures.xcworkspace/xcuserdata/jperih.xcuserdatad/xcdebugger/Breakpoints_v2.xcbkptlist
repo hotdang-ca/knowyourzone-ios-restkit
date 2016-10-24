@@ -25,13 +25,29 @@
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "RestKitLaneClosures/SnowZone.m"
-            timestampString = "470444105.10682"
+            filePath = "RestKitLaneClosures/ZoneViewController.m"
+            timestampString = "476246748.283493"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "88"
-            endingLineNumber = "88"
-            landmarkName = "-persistCollection:"
+            startingLineNumber = "472"
+            endingLineNumber = "472"
+            landmarkName = "-prepareForSegue:sender:"
+            landmarkType = "5">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "RestKitLaneClosures/ZoneViewController.m"
+            timestampString = "476246748.283493"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "324"
+            endingLineNumber = "324"
+            landmarkName = "-postData:"
             landmarkType = "5">
          </BreakpointContent>
       </BreakpointProxy>

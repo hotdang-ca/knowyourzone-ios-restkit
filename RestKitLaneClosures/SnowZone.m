@@ -14,7 +14,7 @@ NSString * const kSnowZoneKeyNearAddress = @"nearAddress";
 NSString * const kSnowZoneKeyParkingZone = @"parkingZone";
 NSString * const kSnowZoneKeyElectoralWard = @"electoralWard";
 NSString * const kSnowZoneKeyCouncillorName = @"councellorName";
-NSString * const kSnowZoneKeyCouncillorPhone = @"counellorPhone";
+NSString * const kSnowZoneKeyCouncillorPhone = @"councellorPhone";
 NSString * const kSnowZoneKeyCouncillorUrl = @"councellorUrl";
 NSString * const kSnowZoneKeyGarbageDay = @"garbageDay";
 NSString * const kSnowZoneKeyPickupLocation = @"pickupLocation";
@@ -22,6 +22,7 @@ NSString * const kSnowZoneKeyWasteCalendarUrl = @"calendarUrl";
 NSString * const kSnowZoneKeyInsectMgmtZone = @"insectMgmtZone";
 NSString * const kSnowZoneKeyZoningCode = @"zoningCode";
 NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
+NSString * const kSnowZoneKeyPlowSchedule = @"plowSchedule";
 
 @implementation SnowZone
 
@@ -42,9 +43,36 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
         self.insectMgmtZone = [jsonData objectForKey:kSnowZoneKeyInsectMgmtZone];
         self.zoningCode = [jsonData objectForKey:kSnowZoneKeyZoningCode];
         self.zoningDesc = [jsonData objectForKey:kSnowZoneKeyZoningDesc];
+        self.plowSchedule = [jsonData objectForKey:kSnowZoneKeyPlowSchedule];
+        
     }
     return self;
 }
+
+-(id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    
+    if (copy) {
+        [copy setSnowZone:[self.snowZone copyWithZone:zone]];
+        [copy setHasSnowZone:self.hasSnowZone];
+        [copy setNearAddress:[self.nearAddress copyWithZone:zone]];
+        [copy setParkingZone:[self.parkingZone copyWithZone:zone]];
+        [copy setElectoralWard:[self.electoralWard copyWithZone:zone]];
+        [copy setCouncillorName:[self.councillorName copyWithZone:zone]];
+        [copy setCouncillorUrl:[self.councillorUrl copyWithZone:zone]];
+        [copy setCouncillorPhone:[self.councillorPhone copyWithZone:zone]];
+        [copy setWasteCollectionDay:[self.wasteCollectionDay copyWithZone:zone]];
+        [copy setWasteCollectionLocation:[self.wasteCollectionLocation copyWithZone:zone]];
+        [copy setWasteCollectionCalendarUrl:[self.wasteCollectionCalendarUrl copyWithZone:zone]];
+        [copy setInsectMgmtZone:[self.insectMgmtZone copyWithZone:zone]];
+        [copy setZoningCode:[self.zoningCode copyWithZone:zone]];
+        [copy setZoningDesc:[self.zoningDesc copyWithZone:zone]];
+        [copy setPlowSchedule:[self.plowSchedule copyWithZone:zone]];
+    }
+    
+    return copy;
+}
+
 
 - (id)initWithCoder:(NSCoder *)decoder {
     self = [super init];
@@ -63,6 +91,8 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
         self.insectMgmtZone = [decoder decodeObjectForKey:kSnowZoneKeyInsectMgmtZone];
         self.zoningCode = [decoder decodeObjectForKey:kSnowZoneKeyZoningCode];
         self.zoningDesc = [decoder decodeObjectForKey:kSnowZoneKeyZoningDesc];
+        self.plowSchedule = [decoder decodeObjectForKey:kSnowZoneKeyPlowSchedule];
+        
     }
     return self;
 }
@@ -82,6 +112,8 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
     [encoder encodeObject:self.insectMgmtZone forKey:kSnowZoneKeyInsectMgmtZone];
     [encoder encodeObject:self.zoningCode forKey:kSnowZoneKeyZoningCode];
     [encoder encodeObject:self.zoningDesc forKey:kSnowZoneKeyZoningDesc];
+    [encoder encodeObject:self.plowSchedule forKey:kSnowZoneKeyPlowSchedule];
+    
 }
 
 -(void)persistCollection:(NSArray *)collection {
@@ -110,21 +142,14 @@ NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
     }
     NSString *filePath = [cachePath stringByAppendingPathComponent:@"CurrentSnowZone"];
 
-    SnowZone *zone = [[SnowZone alloc] init];
+    NSArray *zones = [NSKeyedUnarchiver unarchiveObjectWithData:[NSData dataWithContentsOfFile:filePath]];
     
-    if ([[NSFileManager defaultManager] fileExistsAtPath:filePath]) {
-        NSData *data = [NSData dataWithContentsOfFile:filePath];
-        NSError *error;
-        NSArray *savedData = [NSKeyedUnarchiver unarchiveTopLevelObjectWithData:data error:&error];
-        if (!error) {
-            zone = [savedData firstObject];
-        } else {
-            NSLog(@"Error: %@", error.localizedDescription);
-        }
+    SnowZone *zone = [zones firstObject];
+    if (zone) {
+        return zone;
     } else {
-        NSLog(@"No saved zone.");
+        return [[SnowZone alloc] init];
     }
-    
-    return zone;
 }
+
 @end

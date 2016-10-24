@@ -27,6 +27,7 @@
     self.locationManager.desiredAccuracy=kCLLocationAccuracyBest;
     self.locationManager.activityType = CLActivityTypeFitness;
     self.locationManager.distanceFilter = kCLDistanceFilterNone;
+    
     if ([self.locationManager respondsToSelector:@selector(requestWhenInUseAuthorization)]) {
         [self.locationManager requestWhenInUseAuthorization];
     }
@@ -45,17 +46,7 @@
 
 - (void)locationManager:(CLLocationManager *)manager didUpdateLocations:(NSArray *)locations {
     CLLocation* lastLoc = [locations lastObject];
-    
-    NSLog(@"Found a location.");
-    
-    if (lastLoc != nil) {
-        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-        [defaults setDouble:lastLoc.coordinate.latitude forKey:@"LAT"];
-        [defaults setDouble:lastLoc.coordinate.longitude forKey:@"LNG"];
-        [defaults synchronize];
-    }
-    
-    [[NSNotificationCenter defaultCenter] postNotificationName:@"LOCATION_FOUND" object:nil];
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"LOCATION_FOUND" object:nil userInfo:@{@"lat": @(lastLoc.coordinate.latitude), @"lng": @(lastLoc.coordinate.longitude)}];
     
     [self.locationManager stopUpdatingLocation];
 }

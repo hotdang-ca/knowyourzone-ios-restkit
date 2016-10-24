@@ -8,7 +8,12 @@
 
 #import <Foundation/Foundation.h>
 
-@interface SnowZone : NSObject <NSCoding>
+typedef NS_ENUM(NSUInteger, kSeason) {
+    kSeasonWinter = 0,
+    kSeasonSummer = 1
+};
+
+@interface SnowZone : NSObject <NSCoding,NSCopying>
 @property (strong, nonatomic) NSString *snowZone;
 @property (nonatomic) BOOL hasSnowZone;
 @property (strong, nonatomic) NSString *nearAddress;
@@ -23,6 +28,7 @@
 @property (strong, nonatomic) NSString *insectMgmtZone;
 @property (strong, nonatomic) NSString *zoningCode;
 @property (strong, nonatomic) NSString *zoningDesc;
+@property (strong, nonatomic) NSString *plowSchedule;
 
 -(instancetype)initWithJsonDictionary:(NSDictionary *)jsonData;
 
