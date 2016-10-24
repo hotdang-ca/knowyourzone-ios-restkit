@@ -8,6 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		BD3BC046975613A50CB539CE /* libPods-RestKitLaneClosures.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AC4CBE8581A95E6ADF510E0C /* libPods-RestKitLaneClosures.a */; };
+		CB870C5F1DBEA4FC007C17BF /* FavoritesDataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = CB870C5E1DBEA4FC007C17BF /* FavoritesDataSource.m */; };
+		CB870C621DBEAECA007C17BF /* FavoritesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CB870C611DBEAECA007C17BF /* FavoritesViewController.m */; };
+		CB870C651DBEB25E007C17BF /* FavoriteDetailsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CB870C641DBEB25E007C17BF /* FavoriteDetailsViewController.m */; };
 		FE5926531C0A5F0A0092E7B3 /* SnowZone.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926521C0A5F0A0092E7B3 /* SnowZone.m */; };
 		FE5926561C0A870D0092E7B3 /* AddressSearchBarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926551C0A870D0092E7B3 /* AddressSearchBarViewController.m */; };
 		FE5926591C0A87590092E7B3 /* MapPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FE5926581C0A87590092E7B3 /* MapPickerViewController.m */; };
@@ -34,6 +37,12 @@
 		10824DC1317C8985D0F9DAB6 /* Pods-RestKitLaneClosures.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RestKitLaneClosures.release.xcconfig"; path = "Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures.release.xcconfig"; sourceTree = "<group>"; };
 		5C82617E82F121624F8C6362 /* Pods-RestKitLaneClosures.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RestKitLaneClosures.debug.xcconfig"; path = "Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures.debug.xcconfig"; sourceTree = "<group>"; };
 		AC4CBE8581A95E6ADF510E0C /* libPods-RestKitLaneClosures.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RestKitLaneClosures.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB870C5D1DBEA4FC007C17BF /* FavoritesDataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoritesDataSource.h; sourceTree = "<group>"; };
+		CB870C5E1DBEA4FC007C17BF /* FavoritesDataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoritesDataSource.m; sourceTree = "<group>"; };
+		CB870C601DBEAECA007C17BF /* FavoritesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoritesViewController.h; sourceTree = "<group>"; };
+		CB870C611DBEAECA007C17BF /* FavoritesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoritesViewController.m; sourceTree = "<group>"; };
+		CB870C631DBEB25E007C17BF /* FavoriteDetailsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteDetailsViewController.h; sourceTree = "<group>"; };
+		CB870C641DBEB25E007C17BF /* FavoriteDetailsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteDetailsViewController.m; sourceTree = "<group>"; };
 		FE5926511C0A5F0A0092E7B3 /* SnowZone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SnowZone.h; sourceTree = "<group>"; };
 		FE5926521C0A5F0A0092E7B3 /* SnowZone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SnowZone.m; sourceTree = "<group>"; };
 		FE5926541C0A870D0092E7B3 /* AddressSearchBarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddressSearchBarViewController.h; sourceTree = "<group>"; };
@@ -154,6 +163,8 @@
 			children = (
 				FEF8BC4C1C00167B00CFFB67 /* LaneClosuresDataSource.h */,
 				FEF8BC4D1C00167B00CFFB67 /* LaneClosuresDataSource.m */,
+				CB870C5D1DBEA4FC007C17BF /* FavoritesDataSource.h */,
+				CB870C5E1DBEA4FC007C17BF /* FavoritesDataSource.m */,
 			);
 			name = DataSources;
 			sourceTree = "<group>";
@@ -171,6 +182,10 @@
 				FEF8BC361C00087400CFFB67 /* ClosuresViewController.m */,
 				FE7055DC1C02214200E93D58 /* ClosureMapViewController.h */,
 				FE7055DD1C02214200E93D58 /* ClosureMapViewController.m */,
+				CB870C601DBEAECA007C17BF /* FavoritesViewController.h */,
+				CB870C611DBEAECA007C17BF /* FavoritesViewController.m */,
+				CB870C631DBEB25E007C17BF /* FavoriteDetailsViewController.h */,
+				CB870C641DBEB25E007C17BF /* FavoriteDetailsViewController.m */,
 			);
 			name = ViewControllers;
 			sourceTree = "<group>";
@@ -337,13 +352,16 @@
 				FEF8BC481C000C5E00CFFB67 /* LaneClosure.m in Sources */,
 				FE5926531C0A5F0A0092E7B3 /* SnowZone.m in Sources */,
 				FEF8BC5C1C002D8E00CFFB67 /* ZoneViewController.m in Sources */,
+				CB870C621DBEAECA007C17BF /* FavoritesViewController.m in Sources */,
 				FEF8BC341C00087400CFFB67 /* AppDelegate.m in Sources */,
 				FE7055DE1C02214200E93D58 /* ClosureMapViewController.m in Sources */,
 				FEF8BC4B1C000C7800CFFB67 /* LaneClosureObject.m in Sources */,
 				FE5926561C0A870D0092E7B3 /* AddressSearchBarViewController.m in Sources */,
+				CB870C651DBEB25E007C17BF /* FavoriteDetailsViewController.m in Sources */,
 				FEF8BC521C001E8C00CFFB67 /* LaneClosureCell.m in Sources */,
 				FEF8BC4E1C00167B00CFFB67 /* LaneClosuresDataSource.m in Sources */,
 				FEF8BC311C00087400CFFB67 /* main.m in Sources */,
+				CB870C5F1DBEA4FC007C17BF /* FavoritesDataSource.m in Sources */,
 				FE5926591C0A87590092E7B3 /* MapPickerViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

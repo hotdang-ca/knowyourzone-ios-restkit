@@ -10,6 +10,7 @@
 #import "ZoneViewController.h"
 #import <Answers.h>
 #import "SnowZone.h"
+#import "FavoritesDataSource.h"
 
 #define kZoneViewControllerServerBanUrl @"https://cis.hotdang.ca/snowzone_in_effect.php"
 #define kZoneViewControllerServerZoneUrl @"https://cis.hotdang.ca/cisproxy_getter.php?lat=%4.8f&lon=%4.8f&uid=%@"
@@ -713,4 +714,26 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
     [_cityWebView removeFromSuperview];
     [_loadingRemoteDataIndicator stopAnimating];
 }
+
+-(IBAction)addZoneToFavorites:(id)sender {
+    SnowZone *snowZone = [SnowZone retrieve];
+    if (!snowZone) {
+        return;
+    }
+    
+    if (!snowZone.snowZone) {
+        return;
+    }
+    
+    if ([[FavoritesDataSource sharedFavorites] addSnowZoneToFavourites:snowZone]) {
+        [[[UIAlertView alloc] initWithTitle:@"Added" message:[NSString stringWithFormat:@"Snow Zone %@ added to favourites", (snowZone.snowZone.length < 3 ? snowZone.snowZone : [NSString stringWithFormat:@"at %@", snowZone.nearAddress])] delegate:nil cancelButtonTitle:@"Okay" otherButtonTitles:nil] show];
+    } else {
+        NSLog(@"Some sort of error.");
+    }
+    
+    
+    NSLog(@"Snow Zones: %@" , [[FavoritesDataSource sharedFavorites] allFavourites]);
+    
+}
+
 @end
