@@ -30,6 +30,10 @@ typedef NS_ENUM(NSUInteger, kSeason) {
 @property (strong, nonatomic) NSString *zoningDesc;
 @property (strong, nonatomic) NSString *plowSchedule;
 
+@property (nonatomic) BOOL wantsNotification;
+@property (nonatomic) double latitude;
+@property (nonatomic) double longitude;
+
 -(instancetype)initWithJsonDictionary:(NSDictionary *)jsonData;
 
 -(void)persistCollection:(NSArray *)collection;

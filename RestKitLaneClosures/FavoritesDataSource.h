@@ -14,6 +14,11 @@
 +(instancetype)sharedFavorites;
 
 -(BOOL)addSnowZoneToFavourites:(SnowZone *)snowZone;
+-(void)removeSnowZone:(SnowZone *)snowZone fromDeleteButton:(BOOL)fromDeleteButton;
+
+-(void)requestNotificationForZone:(SnowZone *)snowZone;
+-(void)informServerOfNotificationSubscription:(NSString *)zoneSubscription forDeviceId:(NSString *)deviceId andZone:(SnowZone *)zone;
+
 -(NSArray *)allFavourites;
 
 @end

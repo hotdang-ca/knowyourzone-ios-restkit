@@ -774,10 +774,10 @@
                         </constraints>
                         <variation key="default">
                             <mask key="constraints">
-                                <exclude reference="4Rs-C4-nMU"/>
-                                <exclude reference="HEH-lg-KGH"/>
                                 <exclude reference="L2V-tE-QXS"/>
                                 <exclude reference="NWo-BA-h8e"/>
+                                <exclude reference="4Rs-C4-nMU"/>
+                                <exclude reference="HEH-lg-KGH"/>
                             </mask>
                         </variation>
                     </view>
@@ -1008,48 +1008,122 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="A3g-jZ-ksK"/>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Snow Zone Is..." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="34W-B7-WkP">
                                 <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="11"/>
-                                <nil key="textColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Address" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="neA-0p-iLz">
                                 <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="14"/>
-                                <nil key="textColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="W" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="4ei-Hy-1Bm">
                                 <fontDescription key="fontDescription" name="Avenir-Medium" family="Avenir" pointSize="120"/>
-                                <nil key="textColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Address" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cz4-5k-hpt">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Neighborhood" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cz4-5k-hpt">
                                 <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="18"/>
                                 <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lEG-PY-Duj">
+                                <color key="backgroundColor" red="1" green="0.0" blue="0.01026766514" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="eaF-mL-IOd"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Avenir-Medium" family="Avenir" pointSize="18"/>
+                                <state key="normal" title="Delete">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="deleteFavorite:" destination="eYO-G2-0BS" eventType="touchUpInside" id="Dwu-2k-Ho5"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Receive a notification when this snow zone is scheduled to be plowed" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xHp-ET-M3V">
+                                <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="16"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="txx-m2-mup">
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="49" id="RId-Ym-iAz"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="switchValueChanged:" destination="eYO-G2-0BS" eventType="valueChanged" id="nLT-gv-aKi"/>
+                                </connections>
+                            </switch>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" text="asdf" textAlignment="natural" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dkR-rd-h53">
+                                <color key="backgroundColor" white="0.33333333333333331" alpha="0.5974412270642202" colorSpace="calibratedWhite"/>
+                                <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="gray" translatesAutoresizingMaskIntoConstraints="NO" id="XTf-A4-8Oa"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lud-Oe-Onc">
+                                <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="EyV-Co-UQu"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Avenir-Medium" family="Avenir" pointSize="18"/>
+                                <state key="normal" title="Refresh">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="refreshInfoPressed:" destination="eYO-G2-0BS" eventType="touchUpInside" id="RZ3-79-J4b"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <constraints>
+                            <constraint firstAttribute="trailingMargin" secondItem="txx-m2-mup" secondAttribute="trailing" id="0nu-ls-MSE"/>
+                            <constraint firstItem="dkR-rd-h53" firstAttribute="leading" secondItem="chZ-K5-Ujo" secondAttribute="leading" constant="16" id="4ZU-xj-emX"/>
                             <constraint firstItem="Cz4-5k-hpt" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="chZ-K5-Ujo" secondAttribute="leadingMargin" constant="8" id="91k-d7-tK0"/>
                             <constraint firstItem="4ei-Hy-1Bm" firstAttribute="top" secondItem="34W-B7-WkP" secondAttribute="bottom" constant="-32" id="Alq-d0-qJQ"/>
+                            <constraint firstAttribute="trailing" secondItem="lEG-PY-Duj" secondAttribute="trailing" constant="16" id="CT8-ka-gvN"/>
+                            <constraint firstItem="xHp-ET-M3V" firstAttribute="top" secondItem="4ei-Hy-1Bm" secondAttribute="bottom" id="Exz-bA-cdx"/>
                             <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="Cz4-5k-hpt" secondAttribute="trailing" constant="8" id="Hon-bp-KJg"/>
                             <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="4ei-Hy-1Bm" secondAttribute="trailing" constant="8" id="I83-vY-TU1"/>
+                            <constraint firstItem="A3g-jZ-ksK" firstAttribute="top" secondItem="chZ-K5-Ujo" secondAttribute="top" constant="20" id="Pmn-us-153"/>
                             <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="neA-0p-iLz" secondAttribute="trailing" constant="8" id="Qgw-d2-vse"/>
                             <constraint firstItem="4ei-Hy-1Bm" firstAttribute="centerX" secondItem="chZ-K5-Ujo" secondAttribute="centerX" id="Qie-Ey-Mf7"/>
                             <constraint firstItem="neA-0p-iLz" firstAttribute="top" secondItem="Jp2-DB-asT" secondAttribute="bottom" constant="8" id="Qxg-UF-jAf"/>
                             <constraint firstItem="Cz4-5k-hpt" firstAttribute="top" secondItem="neA-0p-iLz" secondAttribute="bottom" constant="8" id="SS6-dZ-9km"/>
+                            <constraint firstItem="lEG-PY-Duj" firstAttribute="top" secondItem="lud-Oe-Onc" secondAttribute="bottom" constant="8" id="UF0-Oa-OQr"/>
+                            <constraint firstAttribute="leadingMargin" secondItem="lud-Oe-Onc" secondAttribute="leading" id="W8D-7x-LaE"/>
                             <constraint firstItem="neA-0p-iLz" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="chZ-K5-Ujo" secondAttribute="leadingMargin" constant="8" id="WR2-tl-vwt"/>
+                            <constraint firstItem="txx-m2-mup" firstAttribute="centerY" secondItem="xHp-ET-M3V" secondAttribute="centerY" id="WSe-dt-26Q"/>
+                            <constraint firstAttribute="trailing" secondItem="dkR-rd-h53" secondAttribute="trailing" constant="16" id="Zyg-EX-XJx"/>
+                            <constraint firstAttribute="bottom" secondItem="A3g-jZ-ksK" secondAttribute="bottom" id="a5p-Gg-PdQ"/>
                             <constraint firstItem="Cz4-5k-hpt" firstAttribute="centerX" secondItem="neA-0p-iLz" secondAttribute="centerX" id="asm-E7-IB5"/>
+                            <constraint firstItem="dkR-rd-h53" firstAttribute="top" secondItem="xHp-ET-M3V" secondAttribute="bottom" constant="8" id="cHd-rU-VWw"/>
+                            <constraint firstItem="txx-m2-mup" firstAttribute="leading" secondItem="xHp-ET-M3V" secondAttribute="trailing" constant="8" id="e3R-dl-biY"/>
+                            <constraint firstItem="XTf-A4-8Oa" firstAttribute="centerY" secondItem="dkR-rd-h53" secondAttribute="centerY" id="ffQ-Mu-OZN"/>
                             <constraint firstItem="neA-0p-iLz" firstAttribute="centerX" secondItem="chZ-K5-Ujo" secondAttribute="centerX" id="gtr-6d-fj8"/>
+                            <constraint firstAttribute="trailing" secondItem="A3g-jZ-ksK" secondAttribute="trailing" id="hEw-wE-sAa"/>
+                            <constraint firstItem="lEG-PY-Duj" firstAttribute="leading" secondItem="chZ-K5-Ujo" secondAttribute="leading" constant="16" id="kv5-rD-LZB"/>
+                            <constraint firstItem="lEG-PY-Duj" firstAttribute="centerX" secondItem="chZ-K5-Ujo" secondAttribute="centerX" id="mLF-gI-wxa"/>
                             <constraint firstItem="34W-B7-WkP" firstAttribute="centerX" secondItem="chZ-K5-Ujo" secondAttribute="centerX" id="o2E-FP-hhN"/>
+                            <constraint firstItem="A3g-jZ-ksK" firstAttribute="leading" secondItem="chZ-K5-Ujo" secondAttribute="leading" id="qln-WW-ayC"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="lud-Oe-Onc" secondAttribute="trailing" id="rJN-As-kZg"/>
+                            <constraint firstItem="lud-Oe-Onc" firstAttribute="top" secondItem="dkR-rd-h53" secondAttribute="bottom" constant="8" id="re4-yV-fOw"/>
+                            <constraint firstItem="xHp-ET-M3V" firstAttribute="leading" secondItem="chZ-K5-Ujo" secondAttribute="leadingMargin" constant="4" id="sxM-mM-cc9"/>
+                            <constraint firstItem="XTf-A4-8Oa" firstAttribute="centerX" secondItem="dkR-rd-h53" secondAttribute="centerX" id="t3F-z3-W4Q"/>
                             <constraint firstItem="34W-B7-WkP" firstAttribute="top" secondItem="Cz4-5k-hpt" secondAttribute="bottom" constant="8" id="uMx-W2-boy"/>
                             <constraint firstItem="4ei-Hy-1Bm" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="chZ-K5-Ujo" secondAttribute="leadingMargin" constant="8" id="ucM-8k-QpH"/>
+                            <constraint firstItem="KlS-7x-dko" firstAttribute="top" secondItem="lEG-PY-Duj" secondAttribute="bottom" constant="8" id="ylp-kv-cH5"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="addressLabel" destination="neA-0p-iLz" id="dh6-uW-d2o"/>
+                        <outlet property="backgroundImageView" destination="A3g-jZ-ksK" id="r4d-0X-Oh4"/>
+                        <outlet property="banInfoTextView" destination="dkR-rd-h53" id="VtR-hp-TBB"/>
+                        <outlet property="deleteButton" destination="lEG-PY-Duj" id="VEt-Og-0cp"/>
+                        <outlet property="progressView" destination="XTf-A4-8Oa" id="fIe-jn-AHZ"/>
+                        <outlet property="refreshButton" destination="lud-Oe-Onc" id="OZ1-jr-Lw9"/>
                         <outlet property="snowZoneIsLabel" destination="34W-B7-WkP" id="DKf-G1-fZX"/>
+                        <outlet property="subscribeToNotificationsSwitch" destination="txx-m2-mup" id="frP-AO-fYf"/>
                         <outlet property="zoneElectoralZoneLabel" destination="Cz4-5k-hpt" id="9SZ-86-ShJ"/>
                         <outlet property="zoneLetterLabel" destination="4ei-Hy-1Bm" id="ALj-CK-5c2"/>
                         <outlet property="zoneLetterSpacingHeight" destination="Alq-d0-qJQ" id="oCK-b0-eq4"/>

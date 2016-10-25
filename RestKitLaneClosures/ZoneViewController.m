@@ -138,6 +138,10 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
 }
 
 - (void)switchToSummerAnimated:(BOOL)animated {
+    
+    [[NSUserDefaults standardUserDefaults] setInteger:currentSeason forKey:@"season"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    
     if (!animated) {
         _yourZoneIsPrompt.textColor = [UIColor blackColor];
         _snowZoneLabel.textColor = [UIColor blackColor];
@@ -173,6 +177,10 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
 }
 
 - (void)switchToWinterAnimated:(BOOL)animated {
+    
+    [[NSUserDefaults standardUserDefaults] setInteger:currentSeason forKey:@"season"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    
     if (!animated) {
         
         _yourZoneIsPrompt.textColor = [UIColor whiteColor];
@@ -450,6 +458,9 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
     }
     
     SnowZone *snowZone = [[SnowZone alloc] initWithJsonDictionary:jsonDictionary];
+    snowZone.latitude = _lastCoordinates.latitude;
+    snowZone.longitude = _lastCoordinates.longitude;
+    
     [snowZone persistCollection:@[snowZone]];
 
     [self setLabelsWithSnowZone:snowZone];
@@ -655,6 +666,9 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
         }
         return;
     }
+    
+    zone.latitude = _lastCoordinates.latitude;
+    zone.longitude = _lastCoordinates.longitude;
     
     [zone persistCollection:@[zone]];
     [self setLabelsWithSnowZone:zone];
