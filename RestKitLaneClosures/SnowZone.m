@@ -23,6 +23,9 @@ NSString * const kSnowZoneKeyInsectMgmtZone = @"insectMgmtZone";
 NSString * const kSnowZoneKeyZoningCode = @"zoningCode";
 NSString * const kSnowZoneKeyZoningDesc = @"zoningDescription";
 NSString * const kSnowZoneKeyPlowSchedule = @"plowSchedule";
+NSString * const kSnowZoneWantsNotification = @"wantsNotification";
+NSString * const kSnowZoneCoordinateLatitude = @"lat";
+NSString * const kSnowZoneCoordinateLongitude = @"lon";
 
 @implementation SnowZone
 
@@ -45,6 +48,10 @@ NSString * const kSnowZoneKeyPlowSchedule = @"plowSchedule";
         self.zoningDesc = [jsonData objectForKey:kSnowZoneKeyZoningDesc];
         self.plowSchedule = [jsonData objectForKey:kSnowZoneKeyPlowSchedule];
         
+        self.latitude = 0;
+        self.longitude = 0;
+        
+        self.wantsNotification = NO;
     }
     return self;
 }
@@ -68,6 +75,10 @@ NSString * const kSnowZoneKeyPlowSchedule = @"plowSchedule";
         [copy setZoningCode:[self.zoningCode copyWithZone:zone]];
         [copy setZoningDesc:[self.zoningDesc copyWithZone:zone]];
         [copy setPlowSchedule:[self.plowSchedule copyWithZone:zone]];
+        
+        [copy setLongitude:self.longitude];
+        [copy setLatitude:self.latitude];
+        [copy setWantsNotification:self.wantsNotification];
     }
     
     return copy;
@@ -92,6 +103,9 @@ NSString * const kSnowZoneKeyPlowSchedule = @"plowSchedule";
         self.zoningCode = [decoder decodeObjectForKey:kSnowZoneKeyZoningCode];
         self.zoningDesc = [decoder decodeObjectForKey:kSnowZoneKeyZoningDesc];
         self.plowSchedule = [decoder decodeObjectForKey:kSnowZoneKeyPlowSchedule];
+        self.wantsNotification = [[decoder decodeObjectForKey:kSnowZoneWantsNotification] boolValue];
+        self.latitude = [[decoder decodeObjectForKey:kSnowZoneCoordinateLatitude] doubleValue];
+        self.longitude = [[decoder decodeObjectForKey:kSnowZoneCoordinateLongitude] doubleValue];
         
     }
     return self;
@@ -113,6 +127,9 @@ NSString * const kSnowZoneKeyPlowSchedule = @"plowSchedule";
     [encoder encodeObject:self.zoningCode forKey:kSnowZoneKeyZoningCode];
     [encoder encodeObject:self.zoningDesc forKey:kSnowZoneKeyZoningDesc];
     [encoder encodeObject:self.plowSchedule forKey:kSnowZoneKeyPlowSchedule];
+    [encoder encodeObject:@(self.wantsNotification) forKey:kSnowZoneWantsNotification];
+    [encoder encodeObject:@(self.latitude) forKey:kSnowZoneCoordinateLatitude];
+    [encoder encodeObject:@(self.longitude) forKey:kSnowZoneCoordinateLongitude];
     
 }
 
