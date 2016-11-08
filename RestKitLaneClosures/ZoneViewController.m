@@ -117,6 +117,9 @@ NSString * const kZoneViewControllerDisclaimerText = @"The detected \"Zone\" is 
     // find the current date; snow routes in effect dec 1 - mar 1; during that time, we should prefer winter; otherwise prefer summer.
     // if we are in the opposite season, ask to change.
     // let's also just do this once per cold session
+    if (floor(NSFoundationVersionNumber) < NSFoundationVersionNumber_iOS_8_0) {
+        return;
+    }
     
     NSDate *today = [NSDate date];
     NSCalendar *calendar = [NSCalendar currentCalendar];

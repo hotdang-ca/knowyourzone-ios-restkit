@@ -131,7 +131,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" misplaced="YES" mapType="standard" translatesAutoresizingMaskIntoConstraints="NO" id="Io0-Qz-6v6">
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" misplaced="YES" mapType="standard" translatesAutoresizingMaskIntoConstraints="NO" id="Io0-Qz-6v6">
                                 <frame key="frameInset" width="600" height="600"/>
                             </mapView>
                         </subviews>
@@ -674,7 +674,7 @@
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="FU1-jA-7S6" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Lane Closures" image="lane_tab" id="S3C-bu-zA4"/>
                     <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" misplaced="YES" id="fdE-WH-9wv">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="fdE-WH-9wv">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
@@ -909,7 +909,7 @@
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="o2s-yy-CMb" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Know Your Zone" image="loader_tab" id="bUv-dX-5ur"/>
                     <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" misplaced="YES" id="vFu-gs-lqK">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="vFu-gs-lqK">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
@@ -941,18 +941,18 @@
                                         <rect key="frame" x="0.0" y="92" width="375" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Ipr-Az-3mU" id="2b4-Ax-Ags">
-                                            <frame key="frameInset" width="342" height="43"/>
+                                            <frame key="frameInset" width="342" height="43.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="cWs-M4-SuQ">
-                                                    <frame key="frameInset" minX="15" minY="4" width="34" height="21"/>
+                                                    <frame key="frameInset" minX="15" minY="5" width="33.5" height="20.5"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" text="Subtitle" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="0Q2-PS-nfL">
-                                                    <frame key="frameInset" minX="15" minY="25" width="44" height="15"/>
+                                                    <frame key="frameInset" minX="15" minY="25.5" width="44" height="14.5"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                                     <nil key="textColor"/>
@@ -1009,7 +1009,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="A3g-jZ-ksK"/>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Snow Zone Is..." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="34W-B7-WkP">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="751" verticalCompressionResistancePriority="751" text="Your Snow Zone Is..." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="34W-B7-WkP">
                                 <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="11"/>
                                 <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
@@ -1020,7 +1020,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="W" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="4ei-Hy-1Bm">
-                                <fontDescription key="fontDescription" name="Avenir-Medium" family="Avenir" pointSize="120"/>
+                                <fontDescription key="fontDescription" name="Avenir-Medium" family="Avenir" pointSize="24"/>
                                 <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -1080,7 +1080,7 @@
                             <constraint firstAttribute="trailingMargin" secondItem="txx-m2-mup" secondAttribute="trailing" id="0nu-ls-MSE"/>
                             <constraint firstItem="dkR-rd-h53" firstAttribute="leading" secondItem="chZ-K5-Ujo" secondAttribute="leading" constant="16" id="4ZU-xj-emX"/>
                             <constraint firstItem="Cz4-5k-hpt" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="chZ-K5-Ujo" secondAttribute="leadingMargin" constant="8" id="91k-d7-tK0"/>
-                            <constraint firstItem="4ei-Hy-1Bm" firstAttribute="top" secondItem="34W-B7-WkP" secondAttribute="bottom" constant="-32" id="Alq-d0-qJQ"/>
+                            <constraint firstItem="4ei-Hy-1Bm" firstAttribute="top" secondItem="34W-B7-WkP" secondAttribute="bottom" id="Alq-d0-qJQ"/>
                             <constraint firstAttribute="trailing" secondItem="lEG-PY-Duj" secondAttribute="trailing" constant="16" id="CT8-ka-gvN"/>
                             <constraint firstItem="xHp-ET-M3V" firstAttribute="top" secondItem="4ei-Hy-1Bm" secondAttribute="bottom" id="Exz-bA-cdx"/>
                             <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="Cz4-5k-hpt" secondAttribute="trailing" constant="8" id="Hon-bp-KJg"/>
@@ -1131,7 +1131,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FYS-Lw-5o9" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3312.8000000000002" y="724.58770614692662"/>
+            <point key="canvasLocation" x="3311.25" y="723.75"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="a1a-Fy-BXP">
@@ -1139,7 +1139,7 @@
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="n1s-cb-bHd" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" systemItem="favorites" id="uQ0-oF-eUc"/>
                     <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" misplaced="YES" id="aKC-19-vrk">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="aKC-19-vrk">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
