@@ -85,11 +85,23 @@ static BOOL mapChangedFromUserInteraction = NO;
                 
                 for (NSArray *zones in zonePolys) {
                     // always 9
-                    NSString *zonePolyString = zones[9];
+                    NSInteger index = -1;
+                    
+                    // search for it... then count up from there.
+                    for (NSString *string in zones) {
+                        index++;
+                        if (string != nil && [string isKindOfClass:NSString.class]) {
+                            if ([string containsString:@"MULTIPOLYGON"]) {
+                                break;
+                            }
+                        }
+                    }
+                    
+                    NSString *zonePolyString = zones[index];
                     
                     NSString *zoneName = season == kSeasonWinter
-                    ? zones[11]
-                    : zones[8];
+                    ? zones[(index + 2 < zones.count ? index+2 : 0)]
+                    : zones[index-1];
                     
                     [arrayStrings addObject:[NSString stringWithFormat:@"%@|%@", zoneName, zonePolyString]];
                 }
