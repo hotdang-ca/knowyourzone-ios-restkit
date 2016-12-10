@@ -185,23 +185,176 @@
     [self displayBanInfoInTextBox:banInfo];
 }
 
+-(NSInteger)dayFromCSVDate:(NSString *)csvDelimitedDate {
+    NSArray *parts = [csvDelimitedDate componentsSeparatedByString:@","];
+    NSInteger day = 0;
+    
+    if (parts.count > 5) {
+        //year
+        //month
+        //day
+        day = [parts[2] integerValue];
+        //hour
+        //min
+        //sec
+        
+    }
+    
+    return day;
+}
+
+-(NSInteger)hourFromCSVDate:(NSString *)csvDelimitedDate {
+    NSArray *parts = [csvDelimitedDate componentsSeparatedByString:@","];
+    NSInteger hour = 0;
+    
+    if (parts.count > 5) {
+        //year
+        //month
+        //day
+        //hour
+        hour = [parts[3] integerValue];
+        //min
+        //sec
+        
+    }
+    
+    return hour;
+}
+
+-(NSInteger)monthFromCSVDate:(NSString *)csvDelimitedDate {
+    NSArray *parts = [csvDelimitedDate componentsSeparatedByString:@","];
+    NSInteger month = 0;
+    
+    if (parts.count > 5) {
+        //year
+        //month
+        month = [parts[1] integerValue];
+        //day
+        //hour
+        //min
+        //sec
+    }
+    
+    return month;
+}
+
+
+-(NSString *)dateFromCSVDate:(NSString *)csvDelimitedDate {
+    NSArray *parts = [csvDelimitedDate componentsSeparatedByString:@","];
+    if (parts.count > 0 && parts.count > 5) {
+        NSString *year = parts[0];
+        NSString *month = parts[1];
+        NSString *day = parts[2];
+        NSString *hr = parts[3];
+        NSString *min = parts[4];
+        NSString *sec = parts[5];
+        
+        // TODO: only Nov-April is covered here.
+        if ([month isEqualToString:@"12"]) {
+            month = @"December";
+        } else if ([month isEqualToString:@"11"]) {
+            month = @"November";
+        } else if ([month isEqualToString:@"1"]) {
+            month = @"January";
+        } else if ([month isEqualToString:@"2"]) {
+            month = @"February";
+        } else if ([month isEqualToString:@"3"]) {
+            month = @"March";
+        } else if ([month isEqualToString:@"4"]) {
+            month = @"April";
+        }
+        
+        NSInteger hour = [hr integerValue];
+        NSString *ampm = @"am";
+        if (hour != 0 && hour > 12) {
+            ampm = @"pm";
+            hour = hour - 12;
+        }
+        
+        NSString *theDay = [NSString stringWithFormat:@"%@ %@, %@:%@ %@", month, day, @(hour), min, ampm];
+        
+        return theDay;
+    }
+    
+    return @"Not scheduled";
+}
+
+-(BOOL)isNowBeteweenDay:(NSInteger)day1Int andDay:(NSInteger)day2Int andHourStart:(NSInteger)hourStartInt andHourEnd:(NSInteger)hourEndInt inMonth:(NSInteger)monthInt {
+    
+    NSDateComponents *components = [[NSCalendar currentCalendar] components:NSCalendarUnitDay | NSCalendarUnitMonth | NSCalendarUnitHour fromDate:[NSDate date]];
+    NSInteger day = [components day];
+    NSInteger month = [components month];
+    NSInteger hour = [components hour];
+
+    if (monthInt == month) {
+        // it's the current month
+        if (day1Int == day2Int && day == day1Int) {
+            // it's daytime
+            if (hour >= hourStartInt && hour <= hourEndInt) {
+                // eg, hour is 8, start is 7, end is 19...
+                return YES;
+            }
+        } else if (day1Int < day2Int) {
+            // it's overnight
+            
+            if (day1Int == day) {
+                // it starts tonight
+                if (hour >= hourStartInt) {
+                    return YES;
+                }
+            } else if (day2Int == day) {
+                // it's still going on
+                if (hour <= hourEndInt) {
+                    return YES;
+                }
+            }
+        }
+    }
+    
+    return NO;
+}
+
 -(void)displayBanInfoInTextBox:(BanInfo *)banInfo {
     // RPBShiftEnd
     // RPBShiftStart
     // RPBShiftID
     // CurrentShiftId
     // SRPBHours
-    NSString *banInfoString = [NSString stringWithFormat:@"In Snow Zone: %@\nAddress: %@\nStreet Priority: %@\nSeasonal Snow Route: %@\nScheduled Clearing: %@\nCurrently being cleared: %@",
+    
+    /*
+     * banInfo.RPB: yes/no if there is a ban in effect
+     * banInfo.RPBShiftStart: comma-delimited list for when the ban starts. yyyy,mm,dd,hh,mm,ss
+     * banInfo.RPBShfitEnd: as above (in 24hr format)
+     * banInfo.SRPB: a yes/no value of SNOW-ROUTE Parking Ban
+     * banInfo.SRPBHours: when that ban is in effect
+     * banInfo.snowRoute: yes/no if it is a snow route. SRPB then is in effect
+     *
+     */
+    NSString *banInfoString = [NSString stringWithFormat:@"In Snow Zone: %@\nAddress: %@\nStreet Priority: %@\nOn a Designated Snow Route: %@\nScheduled Clearing: \n%@ - %@\nScheduled: %@",
                                banInfo.snowZoneMap,
                                banInfo.address,
                                banInfo.streetPriority,
                                banInfo.snowRoute,
-                               [banInfo.SRPBHours isEqualToString:@"N/A"] ? @"Not Scheduled" : banInfo.SRPBHours,
-                               [banInfo.currentShiftID isEqualToString:@"-1"] ? @"Not scheduled" : banInfo.currentShiftID
+                               
+                               [self dateFromCSVDate:banInfo.RPBShiftStart],
+                               [self dateFromCSVDate:banInfo.RPBShiftEnd],
+                               [banInfo.currentShiftID isEqualToString:@"-1"] ? @"Not scheduled" : @"Currently scheduled"
                                ];
     
-    _banInfoTextView.text = banInfoString;
+    NSInteger hourStart = [self hourFromCSVDate:banInfo.RPBShiftStart];
+    NSInteger monthStart = [self monthFromCSVDate:banInfo.RPBShiftStart];
+    NSInteger dayStart = [self dayFromCSVDate:banInfo.RPBShiftStart];
     
+    NSInteger hourEnd = [self hourFromCSVDate:banInfo.RPBShiftEnd];
+    NSInteger monthEnd = [self monthFromCSVDate:banInfo.RPBShiftEnd];
+    NSInteger dayEnd = [self dayFromCSVDate:banInfo.RPBShiftEnd];
+    
+    if ([self isNowBeteweenDay:dayStart andDay:dayEnd andHourStart:hourStart andHourEnd:hourEnd inMonth:monthStart]) {
+        
+        banInfoString = [@"PARKING BAN IS IN EFFECT RIGHT NOW!\n\n" stringByAppendingString:banInfoString];
+    }
+
+    _banInfoTextView.text = banInfoString;
     [self.progressView stopAnimating];
 }
 

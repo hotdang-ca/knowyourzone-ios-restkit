@@ -15,7 +15,7 @@
 
 #import "ClosureMapViewController.h"
 
-#import <Answers.h>
+#import <Crashlytics/Crashlytics.h>
 
 @interface ClosuresViewController () {
     LaneClosuresDataSource *dataSource;

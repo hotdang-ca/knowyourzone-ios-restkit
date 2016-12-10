@@ -9,7 +9,7 @@
 #import <MapKit/MapKit.h>
 #import "SnowZone.h"
 #import <GoogleMaps/GoogleMaps.h>
-#import <Answers.h>
+#import <Crashlytics/Crashlytics.h>
 
 #define kZoneViewControllerServerZoneUrl @"https://cis.hotdang.ca/cisproxy_getter.php?lat=%f&lon=%f&uid=%@"
 

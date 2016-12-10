@@ -9,7 +9,7 @@
 #import "ClosureMapViewController.h"
 #import "Pin.h"
 
-#import <Answers.h>
+#import <Crashlytics/Crashlytics.h>
 
 @interface ClosureMapViewController ()
 @property (weak, nonatomic) IBOutlet MKMapView *mapView;

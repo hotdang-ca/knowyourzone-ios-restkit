@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		BD3BC046975613A50CB539CE /* libPods-RestKitLaneClosures.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AC4CBE8581A95E6ADF510E0C /* libPods-RestKitLaneClosures.a */; };
+		9154714C08F3DD05E8D3D951 /* libPods-RestKitLaneClosures.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2BF3058689E782729541AE2A /* libPods-RestKitLaneClosures.a */; };
 		CB3916841DBFAF8F00DD5B8C /* BanInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = CB3916831DBFAF8F00DD5B8C /* BanInfo.m */; };
 		CB870C5F1DBEA4FC007C17BF /* FavoritesDataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = CB870C5E1DBEA4FC007C17BF /* FavoritesDataSource.m */; };
 		CB870C621DBEAECA007C17BF /* FavoritesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CB870C611DBEAECA007C17BF /* FavoritesViewController.m */; };
@@ -35,9 +35,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		10824DC1317C8985D0F9DAB6 /* Pods-RestKitLaneClosures.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RestKitLaneClosures.release.xcconfig"; path = "Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures.release.xcconfig"; sourceTree = "<group>"; };
-		5C82617E82F121624F8C6362 /* Pods-RestKitLaneClosures.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RestKitLaneClosures.debug.xcconfig"; path = "Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures.debug.xcconfig"; sourceTree = "<group>"; };
-		AC4CBE8581A95E6ADF510E0C /* libPods-RestKitLaneClosures.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RestKitLaneClosures.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2BF3058689E782729541AE2A /* libPods-RestKitLaneClosures.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RestKitLaneClosures.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8891E180FE523BA33054910E /* Pods-RestKitLaneClosures.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RestKitLaneClosures.debug.xcconfig"; path = "Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures.debug.xcconfig"; sourceTree = "<group>"; };
 		CB3916811DBF1EB900DD5B8C /* RestKitLaneClosures.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RestKitLaneClosures.entitlements; sourceTree = "<group>"; };
 		CB3916821DBFAF8F00DD5B8C /* BanInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BanInfo.h; sourceTree = "<group>"; };
 		CB3916831DBFAF8F00DD5B8C /* BanInfo.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BanInfo.m; sourceTree = "<group>"; };
@@ -47,6 +46,7 @@
 		CB870C611DBEAECA007C17BF /* FavoritesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoritesViewController.m; sourceTree = "<group>"; };
 		CB870C631DBEB25E007C17BF /* FavoriteDetailsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteDetailsViewController.h; sourceTree = "<group>"; };
 		CB870C641DBEB25E007C17BF /* FavoriteDetailsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteDetailsViewController.m; sourceTree = "<group>"; };
+		DDC7F3358BE0E07387DFB961 /* Pods-RestKitLaneClosures.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RestKitLaneClosures.release.xcconfig"; path = "Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures.release.xcconfig"; sourceTree = "<group>"; };
 		FE5926511C0A5F0A0092E7B3 /* SnowZone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SnowZone.h; sourceTree = "<group>"; };
 		FE5926521C0A5F0A0092E7B3 /* SnowZone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SnowZone.m; sourceTree = "<group>"; };
 		FE5926541C0A870D0092E7B3 /* AddressSearchBarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddressSearchBarViewController.h; sourceTree = "<group>"; };
@@ -91,7 +91,7 @@
 			files = (
 				FE7055E01C02216A00E93D58 /* MapKit.framework in Frameworks */,
 				FEF8BC591C002D7300CFFB67 /* CoreLocation.framework in Frameworks */,
-				BD3BC046975613A50CB539CE /* libPods-RestKitLaneClosures.a in Frameworks */,
+				9154714C08F3DD05E8D3D951 /* libPods-RestKitLaneClosures.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -103,16 +103,16 @@
 			children = (
 				FE7055DF1C02216A00E93D58 /* MapKit.framework */,
 				FEF8BC581C002D7300CFFB67 /* CoreLocation.framework */,
-				AC4CBE8581A95E6ADF510E0C /* libPods-RestKitLaneClosures.a */,
+				2BF3058689E782729541AE2A /* libPods-RestKitLaneClosures.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		FD231A0FE9107917A2E17F68 /* Pods */ = {
+		D57EEAF79B19E7DB1BD33852 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				5C82617E82F121624F8C6362 /* Pods-RestKitLaneClosures.debug.xcconfig */,
-				10824DC1317C8985D0F9DAB6 /* Pods-RestKitLaneClosures.release.xcconfig */,
+				8891E180FE523BA33054910E /* Pods-RestKitLaneClosures.debug.xcconfig */,
+				DDC7F3358BE0E07387DFB961 /* Pods-RestKitLaneClosures.release.xcconfig */,
 			);
 			name = Pods;
 			sourceTree = "<group>";
@@ -122,8 +122,8 @@
 			children = (
 				FEF8BC2E1C00087400CFFB67 /* RestKitLaneClosures */,
 				FEF8BC2D1C00087400CFFB67 /* Products */,
-				FD231A0FE9107917A2E17F68 /* Pods */,
 				B51DFBACFEC4349BD91D7F05 /* Frameworks */,
+				D57EEAF79B19E7DB1BD33852 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -238,12 +238,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = FEF8BC431C00087400CFFB67 /* Build configuration list for PBXNativeTarget "RestKitLaneClosures" */;
 			buildPhases = (
-				5C7995BD823D870AD9F78E3A /* Check Pods Manifest.lock */,
+				F5D713037C2240FB6D8F1280 /* [CP] Check Pods Manifest.lock */,
 				FEF8BC281C00087400CFFB67 /* Sources */,
 				FEF8BC291C00087400CFFB67 /* Frameworks */,
 				FEF8BC2A1C00087400CFFB67 /* Resources */,
-				8440AD99CA9938A469FE35B5 /* Copy Pods Resources */,
 				FE9362341C09409700CA4D0A /* ShellScript */,
+				5CBF1365EC32F037DD5AF9BD /* [CP] Embed Pods Frameworks */,
+				563B9033B20BA91960534C87 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -308,34 +309,49 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		5C7995BD823D870AD9F78E3A /* Check Pods Manifest.lock */ = {
+		563B9033B20BA91960534C87 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "Check Pods Manifest.lock";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
-			showEnvVarsInLog = 0;
-		};
-		8440AD99CA9938A469FE35B5 /* Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "Copy Pods Resources";
+			name = "[CP] Copy Pods Resources";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		5CBF1365EC32F037DD5AF9BD /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-RestKitLaneClosures/Pods-RestKitLaneClosures-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F5D713037C2240FB6D8F1280 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n";
 			showEnvVarsInLog = 0;
 		};
 		FE9362341C09409700CA4D0A /* ShellScript */ = {
@@ -477,7 +493,7 @@
 		};
 		FEF8BC441C00087400CFFB67 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5C82617E82F121624F8C6362 /* Pods-RestKitLaneClosures.debug.xcconfig */;
+			baseConfigurationReference = 8891E180FE523BA33054910E /* Pods-RestKitLaneClosures.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
@@ -496,7 +512,7 @@
 		};
 		FEF8BC451C00087400CFFB67 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 10824DC1317C8985D0F9DAB6 /* Pods-RestKitLaneClosures.release.xcconfig */;
+			baseConfigurationReference = DDC7F3358BE0E07387DFB961 /* Pods-RestKitLaneClosures.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;

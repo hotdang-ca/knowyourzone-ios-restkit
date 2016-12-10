@@ -10,7 +10,7 @@
 #define ZONE_FILE @"zones.plist"
 
 #import <UIKit/UIKit.h>
-#import <Answers.h>
+#import <Crashlytics/Crashlytics.h>
 
 @interface FavoritesDataSource()
 @property (strong, nonatomic) NSMutableArray *snowZones;
